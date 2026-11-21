@@ -1728,6 +1728,7 @@ def check_case_fan_motherboard_compatibility(case_fan: CaseFanComponent, motherb
     
     # Get total fan headers (case fan + CPU fan headers can sometimes be used)
     total_headers = 0
+    has_header_info = False
     if motherboard.case_fan_header_amount is not None:
         total_headers += motherboard.case_fan_header_amount
         has_header_info = True

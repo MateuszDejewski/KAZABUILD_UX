@@ -68,7 +68,7 @@ namespace KAZABUILD.Infrastructure.Messaging
                     catch
                     {
                         //Negatively acknowledge and re-queue
-                        await channel.BasicNackAsync(ea.DeliveryTag, multiple: false, requeue: true);
+                        await channel.BasicNackAsync(ea.DeliveryTag, multiple: false, requeue: false);
                     }
                 };
 

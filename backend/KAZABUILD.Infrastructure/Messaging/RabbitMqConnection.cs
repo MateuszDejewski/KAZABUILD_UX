@@ -22,7 +22,7 @@ namespace KAZABUILD.Infrastructure.Messaging
         public Task<IConnection> GetConnectionAsync()
         {
             //If the connection in not set already build a new connection from config
-            if (_connectionTask == null)
+            if (_connectionTask == null|| _connectionTask.IsFaulted || _connectionTask.IsCanceled || (_connectionTask.IsCompletedSuccessfully && !_connectionTask.Result.IsOpen))
             {
                 var factory = new ConnectionFactory
                 {

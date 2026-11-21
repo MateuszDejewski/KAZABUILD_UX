@@ -1486,7 +1486,7 @@ class StorageAdapter(ComponentAdapter):
     required_fields = (
         "metadata.name",
         "capacity",
-        "type",
+        "storage_type",
         "form_factor",
         "interface",
     )
@@ -1503,7 +1503,7 @@ class StorageAdapter(ComponentAdapter):
             "Id": str(base["Id"]),
             "Series": clean_text(metadata.get("series") or metadata.get("name"), 100, fallback="Unknown"),
             "Capacity": capacity or Decimal("0"),
-            "DriveType": clean_text(raw.get("type"), 50, fallback="SSD"),
+            "DriveType": clean_text(raw.get("storage_type") or raw.get("type"), 50, fallback="SSD"),
             "FormFactor": clean_text(raw.get("form_factor"), 50, fallback="Unknown"),
             "Interface": clean_text(raw.get("interface"), 50, fallback="Unknown"),
             "HasNVMe": to_bool(raw.get("nvme")),
@@ -1629,22 +1629,22 @@ class CaseFanAdapter(ComponentAdapter):
         "StaticPressureAmount",
         "FlowDirection",
     )
-    required_fields = ("metadata.name", "size", "quantity", "static_pressure", "flow_direction")
+    required_fields = ("metadata.name", "size", "quantity", "flow_direction")
 
     def build_specific(self, raw: Dict[str, Any], _: ImportContext, base: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "Id": str(base["Id"]),
-            "Size": to_decimal(raw.get("size"), default=Decimal("0")),
+            "Size": to_decimal(raw.get("size"), default=Decimal("0"), min_value=Decimal("0"), max_value=Decimal("999.99")),
             "Quantity": to_int(raw.get("quantity"), default=1),
-            "MinAirflow": cfm_to_cmm(raw.get("min_airflow")),
-            "MaxAirflow": cfm_to_cmm(raw.get("max_airflow")),
-            "MinNoiseLevel": to_decimal(raw.get("min_noise_level")),
-            "MaxNoiseLevel": to_decimal(raw.get("max_noise_level")),
+            "MinAirflow": to_decimal(cfm_to_cmm(raw.get("min_airflow")), min_value=Decimal("0"), max_value=Decimal("99.99")),
+            "MaxAirflow": to_decimal(cfm_to_cmm(raw.get("max_airflow")), min_value=Decimal("0"), max_value=Decimal("99.99")),
+            "MinNoiseLevel": to_decimal(raw.get("min_noise_level"), min_value=Decimal("0"), max_value=Decimal("999.999")),
+            "MaxNoiseLevel": to_decimal(raw.get("max_noise_level"), min_value=Decimal("0"), max_value=Decimal("999.999")),
             "PulseWidthModulation": to_bool(raw.get("pwm")),
             "LEDType": clean_text(raw.get("led"), 50, fallback=""),
             "ConnectorType": clean_text(raw.get("connector"), 50, fallback=""),
             "ControllerType": clean_text(raw.get("controller"), 50, fallback=""),
-            "StaticPressureAmount": to_decimal(raw.get("static_pressure"), default=Decimal("0")),
+            "StaticPressureAmount": to_decimal(raw.get("static_pressure"), default=Decimal("0"), min_value=Decimal("0"), max_value=Decimal("99.9999")),
             "FlowDirection": clean_text(raw.get("flow_direction"), 50, fallback="Standard"),
         }
 
@@ -2098,7 +2098,7 @@ class IntegratedGraphicsSubComponentAdapter(SubComponentAdapter):
     subcomponent_type = "INTEGRATED_GRAPHICS"
     table_name = "IntegratedGraphicsSubComponents"
     columns = ("Id", "Model", "BaseClockSpeed", "BoostClockSpeed", "CoreCount")
-    required_fields = ("base_clock", "boost_clock", "core_count")
+    required_fields = ()
 
     def _extract_name(self, raw: Dict[str, Any]) -> str:
         """Extract integrated graphics name."""
@@ -3702,7 +3702,7 @@ class BuildCoreImporter:
             RuntimeError: If database insertion fails (transaction is rolled back).
         """
         cursor = conn.cursor()
-        cursor.fast_executemany = True
+        cursor.fast_executemany = adapter.component_type != "CASE_FAN"
         
         try:
             base_rows = [

@@ -23,26 +23,28 @@ class HomeBody extends StatefulWidget {
 }
 
 class _HomeBodyState extends State<HomeBody> {
-  late Flutter3DController _controller;
+  late final Flutter3DController _controller;
   bool _isRotating = false;
+
+  void _onModelLoadedListener() {
+    if (!mounted) return;
+    if (_controller.onModelLoaded.value == true && !_isRotating) {
+      debugPrint('3D model loaded, starting slow rotation...');
+      _controller.startRotation(rotationSpeed: 30);
+      _isRotating = true;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _controller = Flutter3DController();
-
-    // Listen for when the model is fully loaded, then start slow rotation.
-    _controller.onModelLoaded.addListener(() {
-      if (_controller.onModelLoaded.value == true) {
-        debugPrint('3D model loaded, starting slow rotation...');
-        _controller.startRotation(rotationSpeed: 30);
-        _isRotating = true;
-      }
-    });
+    _controller.onModelLoaded.addListener(_onModelLoadedListener);
   }
 
   @override
   void dispose() {
+    _controller.onModelLoaded.removeListener(_onModelLoadedListener);
     _controller.stopRotation();
     super.dispose();
   }
@@ -202,11 +204,9 @@ class _HeroTextBlock extends StatelessWidget {
     for (final (feature, color) in features) {
       final index = remaining.indexOf(feature);
       if (index != -1) {
-        // Add text before the feature
         if (index > 0) {
           spans.add(TextSpan(text: remaining.substring(0, index)));
         }
-        // Add the highlighted feature
         spans.add(
           TextSpan(
             text: feature,
@@ -217,12 +217,10 @@ class _HeroTextBlock extends StatelessWidget {
             ),
           ),
         );
-        // Update remaining text
         remaining = remaining.substring(index + feature.length);
       }
     }
 
-    // Add any remaining text
     if (remaining.isNotEmpty) {
       spans.add(TextSpan(text: remaining));
     }
@@ -316,7 +314,6 @@ class _HeroVisual extends StatelessWidget {
   const _HeroVisual({required this.controller, required this.isRotating});
 
   Widget _build3DModel(BuildContext context) {
-    
     return Flutter3DViewer(
       src: 'assets/assets/3d_models/pc.glb',
       controller: controller,
@@ -387,11 +384,18 @@ class _SeamlessAnimatedGradientText extends StatefulWidget {
 class _SeamlessAnimatedGradientTextState
     extends State<_SeamlessAnimatedGradientText>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
+  late final AnimationController _controller;
+  late List<Color> _extendedColors;
+  late List<double> _stops;
 
   @override
   void initState() {
     super.initState();
+    _extendedColors = [...widget.colors, ...widget.colors];
+    _stops = List.generate(
+      _extendedColors.length,
+      (index) => index / (_extendedColors.length - 1),
+    );
     _controller = AnimationController(
       vsync: this,
       duration: widget.animationDuration,
@@ -406,44 +410,37 @@ class _SeamlessAnimatedGradientTextState
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final extendedColors = [...widget.colors, ...widget.colors];
-            final scrollProgress = _controller.value;
-            
-            
-            final width = constraints.maxWidth > 2000 ? 2000.0 : constraints.maxWidth;
-            
-           
-            final shader = LinearGradient(
-              begin: Alignment(-1.0 - scrollProgress * 2, 0),
-              end: Alignment(1.0 - scrollProgress * 2, 0),
-              colors: extendedColors,
-              stops: _generateStops(extendedColors.length),
-              tileMode: TileMode.clamp,
-            ).createShader(Rect.fromLTWH(0, 0, width, 100)); 
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width =
+            constraints.maxWidth > 2000 ? 2000.0 : constraints.maxWidth;
+        final rect = Rect.fromLTWH(0, 0, width, 100);
 
-            
-            return Text(
-              widget.text,
-              style: (widget.textStyle ?? const TextStyle()).copyWith(
-                color: null, 
-                foreground: Paint()..shader = shader, 
-                
-                height: 1.2, 
-              ),
-            );
-          },
+        return RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              final scrollProgress = _controller.value;
+              final shader = LinearGradient(
+                begin: Alignment(-1.0 - scrollProgress * 2, 0),
+                end: Alignment(1.0 - scrollProgress * 2, 0),
+                colors: _extendedColors,
+                stops: _stops,
+                tileMode: TileMode.clamp,
+              ).createShader(rect);
+
+              return Text(
+                widget.text,
+                style: (widget.textStyle ?? const TextStyle()).copyWith(
+                  color: null,
+                  foreground: Paint()..shader = shader,
+                  height: 1.2,
+                ),
+              );
+            },
+          ),
         );
       },
     );
-  }
-
-  List<double> _generateStops(int colorCount) {
-    return List.generate(colorCount, (index) => index / (colorCount - 1));
   }
 }

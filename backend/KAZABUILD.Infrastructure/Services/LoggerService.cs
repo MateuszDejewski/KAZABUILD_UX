@@ -21,6 +21,8 @@ namespace KAZABUILD.Infrastructure.Services
         private readonly KAZABUILDDBContext _db = db;
         private readonly ILogger<Logger> _serilogLogger = serilogLogger;
 
+        private static readonly SemaphoreSlim _stashLock = new(1, 1);
+
         //Filepath for stashing logs and a serializer for json
         private readonly string _stashFilepath = Path.Combine(AppContext.BaseDirectory, "failed_logs.json");
         private readonly JsonSerializerOptions jsonSerializerOptions = new() { WriteIndented = true };
@@ -124,24 +126,32 @@ namespace KAZABUILD.Infrastructure.Services
             //Declare a list of stashed logs
             List<Log> stashed = [];
 
-            //Get the file with already stashed logs
-            if (File.Exists(_stashFilepath))
+            await _stashLock.WaitAsync();
+            try
             {
-                //Read the contents of the file
-                var json = await File.ReadAllTextAsync(_stashFilepath);
+                //Get the file with already stashed logs
+                if (File.Exists(_stashFilepath))
+                {
+                    //Read the contents of the file
+                    var json = await File.ReadAllTextAsync(_stashFilepath);
 
-                //Deserialize the json into the list
-                stashed = JsonSerializer.Deserialize<List<Log>>(json) ?? [];
+                    //Deserialize the json into the list
+                    stashed = JsonSerializer.Deserialize<List<Log>>(json) ?? [];
+                }
+
+                //add a log to the list
+                stashed.Add(log);
+
+                //Serialize the list into json again
+                var newJson = JsonSerializer.Serialize(stashed, jsonSerializerOptions);
+
+                //Write the logs into a file
+                await File.WriteAllTextAsync(_stashFilepath, newJson);
             }
-
-            //add a log to the list
-            stashed.Add(log);
-
-            //Serialize the list into json again
-            var newJson = JsonSerializer.Serialize(stashed, jsonSerializerOptions);
-
-            //Write the logs into a file
-            await File.WriteAllTextAsync(_stashFilepath, newJson);
+            finally
+            {
+                _stashLock.Release();
+            }
         }
 
         /// <summary>
@@ -150,37 +160,45 @@ namespace KAZABUILD.Infrastructure.Services
         /// <returns></returns>
         public async Task FlushStashedLogsAsync()
         {
-            //Check if the stashed file exists
-            if (!File.Exists(_stashFilepath))
-                return;
-
-            //Read the contents of the file
-            var json = await File.ReadAllTextAsync(_stashFilepath);
-
-            //Deserialize the json into a list
-            var stashedLogs = JsonSerializer.Deserialize<List<Log>>(json);
-
-            //Exit function if there are no stashed logs
-            if (stashedLogs == null || stashedLogs.Count == 0)
-                return;
-
+            await _stashLock.WaitAsync();
             try
             {
-                //Add all stashed logs to the database
-                _db.Logs.AddRange(stashedLogs);
+                //Check if the stashed file exists
+                if (!File.Exists(_stashFilepath))
+                    return;
 
-                //Save changes to the database
-                await _db.SaveChangesAsync();
+                //Read the contents of the file
+                var json = await File.ReadAllTextAsync(_stashFilepath);
 
-                //Delete the stashed file
-                File.Delete(_stashFilepath);
+                //Deserialize the json into a list
+                var stashedLogs = JsonSerializer.Deserialize<List<Log>>(json);
 
-                //Log the flush
-                _serilogLogger.LogInformation("Successfully flushed {Count} stashed logs to the database.", stashedLogs.Count);
+                //Exit function if there are no stashed logs
+                if (stashedLogs == null || stashedLogs.Count == 0)
+                    return;
+
+                try
+                {
+                    //Add all stashed logs to the database
+                    _db.Logs.AddRange(stashedLogs);
+
+                    //Save changes to the database
+                    await _db.SaveChangesAsync();
+
+                    //Delete the stashed file
+                    File.Delete(_stashFilepath);
+
+                    //Log the flush
+                    _serilogLogger.LogInformation("Successfully flushed {Count} stashed logs to the database.", stashedLogs.Count);
+                }
+                catch (Exception ex)
+                {
+                    _serilogLogger.LogError(ex, "Failed to flush stashed logs.");
+                }
             }
-            catch (Exception ex)
+            finally
             {
-                _serilogLogger.LogError(ex, "Failed to flush stashed logs.");
+                _stashLock.Release();
             }
         }
     }

@@ -85,7 +85,7 @@ namespace KAZABUILD.API
                 try
                 {
                     await dbContext.Database.MigrateAsync();
-                    //await logger.FlushStashedLogsAsync();
+                    await logger.FlushStashedLogsAsync();
                     Console.WriteLine("Database initialized successfully!");
                     break;
                 }

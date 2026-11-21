@@ -50,7 +50,7 @@ namespace KAZABUILD.Infrastructure.Services
                 "system_network_bytes_sent_per_second",
                 "Network bytes sent per second");
 
-        private readonly TimeSpan _updateInterval = TimeSpan.FromSeconds(1);
+        private readonly TimeSpan _updateInterval = TimeSpan.FromSeconds(5);
         private Process? _currentProcess;
         private DateTime _lastCpuUpdate;
         private TimeSpan _lastCpuTime;
@@ -67,14 +67,17 @@ namespace KAZABUILD.Infrastructure.Services
                 _lastCpuUpdate = DateTime.UtcNow;
                 _lastCpuTime = _currentProcess.TotalProcessorTime;
                 _lastNetworkUpdate = DateTime.UtcNow;
-                _lastNetworkBytesReceived = GetTotalBytesReceived();
-                _lastNetworkBytesSent = GetTotalBytesSent();
+                (_lastNetworkBytesReceived, _lastNetworkBytesSent) = GetTotalNetworkBytes();
 
                 while (!stoppingToken.IsCancellationRequested)
                 {
-                    await UpdateMetricsAsync();
+                    UpdateMetrics();
                     await Task.Delay(_updateInterval, stoppingToken);
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                // Normal service shutdown
             }
             catch (Exception ex)
             {
@@ -83,10 +86,12 @@ namespace KAZABUILD.Infrastructure.Services
             }
         }
 
-        private async Task UpdateMetricsAsync()
+        private void UpdateMetrics()
         {
             try
             {
+                _currentProcess?.Refresh();
+
                 // Update CPU metrics
                 UpdateCpuMetrics();
 
@@ -94,7 +99,7 @@ namespace KAZABUILD.Infrastructure.Services
                 UpdateMemoryMetrics();
 
                 // Update Network metrics
-                await UpdateNetworkMetricsAsync();
+                UpdateNetworkMetrics();
             }
             catch (Exception ex)
             {
@@ -108,29 +113,24 @@ namespace KAZABUILD.Infrastructure.Services
             {
                 if (_currentProcess != null)
                 {
-                    _currentProcess.Refresh();
                     var now = DateTime.UtcNow;
                     var currentCpuTime = _currentProcess.TotalProcessorTime;
-                    
+
                     // Calculate CPU usage percentage based on process time delta
                     var timeDelta = (now - _lastCpuUpdate).TotalMilliseconds;
                     if (timeDelta > 0)
                     {
                         var cpuTimeDelta = (currentCpuTime - _lastCpuTime).TotalMilliseconds;
-                        // CPU percentage = (CPU time used / real time elapsed) * 100
-                        // This gives percentage of one CPU core. For multi-core systems,
-                        // this can exceed 100% if the process uses multiple cores.
                         var cpuPercent = Math.Min(100.0 * Environment.ProcessorCount, (cpuTimeDelta / timeDelta) * 100.0);
                         CpuUsagePercent.Set(cpuPercent);
                     }
-                    
+
                     _lastCpuUpdate = now;
                     _lastCpuTime = currentCpuTime;
                 }
             }
             catch
             {
-                // If CPU metrics can't be collected, set to 0
                 CpuUsagePercent.Set(0);
             }
         }
@@ -141,8 +141,6 @@ namespace KAZABUILD.Infrastructure.Services
             {
                 if (_currentProcess != null)
                 {
-                    _currentProcess.Refresh();
-
                     // Process memory usage
                     var workingSet = _currentProcess.WorkingSet64;
                     MemoryUsageBytes.Set(workingSet);
@@ -150,9 +148,8 @@ namespace KAZABUILD.Infrastructure.Services
                     // Try to get system-wide memory info (works on Linux, may not work on Windows)
                     try
                     {
-                        var totalMemory = GC.GetTotalMemory(false);
                         var memoryInfo = GetSystemMemoryInfo();
-                        
+
                         if (memoryInfo.TotalBytes > 0)
                         {
                             var memoryPercent = (double)memoryInfo.UsedBytes / memoryInfo.TotalBytes * 100.0;
@@ -162,25 +159,22 @@ namespace KAZABUILD.Infrastructure.Services
                     }
                     catch
                     {
-                        // Fallback: Use process memory as percentage estimate
-                        // This is not accurate but provides some visibility
+                        // Fallback if system memory info cannot be read
                     }
                 }
             }
             catch
             {
-                // If memory metrics can't be collected, set to 0
                 MemoryUsageBytes.Set(0);
             }
         }
 
-        private async Task UpdateNetworkMetricsAsync()
+        private void UpdateNetworkMetrics()
         {
             try
             {
                 var now = DateTime.UtcNow;
-                var currentBytesReceived = GetTotalBytesReceived();
-                var currentBytesSent = GetTotalBytesSent();
+                var (currentBytesReceived, currentBytesSent) = GetTotalNetworkBytes();
 
                 // Calculate bytes since last update
                 var bytesReceivedDelta = currentBytesReceived - _lastNetworkBytesReceived;
@@ -189,13 +183,13 @@ namespace KAZABUILD.Infrastructure.Services
 
                 if (timeDelta > 0)
                 {
-                    // Update total counters
-                    NetworkBytesReceived.Inc(bytesReceivedDelta);
-                    NetworkBytesSent.Inc(bytesSentDelta);
+                    if (bytesReceivedDelta > 0)
+                        NetworkBytesReceived.Inc(bytesReceivedDelta);
+                    if (bytesSentDelta > 0)
+                        NetworkBytesSent.Inc(bytesSentDelta);
 
-                    // Calculate and set rates (bytes per second)
-                    var receivedRate = bytesReceivedDelta / timeDelta;
-                    var sentRate = bytesSentDelta / timeDelta;
+                    var receivedRate = Math.Max(0, bytesReceivedDelta / timeDelta);
+                    var sentRate = Math.Max(0, bytesSentDelta / timeDelta);
 
                     NetworkBytesReceivedRate.Set(receivedRate);
                     NetworkBytesSentRate.Set(sentRate);
@@ -207,39 +201,32 @@ namespace KAZABUILD.Infrastructure.Services
             }
             catch
             {
-                // If network metrics can't be collected, set rates to 0
                 NetworkBytesReceivedRate.Set(0);
                 NetworkBytesSentRate.Set(0);
             }
         }
 
-        private long GetTotalBytesReceived()
+        private (long BytesReceived, long BytesSent) GetTotalNetworkBytes()
         {
             try
             {
-                return NetworkInterface.GetAllNetworkInterfaces()
-                    .Where(ni => ni.OperationalStatus == OperationalStatus.Up && 
-                                 ni.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-                    .Sum(ni => ni.GetIPStatistics().BytesReceived);
+                long received = 0;
+                long sent = 0;
+                foreach (var ni in NetworkInterface.GetAllNetworkInterfaces())
+                {
+                    if (ni.OperationalStatus == OperationalStatus.Up &&
+                        ni.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+                    {
+                        var stats = ni.GetIPStatistics();
+                        received += stats.BytesReceived;
+                        sent += stats.BytesSent;
+                    }
+                }
+                return (received, sent);
             }
             catch
             {
-                return 0;
-            }
-        }
-
-        private long GetTotalBytesSent()
-        {
-            try
-            {
-                return NetworkInterface.GetAllNetworkInterfaces()
-                    .Where(ni => ni.OperationalStatus == OperationalStatus.Up && 
-                                 ni.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-                    .Sum(ni => ni.GetIPStatistics().BytesSent);
-            }
-            catch
-            {
-                return 0;
+                return (0, 0);
             }
         }
 
@@ -247,14 +234,12 @@ namespace KAZABUILD.Infrastructure.Services
         {
             try
             {
-                // Try to read /proc/meminfo on Linux
                 if (File.Exists("/proc/meminfo"))
                 {
-                    var memInfo = File.ReadAllLines("/proc/meminfo");
                     long memTotal = 0;
                     long memAvailable = 0;
 
-                    foreach (var line in memInfo)
+                    foreach (var line in File.ReadLines("/proc/meminfo"))
                     {
                         if (line.StartsWith("MemTotal:"))
                         {
@@ -264,12 +249,15 @@ namespace KAZABUILD.Infrastructure.Services
                         {
                             memAvailable = ParseMemInfoLine(line);
                         }
+
+                        if (memTotal > 0 && memAvailable > 0)
+                            break;
                     }
 
                     if (memTotal > 0)
                     {
                         var used = memTotal - memAvailable;
-                        return (memTotal * 1024, used * 1024, memAvailable * 1024); // Convert KB to bytes
+                        return (memTotal * 1024, used * 1024, memAvailable * 1024);
                     }
                 }
             }
@@ -298,4 +286,3 @@ namespace KAZABUILD.Infrastructure.Services
         }
     }
 }
-
