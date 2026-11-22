@@ -32,6 +32,7 @@ dependencies:
   shared_preferences: ^2.2.2
   animated_gradient_text: ^0.0.2
   url_launcher: ^6.3.1
+  posthog_flutter: ^5.24.0
 
   equatable: ^2.0.5 
   logger: ^2.6.2
