@@ -265,6 +265,19 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
     });
   }
 
+  /// Adds a component to the build, mirroring the "Add" button in the list rows.
+  void _addComponentToBuild(BaseComponent component) {
+    if (widget.onComponentSelected != null) {
+      widget.onComponentSelected!(component);
+      if (mounted && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
+    } else {
+      ref.read(buildProvider.notifier).addComponent(component);
+      context.go('/build-now');
+    }
+  }
+
   void _showComparisonDialog() {
     if (_comparisonComponents.length < 2 || !mounted) return;
     final components = _comparisonComponents.values.toList();
@@ -378,7 +391,39 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                               }),
                             ],
                           );
-                        }).toList(),
+                        }).toList()
+                          ..add(
+                            DataRow(
+                              cells: [
+                                const DataCell(Text('')),
+                                ...components.map(
+                                  (component) => DataCell(
+                                    ElevatedButton.icon(
+                                      onPressed: () {
+                                        Navigator.of(context).pop();
+                                        _addComponentToBuild(component);
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            const Color(0xFF00E676),
+                                        foregroundColor: Colors.black,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                      ),
+                                      icon: const Icon(Icons.add, size: 18),
+                                      label: const Text(
+                                        'Add',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                       ),
                     ),
                   ),
@@ -387,7 +432,10 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: TextButton.icon(
-                        onPressed: _clearComparisonSelection,
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                          _clearComparisonSelection();
+                        },
                         icon: const Icon(Icons.delete_sweep_outlined),
                         label: Text(AppLocalizations.of(context)!.clearSelection),
                       ),
@@ -934,6 +982,7 @@ class _ProductList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _TopBar(
+          componentType: componentType,
           searchController: searchController,
           count: count,
           currentPage: currentPage,
@@ -1248,6 +1297,24 @@ class _DataSourceWatermark extends StatelessWidget {
 
 /// The top bar of the product list, containing a title, search bar, and action buttons.
 class _TopBar extends StatelessWidget {
+  String _searchHint(BuildContext context) {
+    if (componentType == ComponentType.cpu) {
+      return AppLocalizations.of(context)!.searchProcessors;
+    }
+    const names = {
+      ComponentType.gpu: 'graphics cards',
+      ComponentType.motherboard: 'motherboards',
+      ComponentType.ram: 'memory',
+      ComponentType.storage: 'storage',
+      ComponentType.psu: 'power supplies',
+      ComponentType.cooler: 'coolers',
+      ComponentType.caseFan: 'case fans',
+      ComponentType.pcCase: 'cases',
+      ComponentType.monitor: 'monitors',
+    };
+    return 'Search ${names[componentType] ?? 'parts'}...';
+  }
+
   final TextEditingController searchController;
   final int count;
   final int currentPage;
@@ -1258,8 +1325,10 @@ class _TopBar extends StatelessWidget {
   final VoidCallback onClearFilters;
   final bool showCompare;
   final VoidCallback? onOpenFilters;
+  final ComponentType componentType;
 
   const _TopBar({
+    required this.componentType,
     required this.searchController,
     required this.count,
     required this.currentPage,
@@ -1306,7 +1375,7 @@ class _TopBar extends StatelessWidget {
           TextField(
             controller: searchController,
             decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.searchProcessors,
+              hintText: _searchHint(context),
               hintStyle: TextStyle(color: Colors.grey.shade600),
               prefixIcon: Icon(Icons.search, color: Colors.grey.shade600),
               filled: true,
@@ -1344,7 +1413,7 @@ class _TopBar extends StatelessWidget {
           child: TextField(
             controller: searchController,
             decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.searchProcessors,
+              hintText: _searchHint(context),
               hintStyle: TextStyle(color: Colors.grey.shade500),
               prefixIcon: Icon(Icons.search, color: Colors.grey.shade500),
               filled: true,
@@ -1366,7 +1435,7 @@ class _TopBar extends StatelessWidget {
           onPressed: selectedComparisonCount >= 2 ? onCompare : null,
           icon: const Icon(Icons.compare_arrows),
           label: Text(
-            AppLocalizations.of(context)!.compareCount(selectedComparisonCount, maxComparisonItems),
+            AppLocalizations.of(context)!.compareCount(maxComparisonItems, selectedComparisonCount),
           ),
           style: OutlinedButton.styleFrom(
             foregroundColor: Colors.white,
@@ -1377,13 +1446,6 @@ class _TopBar extends StatelessWidget {
             ),
           ),
         ),
-        if (selectedComparisonCount > 0) ...[
-          const SizedBox(width: 8),
-          TextButton(
-            onPressed: onClearComparison,
-            child: Text(AppLocalizations.of(context)!.clear),
-          ),
-        ],
         const SizedBox(width: 16),
         ElevatedButton.icon(
           onPressed: onClearFilters,
@@ -1411,7 +1473,7 @@ class _ProductListHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<String> headers = const ['Product', 'Details', 'Price'];
-    List<int> flexValues = const [4, 4, 3];
+    List<int> flexValues = const [6, 4, 2];
 
     // The headers and their corresponding flex values change based on the component type.
     switch (componentType) {
@@ -1426,27 +1488,27 @@ class _ProductListHeader extends StatelessWidget {
           'Rating',
           'Price',
         ];
-        flexValues = const [4, 1, 2, 2, 1, 2, 2, 3];
+        flexValues = const [6, 1, 2, 2, 1, 2, 2, 2];
         break;
       case ComponentType.motherboard:
         headers = ['Product', 'Form Factor', 'Socket', 'RAM Slots', 'Price'];
-        flexValues = [5, 3, 2, 2, 3];
+        flexValues = [7, 3, 2, 2, 2];
         break;
       case ComponentType.ram:
         headers = ['Product', 'Speed', 'Type', 'Modules', 'Price'];
-        flexValues = [5, 2, 2, 2, 3];
+        flexValues = [7, 2, 2, 2, 2];
         break;
       case ComponentType.storage:
         headers = ['Product', 'Capacity', 'Type', 'Interface', 'Price'];
-        flexValues = [5, 2, 2, 3, 3];
+        flexValues = [7, 2, 2, 3, 2];
         break;
       case ComponentType.psu:
         headers = ['Product', 'Wattage', 'Efficiency', 'Modularity', 'Price'];
-        flexValues = [5, 2, 3, 3, 3];
+        flexValues = [7, 2, 3, 3, 2];
         break;
       case ComponentType.pcCase:
         headers = ['Product', 'Form Factor', 'Max GPU', 'Max Cooler', 'Price'];
-        flexValues = [5, 3, 2, 2, 3];
+        flexValues = [7, 3, 2, 2, 2];
         break;
       case ComponentType.gpu:
         headers = [
@@ -1459,7 +1521,7 @@ class _ProductListHeader extends StatelessWidget {
           'Length',
           'Price',
         ];
-        flexValues = [4, 2, 1, 2, 2, 1, 1, 3];
+        flexValues = [6, 2, 1, 2, 2, 1, 1, 2];
         break;
       case ComponentType.cooler:
         headers = [
@@ -1471,7 +1533,7 @@ class _ProductListHeader extends StatelessWidget {
           'Fan Qty',
           'Price',
         ];
-        flexValues = [4, 2, 1, 1, 1, 1, 3];
+        flexValues = [6, 2, 1, 1, 1, 1, 2];
         break;
       case ComponentType.caseFan:
         headers = [
@@ -1483,7 +1545,7 @@ class _ProductListHeader extends StatelessWidget {
           'LED',
           'Price',
         ];
-        flexValues = [4, 1, 2, 1, 1, 1, 3];
+        flexValues = [6, 1, 2, 1, 1, 1, 2];
         break;
       case ComponentType.monitor:
         headers = [
@@ -1495,7 +1557,7 @@ class _ProductListHeader extends StatelessWidget {
           'Sync',
           'Price',
         ];
-        flexValues = [4, 1, 2, 1, 2, 2, 3];
+        flexValues = [6, 1, 2, 1, 2, 2, 2];
         break;
     }
 
@@ -1503,19 +1565,29 @@ class _ProductListHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
         // Generate the header cells from the lists defined above.
-        children: List.generate(headers.length, (index) {
-          return Expanded(
-            flex: flexValues[index],
-            child: Text(
-              headers[index],
-              style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
-            ),
-          );
-        }),
+        children: [
+          ...List.generate(headers.length, (index) {
+            return Expanded(
+              flex: flexValues[index],
+              child: Text(
+                headers[index],
+                style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
+              ),
+            );
+          }),
+          // Reserve space for the Add/Compare buttons at the end of each row.
+          const SizedBox(
+            width: 16 + _actionAddWidth + _actionGap + _actionCompareWidth,
+          ),
+        ],
       ),
     );
   }
 }
+
+const double _actionAddWidth = 96;
+const double _actionCompareWidth = 128;
+const double _actionGap = 8;
 
 /// An abstract base class for all product row widgets to reduce code duplication.
 abstract class _ProductRow extends ConsumerWidget {
@@ -1553,16 +1625,9 @@ abstract class _ProductRow extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              if (showCompare) ...[
-                Checkbox(
-                  value: isSelectedForCompare,
-                  onChanged: onCompareToggle == null
-                      ? null
-                      : (value) => onCompareToggle!(value ?? false),
-                ),
-                const SizedBox(width: 8),
-              ],
               ...buildRow(context, ref),
+              const SizedBox(width: 16),
+              _buildActionButtons(context, ref),
             ],
           ),
         ),
@@ -1578,12 +1643,83 @@ abstract class _ProductRow extends ConsumerWidget {
     );
   }
 
+  /// The Add and Compare buttons shown side by side at the end of every record.
+  Widget _buildActionButtons(BuildContext context, WidgetRef ref) {
+    final compareColor = const Color(0xFF00E5FF);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (showCompare) ...[
+          SizedBox(
+            width: _actionCompareWidth,
+            child: OutlinedButton.icon(
+              onPressed: onCompareToggle == null
+                  ? null
+                  : () => onCompareToggle!(!isSelectedForCompare),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: compareColor,
+                backgroundColor: isSelectedForCompare
+                    ? compareColor.withOpacity(0.15)
+                    : null,
+                side: BorderSide(
+                  color: isSelectedForCompare ? compareColor : Colors.white24,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+              ),
+              icon: Icon(
+                isSelectedForCompare ? Icons.check : Icons.compare_arrows,
+                size: 18,
+              ),
+              label: const Text(
+                'Compare',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+          const SizedBox(width: _actionGap),
+        ],
+        SizedBox(
+          width: _actionAddWidth,
+          child: ElevatedButton.icon(
+            onPressed: () {
+              // If callback is provided (e.g., from edit page), use it instead of buildProvider
+              if (onComponentSelected != null) {
+                onComponentSelected!(product);
+                Navigator.pop(context);
+              } else {
+                // Default behavior: Add component to buildProvider and navigate to build-now
+                ref.read(buildProvider.notifier).addComponent(product);
+                context.go('/build-now');
+                if (Navigator.canPop(context)) {
+                  Navigator.pop(context);
+                }
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF00E676),
+              foregroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            ),
+            icon: const Icon(Icons.add, size: 18),
+            label: const Text('Add', style: TextStyle(fontWeight: FontWeight.bold)),
+          ),
+        ),
+      ],
+    );
+  }
+
   /// Abstract method to be implemented by subclasses to define the row's content.
   List<Widget> buildRow(BuildContext context, WidgetRef ref);
 
   /// A reusable widget for the first cell in a row, typically showing the product image and name.
   /// It includes an error builder for the network image and compatibility badge.
-  Widget buildNameCell(BuildContext context, WidgetRef ref, {int flex = 5}) {
+  Widget buildNameCell(BuildContext context, WidgetRef ref, {int flex = 7}) {
     // For now, just use product.imageUrl to avoid infinite loops
     // Image uploads will be handled by backend updating component.imageUrl
     final rawImageUrl = product.imageUrl.trim();
@@ -1703,9 +1839,8 @@ abstract class _ProductRow extends ConsumerWidget {
   Widget buildPriceCell(
     BuildContext context,
     WidgetRef ref, {
-    int flex = 3,
+    int flex = 2,
     double? priceOverride,
-    bool showAddButton = true,
   }) {
     final displayPrice = priceOverride ?? product.lowestPrice;
     final priceText = displayPrice != null
@@ -1724,37 +1859,6 @@ abstract class _ProductRow extends ConsumerWidget {
               fontSize: 16,
             ),
           ),
-          if (showAddButton) ...[
-            const SizedBox(width: 24),
-            ElevatedButton.icon(
-              onPressed: () {
-                // If callback is provided (e.g., from edit page), use it instead of buildProvider
-                if (onComponentSelected != null) {
-                  onComponentSelected!(product);
-                  Navigator.pop(context);
-                } else {
-                  // Default behavior: Add component to buildProvider and navigate to build-now
-                  ref.read(buildProvider.notifier).addComponent(product);
-                  // Navigate to build-now page
-                  context.go('/build-now');
-                  // Also pop if we came from a navigation stack
-                  if (Navigator.canPop(context)) {
-                    Navigator.pop(context);
-                  }
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00E676),
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              ),
-              icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add', style: TextStyle(fontWeight: FontWeight.bold)),
-            ),
-          ],
         ],
       ),
     );
@@ -1784,7 +1888,7 @@ class _CpuProductRow extends _ProductRow {
     // Cast the product to the specific type to access its properties.
     final p = product as CPUComponent;
     return [
-      buildNameCell(context, ref, flex: 4),
+      buildNameCell(context, ref, flex: 6),
       buildTextCell(p.coreTotal.toString(), flex: 1),
       buildTextCell(
         '${p.basePerformanceSpeed}/${p.boostPerformanceSpeed} GHz',
@@ -1794,7 +1898,7 @@ class _CpuProductRow extends _ProductRow {
       buildTextCell('${p.thermalDesignPower.toInt()}W', flex: 1),
       buildTextCell(p.graphics, flex: 2),
       Expanded(flex: 2, child: _RatingStars(rating: p.averageRating ?? 0)),
-      buildPriceCell(context, ref, flex: 3, priceOverride: priceOverride),
+      buildPriceCell(context, ref, flex: 2, priceOverride: priceOverride),
     ];
   }
 }
@@ -1822,11 +1926,11 @@ class _MotherboardProductRow extends _ProductRow {
     // Cast the product to the specific type.
     final p = product as MotherboardComponent;
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell(p.formFactor, flex: 3),
       buildTextCell(p.socketType, flex: 2),
       buildTextCell('${p.ramSlotsAmount}', flex: 2),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -1854,14 +1958,14 @@ class _RamProductRow extends _ProductRow {
     // Cast the product to the specific type.
     final p = product as MemoryComponent;
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell('${p.speed.toInt()} MHz', flex: 2),
       buildTextCell(p.ramType, flex: 2),
       buildTextCell(
         '${p.moduleQuantity}x${p.moduleCapacity.toInt() / 1000}GB',
         flex: 2,
       ),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -1889,11 +1993,11 @@ class _StorageProductRow extends _ProductRow {
     // Cast the product to the specific type.
     final p = product as StorageComponent;
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell('${p.capacity.toInt()} GB', flex: 2),
       buildTextCell(p.driveType, flex: 2),
       buildTextCell(p.interface, flex: 3),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -1921,11 +2025,11 @@ class _PsuProductRow extends _ProductRow {
     // Cast the product to the specific type.
     final p = product as PowerSupplyComponent;
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell('${p.powerOutput.toInt()}W', flex: 2),
       buildTextCell(p.efficiencyRating ?? 'N/A', flex: 3),
       buildTextCell(p.modularityType, flex: 3),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -1953,11 +2057,11 @@ class _CaseProductRow extends _ProductRow {
     // Cast the product to the specific type.
     final p = product as CaseComponent;
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell(p.formFactor, flex: 3),
       buildTextCell('${p.maxVideoCardLength.toInt()}mm', flex: 2),
       buildTextCell('${p.maxCPUCoolerHeight.toInt()}mm', flex: 2),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -1984,7 +2088,7 @@ class _GpuProductRow extends _ProductRow {
   List<Widget> buildRow(BuildContext context, WidgetRef ref) {
     final p = product as GPUComponent;
     return [
-      buildNameCell(context, ref, flex: 4),
+      buildNameCell(context, ref, flex: 6),
       buildTextCell(p.chipset, flex: 2),
       buildTextCell('${p.videoMemoryAmount.toStringAsFixed(0)}GB', flex: 1),
       buildTextCell(p.videoMemoryType, flex: 2),
@@ -1994,7 +2098,7 @@ class _GpuProductRow extends _ProductRow {
       ),
       buildTextCell('${p.thermalDesignPower.toInt()}W', flex: 1),
       buildTextCell('${p.length.toStringAsFixed(0)}mm', flex: 1),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -2021,7 +2125,7 @@ class _CoolerProductRow extends _ProductRow {
   List<Widget> buildRow(BuildContext context, WidgetRef ref) {
     final p = product as CoolerComponent;
     return [
-      buildNameCell(context, ref, flex: 4),
+      buildNameCell(context, ref, flex: 6),
       buildTextCell(p.isWaterCooled ? 'Water' : 'Air', flex: 2),
       buildTextCell('${p.height.toStringAsFixed(0)}mm', flex: 1),
       buildTextCell(
@@ -2035,7 +2139,7 @@ class _CoolerProductRow extends _ProductRow {
         flex: 1,
       ),
       buildTextCell('${p.fanQuantity}', flex: 1),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -2062,7 +2166,7 @@ class _CaseFanProductRow extends _ProductRow {
   List<Widget> buildRow(BuildContext context, WidgetRef ref) {
     final p = product as CaseFanComponent;
     return [
-      buildNameCell(context, ref, flex: 4),
+      buildNameCell(context, ref, flex: 6),
       buildTextCell('${p.size.toStringAsFixed(0)}mm', flex: 1),
       buildTextCell(
         p.maxAirflow != null
@@ -2078,7 +2182,7 @@ class _CaseFanProductRow extends _ProductRow {
       ),
       buildTextCell(p.pulseWidthModulation ? 'Yes' : 'No', flex: 1),
       buildTextCell(p.ledType ?? 'None', flex: 1),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -2105,7 +2209,7 @@ class _MonitorProductRow extends _ProductRow {
   List<Widget> buildRow(BuildContext context, WidgetRef ref) {
     final p = product as MonitorComponent;
     return [
-      buildNameCell(context, ref, flex: 4),
+      buildNameCell(context, ref, flex: 6),
       buildTextCell('${p.screenSize.toStringAsFixed(1)}"', flex: 1),
       buildTextCell(
         '${p.horizontalResolution}x${p.verticalResolution}',
@@ -2114,7 +2218,7 @@ class _MonitorProductRow extends _ProductRow {
       buildTextCell('${p.maxRefreshRate.toStringAsFixed(0)}Hz', flex: 1),
       buildTextCell(p.panelType, flex: 2),
       buildTextCell(p.adaptiveSyncType, flex: 2),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
@@ -2140,9 +2244,9 @@ class _GenericProductRow extends _ProductRow {
   @override
   List<Widget> buildRow(BuildContext context, WidgetRef ref) {
     return [
-      buildNameCell(context, ref, flex: 5),
+      buildNameCell(context, ref, flex: 7),
       buildTextCell(product.manufacturer, flex: 4),
-      buildPriceCell(context, ref, flex: 3),
+      buildPriceCell(context, ref, flex: 2),
     ];
   }
 }
