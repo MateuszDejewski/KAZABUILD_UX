@@ -504,8 +504,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           final currentBuild = state.extra is List<PcComponent>
               ? state.extra as List<PcComponent>
               : null;
+          // Stable key per component type: changing only the query string
+          // (page / componentId) must update the existing page state instead
+          // of recreating it, otherwise local UI state (e.g. the compatibility
+          // checkbox) is reset.
           return noTransitionPage(
-            key: state.pageKey,
+            key: ValueKey('parts-${type.name}'),
             child: PartPickerPage(
               componentType: type,
               initialPage: initialPage,
