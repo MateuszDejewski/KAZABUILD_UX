@@ -1,6 +1,7 @@
 /// Localization helpers shared by the whole application.
 ///
-/// The translations themselves live in `intl_en.arb` / `intl_pl.arb`; this file
+/// The translations themselves live in `intl_*.arb` (texts missing in Turkish
+/// fall back to English); this file
 /// only offers convenient access to them:
 /// - `context.l10n` for widgets (rebuilds when the language changes),
 /// - [currentL10n] for code without a [BuildContext] (providers, validators),

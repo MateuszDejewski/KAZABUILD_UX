@@ -79,7 +79,7 @@ class MyApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       // The current locale is controlled by the `localeProvider`, allowing for
-      // dynamic switching between English and Polish.
+      // dynamic switching between English, Polish, and Turkish.
       locale: locale,
 
       // Hides the "debug" banner in the top-right corner of the app.

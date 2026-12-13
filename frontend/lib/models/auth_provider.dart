@@ -405,7 +405,7 @@ class AppUser {
   /// The user's preferred theme (light, dark, or system default).
   final ThemeMode themePreference;
 
-  /// The user's preferred language code (e.g., 'en', 'pl').
+  /// The user's preferred language code (e.g., 'en', 'tr').
   final String languagePreference;
 
   /// The user's self-identified gender.

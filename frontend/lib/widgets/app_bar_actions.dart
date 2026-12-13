@@ -49,6 +49,7 @@ class LanguageSelector extends ConsumerWidget {
   /// asset path for its flag and its display name.
   static const Map<String, Map<String, String>> _languages = {
     'en': {'flag': 'assets/flags/uk_flag.png', 'name': 'English'},
+    'tr': {'flag': 'assets/flags/tr_flag.png', 'name': 'Türkçe'},
     'pl': {'flag': 'assets/flags/pl_flag.png', 'name': 'Polski'},
   };
 

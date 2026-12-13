@@ -58,7 +58,7 @@ samples, guidance on mobile development, and a full API reference.
 - **Educational Guides**: Comprehensive guides for PC building
 - **Interactive Quiz**: Personalized PC recommendations based on user needs
 - **User Authentication**: Secure login/signup with social media integration
-- **Multi-language Support**: English and Polish localization
+- **Multi-language Support**: English, Polish, and Turkish localization
 - **Responsive Design**: Optimized for desktop and mobile devices
 - **Dark/Light Theme**: Dynamic theme switching
 - **3D models**: 3D model Interactivity created in the backend for fun
@@ -159,7 +159,7 @@ samples, guidance on mobile development, and a full API reference.
 - **Breakpoint**: 1100px breakpoint for responsive behavior
 
 ### Internationalization
-- **Multi-language Support**: English and Polish
+- **Multi-language Support**: English, Polish, and Turkish
 - **Localization Files**: ARB files for translation management
 - **Dynamic Language Switching**: Runtime language changes
 

@@ -1,6 +1,6 @@
 /// This file defines the state management for the application's locale (language).
 ///
-/// It uses Riverpod to allow users to switch between English and Polish.
+/// It uses Riverpod to allow users to switch between English, Polish, and Turkish.
 /// The selected locale is persisted to SharedPreferences and made available globally
 /// so that the entire UI can react to language changes.
 library;
