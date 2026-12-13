@@ -14,14 +14,18 @@ import 'package:frontend/models/quiz_provider.dart';
 import 'package:frontend/screens/builder/build_now_page.dart'
     show buildProvider;
 import 'package:frontend/widgets/navigation_bar.dart';
+import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/screens/quiz/quiz_page.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/utils/quiz_localization_helper.dart';
 
 class QuizResultsPage extends ConsumerWidget {
   const QuizResultsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final authState = ref.watch(authProvider);
     final user = authState.valueOrNull;
@@ -34,21 +38,43 @@ class QuizResultsPage extends ConsumerWidget {
             const CustomNavigationBar(),
             Expanded(
               child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.lock_outline,
-                      size: 48,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      context.l10n.signInToViewYourPersonalizedRecommendations,
-                      style: theme.textTheme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.lock_outline,
+                        size: 48,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.quizResultsSignInPrompt,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 20),
+                      ElevatedButton.icon(
+                        onPressed: () => context.go('/login'),
+                        icon: const Icon(Icons.login, size: 18),
+                        label: Text(l10n.signIn),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF6B46FF),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 12,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -95,6 +121,7 @@ class _ResultsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final displayedBuilds = builds.take(3).toList();
     final isEmpty = displayedBuilds.isEmpty;
 
@@ -108,7 +135,7 @@ class _ResultsBody extends StatelessWidget {
             children: [
               const SizedBox(height: 12),
               Text(
-                context.l10n.yourRecommendedBuilds,
+                l10n.quizResultsTitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.displaySmall?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -117,10 +144,10 @@ class _ResultsBody extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                context.l10n.basedOnYourPreferencesWeveCuratedTheseBuildsFor,
+                l10n.quizResultsSubtitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.72),
                 ),
               ),
               const SizedBox(height: 28),
@@ -129,25 +156,67 @@ class _ResultsBody extends StatelessWidget {
                     ? _EmptyRecommendations(theme: theme)
                     : _BuildGrid(builds: displayedBuilds, ref: ref),
               ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () => context.go('/build-now'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColorsDark.buttonGreen,
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 14,
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 14,
+                runSpacing: 12,
+                alignment: WrapAlignment.center,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      ref.read(quizProvider.notifier).resetQuiz();
+                      ref.read(quizStepProvider.notifier).state = 0;
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(builder: (_) => const QuizPage()),
+                      );
+                    },
+                    icon: const Icon(Icons.replay_rounded, size: 18),
+                    label: Text(
+                      l10n.quizRetake,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: BorderSide(
+                        color: AppColorsDark.buttonPurple.withValues(
+                          alpha: 0.75,
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 22,
+                        vertical: 14,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  ElevatedButton(
+                    onPressed: () => context.go('/build-now'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColorsDark.buttonGreen,
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 14,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      elevation: 0,
+                    ),
+                    child: Text(
+                      l10n.quizResultsBuildOwnButton,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                    ),
                   ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  context.l10n.buildYourOwnPc,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                ),
+                ],
               ),
             ],
           ),
@@ -202,7 +271,11 @@ class _BuildGrid extends StatelessWidget {
       }
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text(currentL10n.failedToOpenBuild(getUserFriendlyError(e)))),
+        SnackBar(
+          content: Text(
+            currentL10n.failedToOpenBuild(getUserFriendlyError(e)),
+          ),
+        ),
       );
     } finally {
       if (dialogShown && Navigator.of(context, rootNavigator: true).canPop()) {
@@ -264,19 +337,21 @@ class _EmptyRecommendations extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(Icons.search_off, size: 64, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(
-          context.l10n.noBuildsWereGeneratedForYourAnswers,
+          l10n.quizResultsEmptyTitle,
           style: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 12),
         Text(
-          context.l10n.tryAdjustingYourPreferencesAndRunTheQuizAgain,
+          l10n.quizResultsEmptySubtitle,
           style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
           textAlign: TextAlign.center,
         ),
@@ -296,52 +371,52 @@ class _BuildCard extends StatelessWidget {
   final Future<void> Function() onViewDetails;
   final bool isLoading;
 
-  String _componentTypeLabel(ComponentType type) {
+  String _componentTypeLabel(ComponentType type, AppLocalizations l10n) {
     switch (type) {
       case ComponentType.cpu:
-        return currentL10n.cpu;
+        return l10n.cpu;
       case ComponentType.gpu:
-        return currentL10n.gpu;
+        return l10n.gpu;
       case ComponentType.motherboard:
-        return currentL10n.motherboard;
+        return l10n.motherboard;
       case ComponentType.ram:
-        return currentL10n.ram;
+        return l10n.memoryRam;
       case ComponentType.storage:
-        return currentL10n.storage;
+        return l10n.storage;
       case ComponentType.psu:
-        return currentL10n.psu;
+        return l10n.powerSupply;
       case ComponentType.cooler:
-        return currentL10n.cooler;
+        return l10n.cooler;
       case ComponentType.caseFan:
-        return currentL10n.caseFan;
+        return l10n.caseFan;
       case ComponentType.pcCase:
-        return currentL10n.pcCase;
+        return l10n.pcCase;
       case ComponentType.monitor:
-        return currentL10n.monitor;
+        return l10n.monitor;
     }
   }
 
-  Widget _componentsListSection() {
+  Widget _componentsListSection(AppLocalizations l10n) {
     final components = buildData.components;
 
     final textStyle = TextStyle(
-      color: Colors.white.withOpacity(0.85),
+      color: Colors.white.withValues(alpha: 0.85),
       fontSize: 12.5,
       fontWeight: FontWeight.w500,
-      height: 1.3,
+      height: 1.35,
     );
 
     if (isLoading) {
       return Text(
-        currentL10n.loadingComponents,
-        style: textStyle.copyWith(color: Colors.white.withOpacity(0.7)),
+        l10n.quizResultsLoadingComponents,
+        style: textStyle.copyWith(color: Colors.white.withValues(alpha: 0.7)),
       );
     }
 
     if (components.isEmpty) {
       return Text(
-        currentL10n.componentsUnavailable,
-        style: textStyle.copyWith(color: Colors.white.withOpacity(0.7)),
+        l10n.quizResultsComponentsUnavailable,
+        style: textStyle.copyWith(color: Colors.white.withValues(alpha: 0.7)),
       );
     }
 
@@ -356,13 +431,13 @@ class _BuildCard extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.radio_button_checked,
-                    size: 14,
-                    color: Colors.white.withOpacity(0.75),
+                    size: 13,
+                    color: Colors.white.withValues(alpha: 0.65),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '${_componentTypeLabel(component.type)}: ${component.name}',
+                      '${_componentTypeLabel(component.type, l10n)}: ${component.name}',
                       style: textStyle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -376,134 +451,319 @@ class _BuildCard extends StatelessWidget {
     );
   }
 
-  Widget _placeholder() {
-    return Center(
-      child: Icon(
-        Icons.monitor_outlined,
-        color: Colors.white.withOpacity(0.4),
-        size: 48,
+  Widget _buildWhyItFitsSection({
+    required AppLocalizations l10n,
+    required GeneratedBuildSummary summary,
+    required Color accentColor,
+  }) {
+    final usageTitles = summary.usages
+        .map((key) => QuizLocalizationHelper.localizeAnswer(l10n, key).title)
+        .toList();
+    final highlightTexts = summary.highlights
+        .take(4)
+        .map((key) => QuizLocalizationHelper.localizeHighlight(l10n, key))
+        .toList();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF120D1E),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.quizResultsWhyFitsTitle,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 13.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          if (usageTitles.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.quizResultsBestForLabel(usageTitles.join(', ')),
+              style: TextStyle(
+                color: accentColor,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                height: 1.35,
+              ),
+            ),
+          ],
+          if (highlightTexts.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            ...highlightTexts.map(
+              (text) => Padding(
+                padding: const EdgeInsets.only(bottom: 7),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Icon(
+                        Icons.check_circle_outline,
+                        size: 15,
+                        color: accentColor,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        text,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.84),
+                          fontSize: 12.5,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     const cardColor = Color(0xFF181225);
+
+    final summary = GeneratedBuildSummary.tryParse(buildData.description);
+    final tierMeta = summary != null
+        ? QuizLocalizationHelper.localizeTier(l10n, summary.tier)
+        : null;
+    final accentColor = tierMeta?.accentColor ?? const Color(0xFF885CFF);
+    final hasImage =
+        buildData.imageUrl != null && buildData.imageUrl!.isNotEmpty;
+
+    final cardTitle = tierMeta?.title ?? buildData.name;
+    final cardDescription =
+        tierMeta?.summary ??
+        (buildData.description?.isNotEmpty == true
+            ? buildData.description!
+            : l10n.quizResultsDefaultSummary);
 
     return Container(
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(
+          color: tierMeta != null
+              ? accentColor.withValues(alpha: 0.4)
+              : Colors.white.withValues(alpha: 0.08),
+          width: tierMeta != null ? 1.4 : 1.0,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.35),
+            color: Colors.black.withValues(alpha: 0.35),
             blurRadius: 18,
             offset: const Offset(0, 10),
           ),
         ],
       ),
-      child: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AspectRatio(
-                  aspectRatio: 4 / 3,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      color: const Color(0xFF120D1E),
-                      child: isLoading
-                          ? const Center(
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : (buildData.imageUrl != null &&
-                                buildData.imageUrl!.isNotEmpty)
-                          ? Image.network(
-                              buildData.imageUrl!,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => _placeholder(),
-                            )
-                          : _placeholder(),
-                    ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (hasImage) ...[
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(
+                    buildData.imageUrl!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  buildData.name,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+              ),
+              const SizedBox(height: 14),
+            ],
+            if (tierMeta != null) ...[
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: accentColor.withValues(alpha: 0.45),
                   ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  buildData.description?.isNotEmpty == true
-                      ? buildData.description!
-                      : context.l10n.aBalancedBuildTailoredToYourPreferences,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.65),
-                    fontSize: 13,
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  context.l10n.allComponents,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                _componentsListSection(),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: isLoading ? null : onViewDetails,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: BorderSide(
-                        color: AppColorsDark.buttonPurple.withOpacity(0.6),
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      backgroundColor: AppColorsDark.buttonPurple.withOpacity(
-                        0.08,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(tierMeta.icon, size: 15, color: accentColor),
+                    const SizedBox(width: 6),
+                    Text(
+                      tierMeta.badgeLabel,
+                      style: TextStyle(
+                        color: accentColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    child: isLoading
-                        ? const SizedBox(
-                            height: 18,
-                            width: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Text(
-                            context.l10n.viewDetails,
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
+              const SizedBox(height: 12),
+            ],
+            Text(
+              cardTitle,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              cardDescription,
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.72),
+                fontSize: 13.5,
+                height: 1.45,
+              ),
+            ),
+            if (summary != null && summary.pricePln > 0) ...[
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: accentColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: accentColor.withValues(alpha: 0.28),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          l10n.quizResultsEstimatedPrice,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.75),
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        Text(
+                          QuizLocalizationHelper.formatPln(summary.pricePln),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.quizResultsPriceDisclaimer,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.55),
+                        fontSize: 11.5,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (summary != null) ...[
+              const SizedBox(height: 14),
+              _buildWhyItFitsSection(
+                l10n: l10n,
+                summary: summary,
+                accentColor: accentColor,
+              ),
+            ],
+            const SizedBox(height: 12),
+            Theme(
+              data: Theme.of(
+                context,
+              ).copyWith(dividerColor: Colors.transparent),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: const Color(0xFF120D1E),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.08),
+                  ),
+                ),
+                child: ExpansionTile(
+                  tilePadding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 2,
+                  ),
+                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                  iconColor: Colors.white70,
+                  collapsedIconColor: Colors.white70,
+                  title: Text(
+                    l10n.quizResultsShowAllComponents(
+                      buildData.components.length,
+                    ),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  children: [_componentsListSection(l10n)],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: isLoading ? null : onViewDetails,
+                icon: isLoading
+                    ? const SizedBox(
+                        height: 16,
+                        width: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.tune_rounded, size: 18),
+                label: Text(
+                  l10n.quizResultsCustomizeButton,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColorsDark.buttonPurple,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -519,6 +779,8 @@ class _ResultsError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -526,14 +788,14 @@ class _ResultsError extends StatelessWidget {
           const Icon(Icons.error_outline, size: 56),
           const SizedBox(height: 16),
           Text(
-            context.l10n.unableToLoadYourBuilds(getUserFriendlyError(error)),
+            '${l10n.quizResultsLoadError}\n${getUserFriendlyError(error)}',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh),
-            label: Text(context.l10n.retry),
+            label: Text(l10n.retry),
           ),
         ],
       ),

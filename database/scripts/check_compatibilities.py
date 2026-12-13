@@ -340,13 +340,11 @@ class DatabaseConnection:
 def insert_always_compatible_pairs_sql(db: DatabaseConnection) -> int:
     """
     Insert all "always compatible" pairs using SQL CROSS JOIN.
-    This avoids loading billions of rows into Python memory.
-    Returns the estimated number of rows inserted.
+    Skips any pairing that already exists in ComponentCompatibilities.
     """
     total_inserted = 0
     now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
-    
-    # Define the always-compatible pairings: (type1, type2)
+
     always_compatible_pairs = [
         ("COOLER", "MOTHERBOARD"),
         ("GPU", "MOTHERBOARD"),
@@ -354,56 +352,59 @@ def insert_always_compatible_pairs_sql(db: DatabaseConnection) -> int:
         ("CASE_FAN", "CASE"),
         ("MONITOR", "GPU"),
     ]
-    
+
     for type1, type2 in always_compatible_pairs:
+        # Skip if this pairing is already populated (safe for --resume-count)
+        db.execute(
+            """
+            SELECT TOP 1 1
+            FROM ComponentCompatibilities cc
+            JOIN Components c1 ON cc.ComponentId = c1.Id
+            JOIN Components c2 ON cc.CompatibleComponentId = c2.Id
+            WHERE c1.Type = ? AND c2.Type = ?
+            """,
+            (type1, type2),
+        )
+        if db.fetchone():
+            logger.info(f"  Skipping {type1} <-> {type2} (already populated)")
+            continue
+
         logger.info(f"  Inserting {type1} <-> {type2} (always compatible)...")
-        
-        # Insert type1 -> type2
+
         insert_sql_forward = f"""
-            INSERT INTO ComponentCompatibilities (Id, ComponentId, CompatibleComponentId, DatabaseEntryAt, LastEditedAt, Note)
-            SELECT 
-                NEWID(),
-                c1.Id,
-                c2.Id,
-                '{now}',
-                '{now}',
-                NULL
+            INSERT INTO ComponentCompatibilities WITH (TABLOCK)
+                (Id, ComponentId, CompatibleComponentId, DatabaseEntryAt, LastEditedAt, Note)
+            SELECT NEWID(), c1.Id, c2.Id, '{now}', '{now}', NULL
             FROM Components c1
             CROSS JOIN Components c2
             WHERE c1.Type = '{type1}' AND c2.Type = '{type2}'
         """
-        
+
+        insert_sql_reverse = f"""
+            INSERT INTO ComponentCompatibilities WITH (TABLOCK)
+                (Id, ComponentId, CompatibleComponentId, DatabaseEntryAt, LastEditedAt, Note)
+            SELECT NEWID(), c2.Id, c1.Id, '{now}', '{now}', NULL
+            FROM Components c1
+            CROSS JOIN Components c2
+            WHERE c1.Type = '{type1}' AND c2.Type = '{type2}'
+        """
+
         try:
             db.execute(insert_sql_forward)
             forward_count = db.cursor.rowcount
             db.commit()
-            
-            # Insert type2 -> type1 (reverse direction)
-            insert_sql_reverse = f"""
-                INSERT INTO ComponentCompatibilities (Id, ComponentId, CompatibleComponentId, DatabaseEntryAt, LastEditedAt, Note)
-                SELECT 
-                    NEWID(),
-                    c2.Id,
-                    c1.Id,
-                    '{now}',
-                    '{now}',
-                    NULL
-                FROM Components c1
-                CROSS JOIN Components c2
-                WHERE c1.Type = '{type1}' AND c2.Type = '{type2}'
-            """
+
             db.execute(insert_sql_reverse)
             reverse_count = db.cursor.rowcount
             db.commit()
-            
+
             pair_total = forward_count + reverse_count
             total_inserted += pair_total
             logger.info(f"    {type1} <-> {type2}: {pair_total} pairs inserted")
-            
         except pyodbc.Error as e:
             logger.error(f"Failed to insert {type1} <-> {type2}: {e}")
             raise
-    
+
     return total_inserted
 
 
@@ -473,42 +474,44 @@ def set_recovery_model_simple(db: DatabaseConnection) -> Optional[str]:
     Returns the original recovery model name, or None if change failed.
     """
     try:
-        # Get current recovery model
         db.execute("SELECT name, recovery_model_desc FROM sys.databases WHERE database_id = DB_ID()")
         row = db.fetchone()
         if not row:
             return None
-        
-        db_name = row[0]
-        original_model = row[1]
-        
+
+        db_name, original_model = row[0], row[1]
         if original_model == "SIMPLE":
             logger.info("Recovery model is already SIMPLE")
             return None
-        
-        # Try to set to SIMPLE
-        db.execute(f"ALTER DATABASE [{db_name}] SET RECOVERY SIMPLE")
+
         db.commit()
-        logger.info(f"Changed recovery model from {original_model} to SIMPLE")
-        return original_model
+        db.connection.autocommit = True
+        try:
+            db.execute(f"ALTER DATABASE [{db_name}] SET RECOVERY SIMPLE")
+            logger.info(f"Changed recovery model from {original_model} to SIMPLE")
+            return original_model
+        finally:
+            db.connection.autocommit = False
     except pyodbc.Error as e:
         logger.warning(f"Could not change recovery model (may require elevated permissions): {e}")
         return None
 
 
 def restore_recovery_model(db: DatabaseConnection, original_model: str) -> None:
-    """Restore the database recovery model to its original setting."""
     if not original_model:
         return
-    
     try:
         db.execute("SELECT name FROM sys.databases WHERE database_id = DB_ID()")
         row = db.fetchone()
         if row:
             db_name = row[0]
-            db.execute(f"ALTER DATABASE [{db_name}] SET RECOVERY {original_model}")
             db.commit()
-            logger.info(f"Restored recovery model to {original_model}")
+            db.connection.autocommit = True
+            try:
+                db.execute(f"ALTER DATABASE [{db_name}] SET RECOVERY {original_model}")
+                logger.info(f"Restored recovery model to {original_model}")
+            finally:
+                db.connection.autocommit = False
     except pyodbc.Error as e:
         logger.warning(f"Could not restore recovery model: {e}")
 
@@ -518,47 +521,78 @@ def restore_recovery_model(db: DatabaseConnection, original_model: str) -> None:
 # ========================================================================== #
 
 class CSVCompatibilityWriter:
-    """Writes compatibility results directly to a CSV file to avoid memory issues."""
-    
-    def __init__(self, filepath: str):
+    """Writes compatibility pairs in chunked CSV files and bulk-inserts each chunk."""
+
+    def __init__(
+        self,
+        filepath: str,
+        db: Optional[DatabaseConnection] = None,
+        server_csv_path: Optional[str] = None,
+        batch_size: int = 50000,
+        chunk_rows: int = 5_000_000,
+    ):
         self.filepath = filepath
+        self.db = db
+        self.server_csv_path = server_csv_path
+        self.batch_size = batch_size
+        self.chunk_rows = chunk_rows
         self.file = None
         self.writer = None
         self.count = 0
-    
-    def __enter__(self):
-        self.file = open(self.filepath, 'w', newline='', encoding='utf-8')
+        self.chunk_count = 0
+        self.total_inserted = 0
+        self.chunk_index = 0
+
+    def _open_new_chunk(self) -> None:
+        self.file = open(self.filepath, "w", newline="", encoding="utf-8")
         self.writer = csv.writer(self.file)
+        self.chunk_count = 0
+
+    def _flush_chunk(self) -> None:
+        if not self.file:
+            return
+        self.file.close()
+        self.file = None
+        self.writer = None
+
+        if self.chunk_count > 0 and self.db is not None:
+            self.chunk_index += 1
+            logger.info(
+                f"Flushing chunk {self.chunk_index} ({self.chunk_count:,} rows) via BULK INSERT..."
+            )
+            inserted = bulk_insert_from_csv(
+                self.db,
+                self.filepath,
+                resume_skip_count=0,
+                batch_size=self.batch_size,
+                server_csv_path=self.server_csv_path,
+            )
+            self.total_inserted += inserted
+            if os.path.exists(self.filepath):
+                os.remove(self.filepath)
+
+    def __enter__(self):
+        self._open_new_chunk()
         return self
-    
+
     def __exit__(self, exc_type, exc_val, exc_tb):
-        if self.file:
+        if exc_type is None:
+            self._flush_chunk()
+        elif self.file:
             self.file.close()
         return False
-    
+
     def write_pair(self, component_id: str, compatible_component_id: str) -> None:
-        """Write a compatibility pair to the CSV file (both directions)."""
         now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-        
-        # Write both directions
-        self.writer.writerow([
-            str(uuid.uuid4()),
-            component_id,
-            compatible_component_id,
-            now,
-            now,
-            ""  # Note (empty)
-        ])
-        self.writer.writerow([
-            str(uuid.uuid4()),
-            compatible_component_id,
-            component_id,
-            now,
-            now,
-            ""  # Note (empty)
-        ])
+        self.writer.writerow([str(uuid.uuid4()), component_id, compatible_component_id, now, now, ""])
+        self.writer.writerow([str(uuid.uuid4()), compatible_component_id, component_id, now, now, ""])
         self.count += 2
-    
+        self.chunk_count += 2
+
+        if self.chunk_count >= self.chunk_rows:
+            self._flush_chunk()
+            self._open_new_chunk()
+
     def get_count(self) -> int:
         return self.count
     
@@ -642,58 +676,59 @@ def _client_side_insert(db: DatabaseConnection, csv_filepath: str, resume_skip_c
             db.cursor.fast_executemany = original_fast_setting
             
 
-def bulk_insert_from_csv(db: DatabaseConnection, csv_filepath: str, resume_skip_count: int = 0, batch_size: int = 1000) -> int:
+def bulk_insert_from_csv(
+    db: DatabaseConnection,
+    csv_filepath: str,
+    resume_skip_count: int = 0,
+    batch_size: int = 1000,
+    server_csv_path: Optional[str] = None,
+) -> int:
     """
-    Use SQL BULK INSERT to load compatibility records from CSV file.
-    Returns the number of inserted records.
+    Perform a BULK INSERT from a CSV file into the ComponentCompatibilities table.
+    If server_csv_path is provided, it will be used as the path for the BULK INSERT command.
     """
-    # BULK INSERT requires an absolute path accessible by SQL Server
-    abs_path = os.path.abspath(csv_filepath)
-    
-    # Calculate FIRSTROW (1-based)
+    sql_path = server_csv_path or os.path.abspath(csv_filepath)
     first_row = resume_skip_count + 1
-    
-    # Use BULK INSERT command
+    row_terminator = "0x0d0a" if os.name == "nt" else "\\n"
+
     bulk_insert_sql = f"""
         BULK INSERT ComponentCompatibilities
-        FROM '{abs_path}'
+        FROM '{sql_path}'
         WITH (
             FIELDTERMINATOR = ',',
-            ROWTERMINATOR = '\\n',
+            ROWTERMINATOR = '{row_terminator}',
             TABLOCK,
             BATCHSIZE = {batch_size},
             FIRSTROW = {first_row}
         )
     """
-    
+
     try:
         if resume_skip_count > 0:
-            logger.info(f"Resuming BULK INSERT from row {first_row}...")
+            logger.info(f"Resuming BULK INSERT from row {first_row} using {sql_path}...")
         else:
-            logger.info(f"Running BULK INSERT from {abs_path}...")
+            logger.info(f"Running BULK INSERT from {sql_path}...")
+
+        db.execute("SELECT COUNT_BIG(*) FROM ComponentCompatibilities")
+        before_count = db.fetchone()[0]
+
         db.execute(bulk_insert_sql)
         db.commit()
-        
-        # Get the count of inserted rows
-        db.execute("SELECT @@ROWCOUNT")
-        row = db.fetchone()
-        count = row[0] if row else 0
-        
+
+        db.execute("SELECT COUNT_BIG(*) FROM ComponentCompatibilities")
+        after_count = db.fetchone()[0]
+        count = after_count - before_count
+
         logger.info(f"BULK INSERT completed: {count} records inserted")
         return count
     except pyodbc.Error as e:
-        error_msg = str(e)
-        logger.warning(f"Server-side BULK INSERT failed. This is common if SQL Server is remote or containerized.")
-        logger.warning(f"SQL Error: {error_msg}")
-        
-        # Rollback any partial transaction from the failed attempt
+        logger.warning("Server-side BULK INSERT failed. Falling back to client-side insertion.")
+        logger.warning(f"SQL Error: {e}")
         try:
             db.connection.rollback()
-        except:
+        except Exception:
             pass
-        
-        logger.info("Falling back to optimized client-side insertion (fast_executemany)...")
-        return _client_side_insert(db, csv_filepath, resume_skip_count)
+        return _client_side_insert(db, csv_filepath, resume_skip_count, batch_size)
     
 
 # ========================================================================== #
@@ -2003,6 +2038,27 @@ def parse_args() -> argparse.Namespace:
         help="Resume processing after skipping this many compatibility pairs"
     )
     
+    parser.add_argument(
+        "--csv-path",
+        default=os.path.join(tempfile.gettempdir(), "kazabuild_compat_export.csv"),
+        help="Local path for the compatibility CSV file"
+    )
+    parser.add_argument(
+        "--server-csv-path",
+        default=None,
+        help="Path to the CSV file as seen by SQL Server (e.g. /import/kazabuild_compat_export.csv in Docker)"
+    )
+    parser.add_argument(
+        "--keep-csv",
+        action="store_true",
+        help="Do not delete the CSV file after completion"
+    )
+    parser.add_argument(
+        "--skip-always-compatible",
+        action="store_true",
+        help="Skip Phase 4 (always-compatible SQL pairs)"
+    )
+    
     return parser.parse_args()
 
 
@@ -2021,7 +2077,7 @@ def main() -> int:
     db = DatabaseConnection(args.connection_string, args.odbc_driver)
     
     # Track resources for cleanup
-    csv_filepath = os.path.join(tempfile.gettempdir(), "kazabuild_compat_export.csv")
+    csv_filepath = args.csv_path
     original_recovery_model = None
     saved_indexes = []
     
@@ -2094,6 +2150,11 @@ def main() -> int:
         if is_resuming:
             logger.info(f"Resume requested - skipping Phase 1 (Cleaning) and first {args.resume_count} pairs")
             
+            # Save and drop non-clustered indexes
+            saved_indexes = get_nonclustered_indexes(db)
+            if saved_indexes:
+                drop_indexes(db, saved_indexes)
+            
             # Try to set recovery model to SIMPLE
             original_recovery_model = set_recovery_model_simple(db)
             
@@ -2130,12 +2191,19 @@ def main() -> int:
             logger.info(f"Writing to CSV: {csv_filepath}")
             
             complex_count = 0
-            with CSVCompatibilityWriter(csv_filepath) as csv_writer:
-                complex_count = generate_complex_compatibilities_to_csv(
+            with CSVCompatibilityWriter(
+                csv_filepath,
+                db=db,
+                server_csv_path=args.server_csv_path,
+                batch_size=args.batch_size,
+                chunk_rows=5_000_000,
+            ) as csv_writer:
+                generate_complex_compatibilities_to_csv(
                     csv_writer,
-                    cpus, motherboards, cases, gpus, memories, 
-                    storages, psus, coolers, case_fans
+                    cpus, motherboards, cases, gpus, memories,
+                    storages, psus, coolers, case_fans,
                 )
+                bulk_inserted = csv_writer.total_inserted
             
             csv_records = complex_count * 2  # Both directions were written
             logger.info(f"CSV file created with {csv_records} records")
@@ -2147,21 +2215,23 @@ def main() -> int:
         logger.info("PHASE 3: BULK INSERT from CSV")
         logger.info("=" * 70)
         
-        bulk_inserted = bulk_insert_from_csv(db, csv_filepath, args.resume_count, args.batch_size)
+        #bulk_inserted = bulk_insert_from_csv(db, csv_filepath, args.resume_count, args.batch_size, args.server_csv_path)
         
         # Cleanup CSV file
-        if csv_filepath and os.path.exists(csv_filepath):
+        if not args.keep_csv and csv_filepath and os.path.exists(csv_filepath):
             os.remove(csv_filepath)
             logger.info(f"Removed temporary CSV file: {csv_filepath}")
         
         # ================================================================== #
         # PHASE 4: Insert always-compatible pairs via SQL                    #
         # ================================================================== #
-        logger.info("=" * 70)
-        logger.info("PHASE 4: Inserting always-compatible pairs via SQL")
-        logger.info("=" * 70)
-        
-        always_compat_count = insert_always_compatible_pairs_sql(db)
+        always_compat_count = 0
+        if not args.skip_always_compatible:
+            logger.info("=" * 70)
+            logger.info("PHASE 4: Inserting always-compatible pairs via SQL")
+            logger.info("=" * 70)
+            
+            always_compat_count = insert_always_compatible_pairs_sql(db)
         
         # ================================================================== #
         # PHASE 5: Restore database settings                                 #
@@ -2174,6 +2244,7 @@ def main() -> int:
         if saved_indexes:
             logger.info("Recreating indexes...")
             recreate_indexes(db, saved_indexes)
+            saved_indexes = []
         
         # Restore recovery model
         if original_recovery_model:
@@ -2212,14 +2283,6 @@ def main() -> int:
         logger.exception(f"Unexpected error: {e}")
         return 1
     finally:
-        # Cleanup on error
-        if csv_filepath and os.path.exists(csv_filepath):
-            try:
-                os.remove(csv_filepath)
-                logger.info(f"Cleaned up temporary CSV file: {csv_filepath}")
-            except:
-                pass
-        
         # Try to restore indexes if they were dropped
         if saved_indexes:
             try:

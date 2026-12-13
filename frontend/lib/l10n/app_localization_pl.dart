@@ -3911,58 +3911,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get noQuestionsAvailable => 'Brak dostępnych pytań';
-
-  @override
-  String get errorLoadingQuestions => 'Błąd ładowania pytań';
-
-  @override
-  String get weCouldNotFindComponentsThatMatchYourAnswers =>
-      'Nie znaleźliśmy komponentów pasujących do Twoich odpowiedzi. Rozwiąż quiz ponownie.';
-
-  @override
-  String get failedToGenerateBuildsPleaseTryAgain =>
-      'Nie udało się wygenerować buildów. Spróbuj ponownie.';
-
-  @override
-  String stepOf(Object currentStep, Object totalSteps) {
-    return 'Krok $currentStep z $totalSteps';
-  }
-
-  @override
   String get back => 'Wstecz';
-
-  @override
-  String get selectionRequired => 'Wymagany wybór';
-
-  @override
-  String get pleaseChooseAtLeastOneAnswerToContinue =>
-      'Wybierz co najmniej jedną odpowiedź, aby kontynuować.';
-
-  @override
-  String get generatingYour3RecommendedBuilds =>
-      'Generowanie 3 rekomendowanych buildów...';
-
-  @override
-  String get werePreparingABatchOf3BuildsBasedOn =>
-      'Przygotowujemy zestaw 3 buildów na podstawie Twoich odpowiedzi.';
-
-  @override
-  String get retakeQuiz => 'Rozwiąż quiz ponownie';
-
-  @override
-  String get signInToViewYourPersonalizedRecommendations =>
-      'Zaloguj się, aby zobaczyć spersonalizowane rekomendacje.';
-
-  @override
-  String get yourRecommendedBuilds => 'Twoje rekomendowane buildy';
-
-  @override
-  String get basedOnYourPreferencesWeveCuratedTheseBuildsFor =>
-      'Przygotowaliśmy te buildy na podstawie Twoich preferencji';
-
-  @override
-  String get buildYourOwnPc => 'Zbuduj własny komputer';
 
   @override
   String get unableToLoadComponentsForThisBuild =>
@@ -3974,30 +3923,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get noBuildsWereGeneratedForYourAnswers =>
-      'Nie wygenerowano buildów dla Twoich odpowiedzi.';
-
-  @override
-  String get tryAdjustingYourPreferencesAndRunTheQuizAgain =>
-      'Spróbuj zmienić preferencje i rozwiązać quiz ponownie.';
-
-  @override
-  String get componentsUnavailable => 'Komponenty niedostępne';
-
-  @override
-  String get aBalancedBuildTailoredToYourPreferences =>
-      'Zrównoważony build dopasowany do Twoich preferencji.';
-
-  @override
   String get allComponents => 'Wszystkie komponenty';
-
-  @override
-  String get viewDetails => 'Zobacz szczegóły';
-
-  @override
-  String unableToLoadYourBuilds(Object error) {
-    return 'Nie udało się załadować Twoich buildów.\n$error';
-  }
 
   @override
   String get backendServerIsNotRespondingPleaseCheckIfThe =>
@@ -4745,4 +4671,477 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get pageNotFound => 'Nie znaleziono strony';
+
+  @override
+  String get homeQuizCardTitle => 'Dobierz zestaw PC';
+
+  @override
+  String get homeQuizCardBadge => 'Polecane dla początkujących';
+
+  @override
+  String get homeQuizCardDescription =>
+      'Odpowiedz na 4 proste pytania, aby otrzymać 3 gotowe zestawy PC dopasowane do Twoich potrzeb i budżetu.';
+
+  @override
+  String get homeQuizCardAction => 'Rozpocznij kreator';
+
+  @override
+  String get homeBuilderCardTitle => 'Złóż komputer samodzielnie';
+
+  @override
+  String get homeBuilderCardBadge => 'Pełna kontrola ręczna';
+
+  @override
+  String get homeBuilderCardDescription =>
+      'Wybierz każdy podzespół ręcznie z automatycznym sprawdzaniem kompatybilności i szacowaniem cen.';
+
+  @override
+  String get homeBuilderCardAction => 'Otwórz konfigurator PC';
+
+  @override
+  String get quizIntroTitle => 'Dobierzmy odpowiedni komputer dla Ciebie!';
+
+  @override
+  String get quizIntroSubtitle =>
+      'Odpowiedz na 4 krótkie pytania w około minutę, aby otrzymać 3 dopasowane zestawy PC!';
+
+  @override
+  String get quizIntroStep1Title =>
+      '1. Powiedz nam, do czego będzie służył komputer';
+
+  @override
+  String get quizIntroStep1Desc =>
+      'Wybierz codzienne zadania, gry, pracę kreatywną lub specjalistyczne programy.';
+
+  @override
+  String get quizIntroStep2Title => '2. Wybierz priorytety i budżet';
+
+  @override
+  String get quizIntroStep2Desc =>
+      'Wskaż, co jest dla Ciebie najważniejsze i wybierz przedział cenowy w PLN.';
+
+  @override
+  String get quizIntroStep3Title => '3. Porównaj 3 dopasowane zestawy';
+
+  @override
+  String get quizIntroStep3Desc =>
+      'Sprawdź specjalnie przygotowane opisy dla każdego poziomu cenowego, aby zobaczyć, który najlepiej odpowiada Twoim potrzebom.';
+
+  @override
+  String get quizIntroForSomeoneElseTitle =>
+      'Składasz komputer dla kogoś innego?';
+
+  @override
+  String get quizIntroForSomeoneElseDesc =>
+      'Po prostu odpowiadaj na pytania tak, jakbyś był osobą, która będzie korzystać z tego komputera!';
+
+  @override
+  String get quizIntroSignInTitle =>
+      'Wymagane logowanie, aby wygenerować zestawy';
+
+  @override
+  String get quizIntroSignInDesc =>
+      'Zaloguj się najpierw, abyśmy mogli zapisać Twoje odpowiedzi i wygenerować 3 spersonalizowane zestawy PC.';
+
+  @override
+  String get quizIntroStartButton => 'Rozpocznij ankietę';
+
+  @override
+  String get quizNoQuestions => 'Brak dostępnych pytań';
+
+  @override
+  String get quizErrorLoading => 'Błąd ładowania pytań';
+
+  @override
+  String quizStepOf(Object current, Object total) {
+    return 'Krok $current z $total';
+  }
+
+  @override
+  String get quizSelectOneHint => 'Wybierz jedną opcję';
+
+  @override
+  String get quizSelectMultipleHint => 'Możesz wybrać jedną lub więcej opcji';
+
+  @override
+  String get quizOptionalHint =>
+      'Opcjonalne — wybierz ważne dla Ciebie cechy lub pomiń ten krok';
+
+  @override
+  String get quizBack => 'Wstecz';
+
+  @override
+  String get quizSkip => 'Pomiń';
+
+  @override
+  String get quizGenerateBuilds => 'Generuj zestawy';
+
+  @override
+  String get quizSelectionRequiredTitle => 'Wymagany wybór';
+
+  @override
+  String get quizSelectionRequiredMessage =>
+      'Wybierz co najmniej jedną odpowiedź, aby kontynuować.';
+
+  @override
+  String get quizOk => 'OK';
+
+  @override
+  String get quizGeneratingTitle => 'Generowanie 3 polecanych zestawów...';
+
+  @override
+  String get quizGeneratingSubtitle =>
+      'Dopasowujemy kompatybilne podzespoły w PLN na podstawie Twoich odpowiedzi.';
+
+  @override
+  String get quizNoMatchingComponents =>
+      'Nie znaleziono podzespołów pasujących do Twoich odpowiedzi. Rozwiąż quiz ponownie i zmień wybrane opcje.';
+
+  @override
+  String get quizGenerationFailed =>
+      'Nie udało się wygenerować zestawów. Spróbuj ponownie.';
+
+  @override
+  String get quizTryAgain => 'Spróbuj ponownie';
+
+  @override
+  String get quizRetake => 'Powtórz quiz';
+
+  @override
+  String get quizQ01Usage => 'Do czego głównie będziesz używać tego komputera?';
+
+  @override
+  String get quizAUsageEverydayTitle => 'Codzienny użytek i nauka';
+
+  @override
+  String get quizAUsageEverydayDesc =>
+      'Przeglądanie internetu, filmy, pakiet biurowy i zajęcia online.';
+
+  @override
+  String get quizAUsageGamingTitle => 'Gry komputerowe';
+
+  @override
+  String get quizAUsageGamingDesc =>
+      'Płynne granie w nowoczesne gry 3D z dobrą jakością grafiki.';
+
+  @override
+  String get quizAUsageCreativeTitle => 'Obróbka zdjęć i wideo';
+
+  @override
+  String get quizAUsageCreativeDesc =>
+      'Montaż filmów, grafika komputerowa, rysowanie i tworzenie treści.';
+
+  @override
+  String get quizAUsage3dTitle => 'Projektowanie 3D i inżynieria';
+
+  @override
+  String get quizAUsage3dDesc =>
+      'Modelowanie 3D, programy CAD, architektura i renderowanie.';
+
+  @override
+  String get quizAUsageCodingAiTitle => 'Programowanie, dane i AI';
+
+  @override
+  String get quizAUsageCodingAiDesc =>
+      'Tworzenie oprogramowania, analiza danych i praca ze sztuczną inteligencją.';
+
+  @override
+  String get quizAUsageStreamingTitle => 'Streaming i muzyka';
+
+  @override
+  String get quizAUsageStreamingDesc =>
+      'Transmisje na żywo, nagrywanie wideo oraz produkcja muzyki.';
+
+  @override
+  String get quizQ02Workload => 'Jak wymagające są Twoje codzienne zadania?';
+
+  @override
+  String get quizAWorkloadLightTitle => 'Lekkie i podstawowe';
+
+  @override
+  String get quizAWorkloadLightDesc =>
+      'Podstawowe aplikacje, kilka kart przeglądarki lub okazjonalne lekkie gry.';
+
+  @override
+  String get quizAWorkloadModerateTitle => 'Regularna wielozadaniowość';
+
+  @override
+  String get quizAWorkloadModerateDesc =>
+      'Wiele otwartych programów, regularne granie lub projekty hobbystyczne.';
+
+  @override
+  String get quizAWorkloadHeavyTitle => 'Intensywna codzienna praca';
+
+  @override
+  String get quizAWorkloadHeavyDesc =>
+      'Długie sesje w grach, duże pliki lub wymagające oprogramowanie.';
+
+  @override
+  String get quizAWorkloadProTitle => 'Profesjonalna stacja robocza';
+
+  @override
+  String get quizAWorkloadProDesc =>
+      'Praca zawodowa z renderowaniem, trenowaniem AI lub ciężką produkcją.';
+
+  @override
+  String get quizQ03Priority =>
+      'Co jest dla Ciebie najważniejsze w komputerze?';
+
+  @override
+  String get quizAPriorityGraphicsTitle => 'Mocna grafika';
+
+  @override
+  String get quizAPriorityGraphicsDesc =>
+      'Więcej detali graficznych i wyższa ostrość obrazu na monitorze.';
+
+  @override
+  String get quizAPriorityMultitaskingTitle => 'Szybka wielozadaniowość';
+
+  @override
+  String get quizAPriorityMultitaskingDesc =>
+      'Dodatkowe rdzenie procesora do płynnej pracy w wielu programach naraz.';
+
+  @override
+  String get quizAPriorityQuietTitle => 'Cicha praca';
+
+  @override
+  String get quizAPriorityQuietDesc =>
+      'Niski poziom hałasu wentylatorów do skupienia, nagrywania lub wspólnych pokoi.';
+
+  @override
+  String get quizAPriorityReliabilityTitle => 'Szybki i niezawodny dysk';
+
+  @override
+  String get quizAPriorityReliabilityDesc =>
+      'Dysk SSD zapewniający szybkie uruchamianie systemu i programów.';
+
+  @override
+  String get quizAPriorityLooksTitle => 'Nowoczesny wygląd i podświetlenie';
+
+  @override
+  String get quizAPriorityLooksDesc =>
+      'Estetyczna obudowa i konfigurowalne podświetlenie RGB.';
+
+  @override
+  String get quizQ04Budget => 'Jaki jest Twój budżet?';
+
+  @override
+  String get quizABudgetEntryTitle => '2 000 – 3 200 zł';
+
+  @override
+  String get quizABudgetEntryDesc =>
+      'Poziom podstawowy do codziennego użytku i lekkich zadań.';
+
+  @override
+  String get quizABudgetBalancedTitle => '3 200 – 4 800 zł';
+
+  @override
+  String get quizABudgetBalancedDesc =>
+      'Zrównoważona cena i wydajność dla większości użytkowników.';
+
+  @override
+  String get quizABudgetMidHighTitle => '4 800 – 7 000 zł';
+
+  @override
+  String get quizABudgetMidHighDesc =>
+      'Wyższa średnia półka do płynnych gier i pracy twórczej.';
+
+  @override
+  String get quizABudgetPerformanceTitle => '7 000 – 10 500 zł';
+
+  @override
+  String get quizABudgetPerformanceDesc =>
+      'Wysoka wydajność do wymagających gier i ciężkich programów.';
+
+  @override
+  String get quizABudgetEnthusiastTitle => '10 500 – 15 000 zł';
+
+  @override
+  String get quizABudgetEnthusiastDesc =>
+      'Sprzęt najwyższej klasy zapewniający maksymalną moc i zapas na lata.';
+
+  @override
+  String get quizResultsSignInPrompt =>
+      'Zaloguj się, aby zobaczyć swoje spersonalizowane rekomendacje.';
+
+  @override
+  String get quizResultsTitle => 'Twoje polecane zestawy';
+
+  @override
+  String get quizResultsSubtitle =>
+      'Na podstawie Twoich odpowiedzi przygotowaliśmy 3 kompatybilne zestawy w różnych przedziałach cenowych.';
+
+  @override
+  String get quizResultsEmptyTitle =>
+      'Nie wygenerowano zestawów dla Twoich odpowiedzi.';
+
+  @override
+  String get quizResultsEmptySubtitle =>
+      'Spróbuj zmienić wybrane preferencje i uruchomić quiz ponownie.';
+
+  @override
+  String get quizResultsLoadError => 'Nie udało się załadować Twoich zestawów.';
+
+  @override
+  String get quizResultsBuildOwnButton => 'Złóż własny komputer';
+
+  @override
+  String get quizResultsEstimatedPrice => 'Szacowana cena';
+
+  @override
+  String get quizResultsPriceDisclaimer =>
+      'Szacowana suma w PLN. Sprawdź aktualne ceny bezpośrednio u sprzedawców.';
+
+  @override
+  String get quizResultsWhyFitsTitle => 'Dlaczego ten zestaw do Ciebie pasuje';
+
+  @override
+  String quizResultsBestForLabel(Object usages) {
+    return 'Dopasowany do: $usages';
+  }
+
+  @override
+  String quizResultsShowAllComponents(Object count) {
+    return 'Pokaż wszystkie podzespoły ($count)';
+  }
+
+  @override
+  String get quizResultsLoadingComponents => 'Ładowanie podzespołów...';
+
+  @override
+  String get quizResultsComponentsUnavailable => 'Podzespoły niedostępne';
+
+  @override
+  String get quizResultsCustomizeButton => 'Dostosuj w konfiguratorze';
+
+  @override
+  String get quizResultsDefaultSummary =>
+      'Zrównoważony zestaw dopasowany do Twoich preferencji.';
+
+  @override
+  String get quizTierBudgetBadge => 'Oszczędny';
+
+  @override
+  String get quizTierBudgetTitle => 'Zestaw ekonomiczny';
+
+  @override
+  String get quizTierBudgetSummary =>
+      'Spełnia najważniejsze wymagania przy zachowaniu ceny w dolnej granicy Twojego budżetu.';
+
+  @override
+  String get quizTierBalancedBadge => 'Zrównoważony wybór';
+
+  @override
+  String get quizTierBalancedTitle => 'Polecany uniwersalny';
+
+  @override
+  String get quizTierBalancedSummary =>
+      'Zapewnia najlepszy balans między codzienną szybkością, wydajnością graficzną a ceną.';
+
+  @override
+  String get quizTierPerformanceBadge => 'Maksymalna moc';
+
+  @override
+  String get quizTierPerformanceTitle => 'Zestaw wydajnościowy';
+
+  @override
+  String get quizTierPerformanceSummary =>
+      'Wykorzystuje górny zakres budżetu dla mocniejszych podzespołów i dłuższego zapasu wydajności.';
+
+  @override
+  String get quizHighlightHighVramGpu =>
+      'Karta graficzna z dużą pamięcią do wymagających gier 3D, renderowania i zaawansowanej grafiki.';
+
+  @override
+  String get quizHighlightCapableGpu =>
+      'Dedykowana karta graficzna odpowiednia do płynnego grania i pracy w aplikacjach twórczych.';
+
+  @override
+  String get quizHighlightMultiCoreCpu =>
+      'Wielordzeniowy procesor zapewniający płynną pracę przy wielu otwartych programach.';
+
+  @override
+  String get quizHighlightLargeRam =>
+      'Duża ilość pamięci RAM do obszernych projektów, montażu i pracy wielozadaniowej.';
+
+  @override
+  String get quizHighlightSolidRam =>
+      'Solidna ilość pamięci RAM do wygodnej codziennej pracy i gier.';
+
+  @override
+  String get quizHighlightFastSsd =>
+      'Szybki dysk SSD gwarantujący sprawne uruchamianie systemu i krótkie czasy ładowania.';
+
+  @override
+  String get quizHighlightQuietCooling =>
+      'Ciche chłodzenie dobrane z myślą o komfortowej, cichej pracy na co dzień.';
+
+  @override
+  String get quizHighlightHighResMonitor =>
+      'Monitor o wysokiej rozdzielczości zapewniający ostry obraz i większą przestrzeń roboczą.';
+
+  @override
+  String get quizHighlightHighRefreshMonitor =>
+      'Monitor o wysokim odświeżaniu gwarantujący płynny ruch i szybką reakcję w grach.';
+
+  @override
+  String get quizHighlightRgbAesthetics =>
+      'Podzespoły gotowe do podświetlenia zapewniające nowoczesny, personalizowany wygląd.';
+
+  @override
+  String get adminQuizKeyNotice =>
+      'Uwaga: Główne pytania i odpowiedzi używają stałych kluczy bazy danych powiązanych z logiką generowania zestawów i tłumaczeniami aplikacji. Nie zmieniaj nazw głównych kluczy bez jednoczesnej aktualizacji backendu i tłumaczeń.';
+
+  @override
+  String adminQuizKeyLabel(Object key) {
+    return 'Klucz: $key';
+  }
+
+  @override
+  String get quizHighlightLowestCostOption =>
+      'Najbardziej opłacalny wybór w Twoim budżecie, zostawiający zapas na akcesoria lub oszczędności.';
+
+  @override
+  String get quizHighlightStrongestGraphics =>
+      'Zawiera najmocniejszą kartę graficzną spośród 3 propozycji dla najlepszej jakości obrazu.';
+
+  @override
+  String get quizHighlightStrongestProcessor =>
+      'Zawiera najwydajniejszy procesor spośród 3 propozycji do najbardziej wymagających zadań.';
+
+  @override
+  String get quizHighlightBestDisplayOption =>
+      'Obejmuje najostrzejszy lub najbardziej płynny monitor spośród wszystkich 3 zestawów.';
+
+  @override
+  String get quizHighlightNvmeStorage =>
+      'Ultraszybki dysk NVMe zapewniający błyskawiczny start systemu i wczytywanie plików.';
+
+  @override
+  String get quizHighlightLargeStorage =>
+      'Duża przestrzeń dyskowa (2 TB+) na obszerne gry, filmy i projekty.';
+
+  @override
+  String get quizHighlightDdr5Platform =>
+      'Nowoczesna platforma DDR5 gotowa na szybszą pamięć i łatwą rozbudowę w przyszłości.';
+
+  @override
+  String get quizHighlightWifiReady =>
+      'Płyta główna z wbudowanym Wi-Fi pozwala od razu połączyć się bezprzewodowo.';
+
+  @override
+  String get quizHighlightUpgradeHeadroom =>
+      'Dodatkowe gniazda RAM i zapas mocy zasilacza ułatwiają późniejszą rozbudowę.';
+
+  @override
+  String get quizHighlightLiquidCooling =>
+      'Chłodzenie wodne procesora utrzymuje niskie temperatury podczas długiego obciążenia.';
+
+  @override
+  String get quizHighlightHighEfficiencyPsu =>
+      'Zasilacz o wysokiej sprawności ogranicza straty energii i nagrzewanie się sprzętu.';
+
+  @override
+  String get quizHighlightWideIpsOledDisplay =>
+      'Duży monitor 27\"+ z matrycą IPS lub OLED zapewniający świetne kolory i wygodę pracy.';
 }

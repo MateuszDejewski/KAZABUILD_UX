@@ -16,6 +16,7 @@ using Microsoft.VisualBasic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Security.Claims;
+using System.Text.Json;
 
 namespace KAZABUILD.API.Controllers.Builds
 {
@@ -807,9 +808,8 @@ namespace KAZABUILD.API.Controllers.Builds
         }
 
         /// <summary>
-        /// API Endpoint for creating a new Build.
-        /// Used to create a draft of the build for users.
-        /// Admins can create any status.
+        /// API Endpoint for generating 3 tailored PC Builds based on the user's questionnaire answers.
+        /// Stores a structured JSON summary inside each build's Description for frontend localization.
         /// </summary>
         /// <returns></returns>
         [HttpPost("generate")]
@@ -843,7 +843,7 @@ namespace KAZABUILD.API.Controllers.Builds
                 return BadRequest(new { message = "User not found!" });
             }
 
-            //Get user preference
+            //Get user preferences
             var answers = await _db.UserAnswers
                 .OrderByDescending(a => a.DatabaseEntryAt)
                 .Include(a => a.UserPreferenceAnswer)
@@ -851,22 +851,15 @@ namespace KAZABUILD.API.Controllers.Builds
                 .Where(u => u.UserId == currentUserId)
                 .ToListAsync();
 
-            //Question constants for readability
-            const string HobbyQuestion = "What do you enjoy doing the most in your free time?";
-            const string UsageQuestion = "What do you plan to use your PC for?";
-            const string JobQuestion = "What do you do for work?";
-            const string BudgetQuestion = "What's your budget?";
-            const string PriorityQuestion = "What do you prioritize the most in your PC?";
+            //Helper for removing unnecessary whitespace and normalizing keys
+            static string NormalizeKey(string key) => key.Trim();
 
-            //Helper for removing unnecessary whitespace and normalizing questions
-            static string NormalizeQuestion(string question) => question.Trim();
-
-            //Dictionary grouping user answers by question
+            //Dictionary grouping user answers by question key
             var answersByQuestion = answers
                 .Where(a => a.UserPreferenceAnswer?.UserPreference?.Question != null)
                 .GroupBy
                 (
-                    a => NormalizeQuestion(a.UserPreferenceAnswer!.UserPreference!.Question),
+                    a => NormalizeKey(a.UserPreferenceAnswer!.UserPreference!.Question),
                     StringComparer.OrdinalIgnoreCase
                 )
                 .ToDictionary
@@ -877,17 +870,19 @@ namespace KAZABUILD.API.Controllers.Builds
                 );
 
             //Helper for checking if the user has answered a question
-            bool HasAnswers(string question) =>
-                answersByQuestion.ContainsKey(NormalizeQuestion(question));
+            bool HasAnswers(string questionKey) =>
+                answersByQuestion.ContainsKey(NormalizeKey(questionKey));
 
             //Helper for getting answers for a question or an empty collection as a fallback
-            IEnumerable<UserPreferenceAnswer> GetAnswersOrEmpty(string question) =>
-                answersByQuestion.TryGetValue(NormalizeQuestion(question), out var result)
+            IEnumerable<UserPreferenceAnswer> GetAnswersOrEmpty(string questionKey) =>
+                answersByQuestion.TryGetValue(NormalizeKey(questionKey), out var result)
                     ? result
                     : Enumerable.Empty<UserPreferenceAnswer>();
 
             //Check if the required preferences have been set
-            if (!HasAnswers(UsageQuestion) || !HasAnswers(JobQuestion) || !HasAnswers(BudgetQuestion))
+            if (!HasAnswers(BuildGenerationHelper.UsageQuestionKey) ||
+                !HasAnswers(BuildGenerationHelper.WorkloadQuestionKey) ||
+                !HasAnswers(BuildGenerationHelper.BudgetQuestionKey))
             {
                 //Log failure
                 await _logger.LogAsync(
@@ -905,69 +900,68 @@ namespace KAZABUILD.API.Controllers.Builds
             }
 
             //Get the answers for each question
-            var hobbyAnswers = GetAnswersOrEmpty(HobbyQuestion);
-            var usageAnswers = GetAnswersOrEmpty(UsageQuestion);
-            var jobAnswers = GetAnswersOrEmpty(JobQuestion);
-            var priorityAnswers = GetAnswersOrEmpty(PriorityQuestion);
-            var priceAnswers = GetAnswersOrEmpty(BudgetQuestion);
+            var usageAnswers = GetAnswersOrEmpty(BuildGenerationHelper.UsageQuestionKey).ToList();
+            var workloadAnswers = GetAnswersOrEmpty(BuildGenerationHelper.WorkloadQuestionKey).ToList();
+            var priorityAnswers = GetAnswersOrEmpty(BuildGenerationHelper.PriorityQuestionKey).ToList();
+            var budgetAnswers = GetAnswersOrEmpty(BuildGenerationHelper.BudgetQuestionKey).ToList();
 
-            //Declare a list for generated builds
-            List<Build> generatedBuilds = [];
+            //Collect normalized answer keys for lookups and summary metadata
+            var usageKeys = usageAnswers
+                .Select(a => NormalizeKey(a.Answer))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            var workloadKeys = workloadAnswers
+                .Select(a => NormalizeKey(a.Answer))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            var priorityKeys = priorityAnswers
+                .Select(a => NormalizeKey(a.Answer))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
 
-            //Declare initial bounds
+            var usageKeySet = new HashSet<string>(usageKeys, StringComparer.OrdinalIgnoreCase);
+            var workloadKeySet = new HashSet<string>(workloadKeys, StringComparer.OrdinalIgnoreCase);
+            var priorityKeySet = new HashSet<string>(priorityKeys, StringComparer.OrdinalIgnoreCase);
+
+            //Resolve direct PLN budget bounds from selected budget key(s)
+            float minBound = float.MaxValue;
+            float maxBound = float.MinValue;
+
+            foreach (var answer in budgetAnswers)
+            {
+                if (BuildGenerationHelper.BudgetBoundsPln.TryGetValue(NormalizeKey(answer.Answer), out var range))
+                {
+                    if (range.Min < minBound)
+                        minBound = range.Min;
+
+                    if (range.Max > maxBound)
+                        maxBound = range.Max;
+                }
+            }
+
+            //Fallback to balanced PLN range if no recognized budget key was found
+            if (minBound == float.MaxValue || maxBound == float.MinValue || minBound >= maxBound)
+            {
+                minBound = 3200.0f;
+                maxBound = 4800.0f;
+            }
+
+            //Split the selected PLN budget into 3 sub-ranges (Budget, Balanced, Performance)
             var bounds = new float[4]
             {
-                2000.0f,
-                0.0f,
-                0.0f,
-                200.0f
+                minBound,
+                minBound + ((maxBound - minBound) * (1f / 3f)),
+                minBound + ((maxBound - minBound) * (2f / 3f)),
+                maxBound
             };
 
-            //Adjust the price bound accordingly
-            if (priceAnswers.Select(a => a.Answer).Contains("$400–$600 (Entry Level)"))
-            {
-                bounds[0] = 400.0f;
-                bounds[3] = 600.0f;
-            }
-            if (priceAnswers.Select(a => a.Answer).Contains("$600–$900 (Balanced Value)"))
-            {
-                if (bounds[0] > 600.0f)
-                    bounds[0] = 600.0f;
+            //Tier keys and fallback build names for the 3 generated builds
+            string[] tierKeys = ["budget", "balanced", "performance"];
+            string[] tierNames = ["Budget Build", "Balanced Build", "Performance Build"];
 
-                if (bounds[3] < 900.0f)
-                    bounds[3] = 900.0f;
-            }
-            if (priceAnswers.Select(a => a.Answer).Contains("$900–$1200 (Upper Mid Range)"))
-            {
-                if (bounds[0] > 900.0f)
-                    bounds[0] = 900.0f;
-
-                if (bounds[3] < 1200.0f)
-                    bounds[3] = 1200.0f;
-            }
-            if (priceAnswers.Select(a => a.Answer).Contains("$1200–$1800 (Performance Tier)"))
-            {
-                if (bounds[0] > 1200.0f)
-                    bounds[0] = 1200.0f;
-
-                if (bounds[3] < 1800.0f)
-                    bounds[3] = 1800.0f;
-            }
-            if (priceAnswers.Select(a => a.Answer).Contains("$1800+ (Enthusiast / Future-proof)"))
-            {
-                if (bounds[0] > 1800.0f)
-                    bounds[0] = 1800.0f;
-
-                if (bounds[3] < 3000.0f)
-                    bounds[3] = 3000.0f;
-            }
-
-            //Calculate middle bounds for the 3 price ranges
-            bounds[1] = bounds[0] + ((bounds[3] - bounds[0]) * (1f / 3f));
-            bounds[2] = bounds[0] + ((bounds[3] - bounds[0]) * (2f / 3f));
-
-            //Convert the bounds to PLN
-            bounds = [.. bounds.Select(b => b * 3.6f)];
+            //Declare lists for generated builds and their components
+            List<Build> generatedBuilds = [];
+            List<BuildComponent> pendingBuildComponents = [];
 
             //Declare failure description for error logging
             var failureDescription = "";
@@ -975,22 +969,46 @@ namespace KAZABUILD.API.Controllers.Builds
             //Check for generation fail
             bool failed = false;
 
+            //Base timestamp for deterministic ordering across the 3 generated builds
+            var generationTime = DateTime.UtcNow;
+
+            //Modern consumer CPU sockets used for build generation
+            string[] consumerSockets = ["AM4", "AM5", "LGA1200", "LGA 1200", "LGA1700", "LGA 1700", "LGA1851", "LGA 1851"];
+
+            //Store completed build data so all 3 builds can be sorted by actual price and compared
+            var completedBuilds = new List<(
+                Build Build,
+                decimal TotalPrice,
+                decimal CpuPrice,
+                decimal GpuPrice,
+                CPUComponent Cpu,
+                MotherboardComponent Motherboard,
+                CoolerComponent Cooler,
+                MemoryComponent Memory,
+                StorageComponent Storage,
+                GPUComponent Gpu,
+                PowerSupplyComponent PowerSupply,
+                MonitorComponent Monitor,
+                bool FilterForQuietFans,
+                bool FilterForRGB
+            )>();
+
             //Generate each build
             for (int i = 0; i < 3; i++)
             {
-                //Declare point values for calculating the price distribution ratios relative to each other
-                float caseRatio = 0.4f;
-                float caseFanRatio = 0.05f;
-                float coolerRatio = 0.25f;
-                float cpuRatio = 1.0f;
-                float gpuRatio = 2.5f;
-                float memoryRatio = 2.2f;
-                float monitorRatio = 1.0f;
-                float motherboardRatio = 1.0f;
-                float powerSupplyRatio = 0.45f;
-                float storageRatio = 0.7f;
+                //Declare realistic base ratios for distributing the build budget across all 10 parts
+                float caseRatio = 0.5f;
+                float caseFanRatio = 0.15f;
+                float coolerRatio = 0.35f;
+                float cpuRatio = 1.6f;
+                float gpuRatio = 2.8f;
+                float memoryRatio = 0.65f;
+                float monitorRatio = 1.35f;
+                float motherboardRatio = 0.9f;
+                float powerSupplyRatio = 0.55f;
+                float storageRatio = 0.65f;
 
-                //Declare point values for calculating the price distribution relative to each other
+                //Declare point values for adjusting ratios based on answers
                 int coolerScore = 0;
                 int cpuScore = 0;
                 int gpuScore = 0;
@@ -998,119 +1016,140 @@ namespace KAZABUILD.API.Controllers.Builds
                 int monitorScore = 0;
                 int storageScore = 0;
 
-                //Declare a list of components for the build
-                List<BaseComponent> components = [];
-
                 //Create a build to add
                 Build build = new()
                 {
                     UserId = currentUserId,
-                    Name = $"Generated build nr.{i + 1} for {user.DisplayName}",
+                    Name = tierNames[i],
                     Description = "",
                     Status = BuildStatus.GENERATED,
                     PublishedAt = null,
-                    DatabaseEntryAt = DateTime.UtcNow,
-                    LastEditedAt = DateTime.UtcNow
+                    DatabaseEntryAt = generationTime.AddMilliseconds(i),
+                    LastEditedAt = generationTime.AddMilliseconds(i)
                 };
 
-                //Add the build to the database
+                //Add the build to the database to obtain its Id
                 _db.Builds.Add(build);
                 await _db.SaveChangesAsync();
 
-                //Add the build id to list for rabbitMQ publishing
+                //Add the build to list for tracking and RabbitMQ publishing
                 generatedBuilds.Add(build);
 
-                //Adjust the scores base on the answers to the questions
-                foreach (var answer in hobbyAnswers)
+                //Adjust the scores based on the answers (weight primary usage x2 so usage clearly drives allocation)
+                foreach (var key in usageKeys)
                 {
-                    var p = BuildGenerationHelper.HobbyAdjustments[answer.Answer];
-                    gpuScore += p.gpu;
-                    cpuScore += p.cpu;
-                    memoryScore += p.memory;
-                    storageScore += p.storage;
-                    monitorScore += p.monitor;
-                    coolerScore += p.cooler;
+                    if (BuildGenerationHelper.UsageAdjustments.TryGetValue(key, out var p))
+                    {
+                        gpuScore += p.gpu * 2;
+                        cpuScore += p.cpu * 2;
+                        memoryScore += p.memory * 2;
+                        storageScore += p.storage * 2;
+                        monitorScore += p.monitor * 2;
+                        coolerScore += p.cooler * 2;
+                    }
                 }
-                foreach (var answer in usageAnswers)
+                foreach (var key in workloadKeys)
                 {
-                    var p = BuildGenerationHelper.UsageAdjustments[answer.Answer];
-                    gpuScore += p.gpu;
-                    cpuScore += p.cpu;
-                    memoryScore += p.memory;
-                    storageScore += p.storage;
-                    monitorScore += p.monitor;
-                    coolerScore += p.cooler;
+                    if (BuildGenerationHelper.WorkloadAdjustments.TryGetValue(key, out var p))
+                    {
+                        gpuScore += p.gpu;
+                        cpuScore += p.cpu;
+                        memoryScore += p.memory;
+                        storageScore += p.storage;
+                        monitorScore += p.monitor;
+                        coolerScore += p.cooler;
+                    }
                 }
-                foreach (var answer in jobAnswers)
+                foreach (var key in priorityKeys)
                 {
-                    var p = BuildGenerationHelper.JobAdjustments[answer.Answer];
-                    gpuScore += p.gpu;
-                    cpuScore += p.cpu;
-                    memoryScore += p.memory;
-                    storageScore += p.storage;
-                    monitorScore += p.monitor;
-                    coolerScore += p.cooler;
-                }
-                foreach (var answer in priorityAnswers)
-                {
-                    var p = BuildGenerationHelper.PriorityAdjustments[answer.Answer];
-                    gpuScore += p.gpu;
-                    cpuScore += p.cpu;
-                    memoryScore += p.memory;
-                    storageScore += p.storage;
-                    monitorScore += p.monitor;
-                    coolerScore += p.cooler;
+                    if (BuildGenerationHelper.PriorityAdjustments.TryGetValue(key, out var p))
+                    {
+                        gpuScore += p.gpu;
+                        cpuScore += p.cpu;
+                        memoryScore += p.memory;
+                        storageScore += p.storage;
+                        monitorScore += p.monitor;
+                        coolerScore += p.cooler;
+                    }
                 }
 
-                //Adjust the ratios based on the scores
-                float averageScore = (float)(gpuScore + cpuScore + memoryScore + storageScore + monitorScore + coolerScore) / 6.0f;
+                //Adjust the ratios based on averageScore so usage differences shift budget noticeably
                 int totalScore = gpuScore + cpuScore + memoryScore + storageScore + monitorScore + coolerScore;
-                gpuRatio *= 1 + (gpuScore - averageScore) / totalScore;
-                cpuRatio *= 1 + (cpuScore - averageScore) / totalScore;
-                memoryRatio *= 1 + (memoryScore - averageScore) / totalScore;
-                storageRatio *= 1 + (storageScore - averageScore) / totalScore;
-                monitorRatio *= 1 + (monitorScore - averageScore) / totalScore;
-                coolerRatio *= 1 + (coolerScore - averageScore) / totalScore;
-                motherboardRatio *= 1 + ((gpuRatio + cpuRatio) / 2 - averageScore) / totalScore;
+                if (totalScore > 0)
+                {
+                    float averageScore = totalScore / 6.0f;
+                    const float shiftScale = 0.45f;
+                    gpuRatio = MathF.Max(0.4f, gpuRatio * (1f + ((gpuScore - averageScore) / averageScore) * shiftScale));
+                    cpuRatio = MathF.Max(0.4f, cpuRatio * (1f + ((cpuScore - averageScore) / averageScore) * shiftScale));
+                    memoryRatio = MathF.Max(0.25f, memoryRatio * (1f + ((memoryScore - averageScore) / averageScore) * shiftScale));
+                    storageRatio = MathF.Max(0.25f, storageRatio * (1f + ((storageScore - averageScore) / averageScore) * shiftScale));
+                    monitorRatio = MathF.Max(0.4f, monitorRatio * (1f + ((monitorScore - averageScore) / averageScore) * shiftScale));
+                    coolerRatio = MathF.Max(0.15f, coolerRatio * (1f + ((coolerScore - averageScore) / averageScore) * shiftScale));
+                    motherboardRatio = MathF.Max(0.4f, motherboardRatio * (1f + ((((gpuScore + cpuScore) / 2.0f) - averageScore) / averageScore) * (shiftScale * 0.6f)));
+                }
+
+                //Apply a distinct hardware focus per tier so all 3 builds offer something different
+                if (i == 0)
+                {
+                    //Tier 0: Practical value, storage, and efficiency focus
+                    storageRatio *= 1.12f;
+                    powerSupplyRatio *= 1.08f;
+                    caseRatio *= 0.85f;
+                    coolerRatio *= 0.88f;
+                }
+                else if (i == 1)
+                {
+                    //Tier 1: Comfort, quiet operation, and upgradeability focus
+                    motherboardRatio *= 1.15f;
+                    memoryRatio *= 1.15f;
+                    coolerRatio *= 1.15f;
+                    powerSupplyRatio *= 1.08f;
+                }
+                else
+                {
+                    //Tier 2: Maximum graphics, compute, and display focus
+                    gpuRatio *= 1.18f;
+                    cpuRatio *= 1.14f;
+                    monitorRatio *= 1.10f;
+                    caseRatio *= 0.88f;
+                }
 
                 //Additional criteria for filtering components
                 decimal additionalPower = 0.0m;
                 bool filterForExtraCores = false;
                 bool filterFor4k = false;
                 bool filterForQuietFans = false;
-                bool filterForSSD = false;
+                bool filterForNVMe = false;
                 bool filterForRGB = false;
 
-                //Make non-standard adjustments to ratios based on the answers
-                if (priorityAnswers.Select(a => a.Answer).Contains("Reliability"))
+                //Make non-standard adjustments to ratios and filters based on the answers
+                if (priorityKeySet.Contains("priority_reliability"))
                 {
-                    filterForSSD = true;
+                    filterForNVMe = true;
                 }
-                if (priorityAnswers.Select(a => a.Answer).Contains("Quiet Operation"))
+                if (priorityKeySet.Contains("priority_quiet"))
                 {
                     filterForQuietFans = true;
                 }
-                if (priorityAnswers.Select(a => a.Answer).Contains("Strong Graphics"))
+                if (priorityKeySet.Contains("priority_graphics"))
                 {
                     filterFor4k = true;
                 }
-                if (priorityAnswers.Select(a => a.Answer).Contains("Fast Multitasking"))
+                if (priorityKeySet.Contains("priority_multitasking"))
                 {
                     filterForExtraCores = true;
                 }
-                if (priorityAnswers.Select(a => a.Answer).Contains("Looks"))
+                if (priorityKeySet.Contains("priority_looks"))
                 {
                     caseRatio += 0.2f;
                     caseFanRatio += 0.1f;
                     filterForRGB = true;
                 }
-                if (usageAnswers.Select(a => a.Answer).Contains("AI Training"))
+                if (usageKeySet.Contains("usage_coding_ai") || workloadKeySet.Contains("workload_pro"))
                 {
                     additionalPower += 50.0m;
                     powerSupplyRatio += 0.1f;
                 }
-
-                //Get the components based on the scores and price bounds
 
                 //Get the total ratio for all components
                 float totalRatio = caseRatio + caseFanRatio + coolerRatio + cpuRatio + gpuRatio + memoryRatio + monitorRatio + motherboardRatio + powerSupplyRatio + storageRatio;
@@ -1127,269 +1166,558 @@ namespace KAZABUILD.API.Controllers.Builds
                 var (powerSupplyMinPrice, powerSupplyMaxPrice) = BuildGenerationHelper.AllocateBudget(powerSupplyRatio, totalRatio, bounds[i], bounds[i + 1]);
                 var (storageMinPrice, storageMaxPrice) = BuildGenerationHelper.AllocateBudget(storageRatio, totalRatio, bounds[i], bounds[i + 1]);
 
-                //Data cutoff for prices
-                var recentDate = DateTime.UtcNow.AddDays(-7);
+                //Track selected components and retry state for this tier
+                List<BaseComponent> components = [];
+                CPUComponent? cpuComponent = null;
+                MotherboardComponent? motherboardComponent = null;
+                CoolerComponent? coolerComponent = null;
+                MemoryComponent? memoryComponent = null;
+                StorageComponent? storageComponent = null;
+                GPUComponent? gpuComponent = null;
+                PowerSupplyComponent? powerSupplyComponent = null;
+                MonitorComponent? monitorComponent = null;
 
-                //Get all components that fit the criteria
-                try
+                bool buildFound = false;
+                string attemptFailure = "";
+
+                //Retry up to 3 times in case a random part hits a rare compatibility dead end
+                for (int attempt = 0; attempt < 3; attempt++)
                 {
-                    //Get the CPU component
-                    var cpuBaseQuery = _db.Components
-                        .OfType<CPUComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery();
+                    components.Clear();
 
-                    var cpuComponent = await BuildGenerationHelper.FindComponentAsync(
-                        cpuBaseQuery,
-                        cpuMinPrice,
-                        cpuMaxPrice,
-                        q => q.OrderByIf(filterForExtraCores, c => c.CoreTotal)
-                    );
-
-                    if (cpuComponent == null)
+                    try
                     {
-                        failed = true;
-                        failureDescription = $"cpu failed to generate in batch {i + 1}";
+                        //Get the CPU component (modern consumer sockets, >=4 cores, excluding server and legacy budget chips)
+                        var cpuBaseQuery = _db.Components
+                            .OfType<CPUComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => consumerSockets.Contains(c.SocketType))
+                            .Where(c => c.CoreTotal >= 4)
+                            .Where(c => !c.Name.Contains("Xeon") && !c.Name.Contains("EPYC") && !c.Name.Contains("Threadripper") &&
+                                !c.Name.Contains("Athlon") && !c.Name.Contains("Celeron") && !c.Name.Contains("Pentium") &&
+                                !c.Name.Contains("A6-") && !c.Name.Contains("A8-") && !c.Name.Contains("A10-") && !c.Name.Contains("A12-"));
+
+                        Func<IQueryable<CPUComponent>, IOrderedQueryable<CPUComponent>>? cpuSort =
+                            (filterForExtraCores || i == 2) ? q => q.OrderByDescending(c => c.CoreTotal) : null;
+
+                        cpuComponent = await BuildGenerationHelper.FindComponentAsync(
+                            cpuBaseQuery,
+                            cpuMinPrice,
+                            cpuMaxPrice,
+                            cpuSort
+                        );
+
+                        //Fallback to any non-server priced CPU if primary consumer pool is empty
+                        if (cpuComponent == null)
+                        {
+                            var cpuFallbackQuery = _db.Components
+                                .OfType<CPUComponent>()
+                                .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                                .AsSplitQuery()
+                                .Where(c => c.Prices.Any(p => p.Price > 0))
+                                .Where(c => consumerSockets.Contains(c.SocketType))
+                                .Where(c => !c.Name.Contains("Xeon") && !c.Name.Contains("EPYC") && !c.Name.Contains("Threadripper"));
+
+                            cpuComponent = await BuildGenerationHelper.FindComponentAsync(
+                                cpuFallbackQuery,
+                                cpuMinPrice,
+                                cpuMaxPrice,
+                                cpuSort
+                            );
+                        }
+
+                        if (cpuComponent == null)
+                        {
+                            attemptFailure = $"cpu failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(cpuComponent);
+
+                        //Get the motherboard component (Tier 1 prefers 4 RAM slots & Wi-Fi for upgradeability)
+                        var motherboardBaseQuery = _db.Components
+                            .OfType<MotherboardComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == cpuComponent.Id));
+
+                        Func<IQueryable<MotherboardComponent>, IOrderedQueryable<MotherboardComponent>>? moboSort = null;
+                        if (filterForRGB)
+                        {
+                            moboSort = q => q.OrderBy(c => (c.ARGB5vHeaderAmount > 0 || c.RGB12vHeaderAmount > 0) ? 0 : 1);
+                        }
+                        else if (i == 1)
+                        {
+                            moboSort = q => q.OrderBy(c =>
+                                (c.RAMSlotsAmount >= 4 ? 0 : 2) +
+                                (!string.IsNullOrEmpty(c.WirelessNetworkingStandard) && c.WirelessNetworkingStandard != "None" ? 0 : 1));
+                        }
+
+                        motherboardComponent = await BuildGenerationHelper.FindComponentAsync(
+                            motherboardBaseQuery,
+                            motherboardMinPrice,
+                            motherboardMaxPrice,
+                            moboSort
+                        );
+
+                        if (motherboardComponent == null)
+                        {
+                            attemptFailure = $"motherboard failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(motherboardComponent);
+
+                        //Get the cooler component (Tier 1 also leans toward quieter cooling)
+                        var coolerBaseQuery = _db.Components
+                            .OfType<CoolerComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == cpuComponent.Id) &&
+                                c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
+
+                        coolerComponent = await BuildGenerationHelper.FindComponentAsync(
+                            coolerBaseQuery,
+                            coolerMinPrice,
+                            coolerMaxPrice,
+                            (filterForQuietFans || i == 1)
+                                ? q => q.OrderBy(c => c.MinNoiseLevel > 0m ? c.MinNoiseLevel : decimal.MaxValue)
+                                : null
+                        );
+
+                        if (coolerComponent == null)
+                        {
+                            attemptFailure = $"cooler failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(coolerComponent);
+
+                        //Get the memory component
+                        var memoryBaseQuery = _db.Components
+                            .OfType<MemoryComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
+
+                        memoryComponent = await BuildGenerationHelper.FindComponentAsync(
+                            memoryBaseQuery,
+                            memoryMinPrice,
+                            memoryMaxPrice,
+                            i == 1 ? q => q.OrderByDescending(c => c.Capacity) : null
+                        );
+
+                        if (memoryComponent == null)
+                        {
+                            attemptFailure = $"memory failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(memoryComponent);
+
+                        //Get the storage component (require SSD/NVMe by default; fallback to any drive only if none match)
+                        var storageBaseQuery = _db.Components
+                            .OfType<StorageComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
+
+                        var ssdStorageQuery = storageBaseQuery.Where(c => c.HasNVMe || c.DriveType == "SSD");
+
+                        storageComponent = await BuildGenerationHelper.FindComponentAsync(
+                            ssdStorageQuery,
+                            storageMinPrice,
+                            storageMaxPrice,
+                            filterForNVMe ? q => q.OrderBy(c => c.HasNVMe ? 0 : 1) : null
+                        );
+
+                        if (storageComponent == null)
+                        {
+                            storageComponent = await BuildGenerationHelper.FindComponentAsync(
+                                storageBaseQuery,
+                                storageMinPrice,
+                                storageMaxPrice,
+                                null
+                            );
+                        }
+
+                        if (storageComponent == null)
+                        {
+                            attemptFailure = $"storage failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(storageComponent);
+
+                        //Get the GPU component (Tier 2 favors higher VRAM GPUs within its budget window)
+                        var gpuBaseQuery = _db.Components
+                            .OfType<GPUComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
+
+                        gpuComponent = await BuildGenerationHelper.FindComponentAsync(
+                            gpuBaseQuery,
+                            gpuMinPrice,
+                            gpuMaxPrice,
+                            i == 2 ? q => q.OrderByDescending(c => c.VideoMemoryAmount) : null
+                        );
+
+                        if (gpuComponent == null)
+                        {
+                            attemptFailure = $"gpu failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(gpuComponent);
+
+                        //Get the power supply component adjusting for the power usage in other components
+                        var powerSupplyBaseQuery = _db.Components
+                            .OfType<PowerSupplyComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id))
+                            .Where(c => c.PowerOutput > gpuComponent.ThermalDesignPower + cpuComponent.ThermalDesignPower + 100.0m + additionalPower);
+
+                        powerSupplyComponent = await BuildGenerationHelper.FindComponentAsync(
+                            powerSupplyBaseQuery,
+                            powerSupplyMinPrice,
+                            powerSupplyMaxPrice,
+                            i == 0
+                                ? q => q.OrderBy(c =>
+                                    c.EfficiencyRating != null && (c.EfficiencyRating.Contains("Gold") || c.EfficiencyRating.Contains("Platinum") || c.EfficiencyRating.Contains("Titanium")) ? 0 : 1)
+                                : null
+                        );
+
+                        if (powerSupplyComponent == null)
+                        {
+                            attemptFailure = $"powerSupply failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(powerSupplyComponent);
+
+                        //Get the case component
+                        var caseBaseQuery = _db.Components
+                            .OfType<CaseComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == gpuComponent.Id) &&
+                                c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == coolerComponent.Id) &&
+                                c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
+
+                        var caseComponent = await BuildGenerationHelper.FindComponentAsync(
+                            caseBaseQuery,
+                            caseMinPrice,
+                            caseMaxPrice,
+                            null
+                        );
+
+                        if (caseComponent == null)
+                        {
+                            attemptFailure = $"case failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(caseComponent);
+
+                        //Get the case fan component
+                        var caseFanBaseQuery = _db.Components
+                            .OfType<CaseFanComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == caseComponent.Id));
+
+                        var caseFanComponent = await BuildGenerationHelper.FindComponentAsync(
+                            caseFanBaseQuery,
+                            caseFanMinPrice,
+                            caseFanMaxPrice,
+                            filterForQuietFans ? q => q.OrderBy(c => c.MinNoiseLevel > 0m ? c.MinNoiseLevel : decimal.MaxValue) : null
+                        );
+
+                        if (caseFanComponent == null)
+                        {
+                            attemptFailure = $"caseFan failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(caseFanComponent);
+
+                        //Get the monitor component (require >=1080p and >=21.5" by default; fallback if none match)
+                        var monitorBaseQuery = _db.Components
+                            .OfType<MonitorComponent>()
+                            .Include(c => c.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Take(1))
+                            .AsSplitQuery()
+                            .Where(c => c.Prices.Any(p => p.Price > 0))
+                            .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == gpuComponent.Id));
+
+                        var modernMonitorQuery = monitorBaseQuery
+                            .Where(c => c.VerticalResolution >= 1080 && c.ScreenSize >= 21.5m);
+
+                        Func<IQueryable<MonitorComponent>, IOrderedQueryable<MonitorComponent>>? monitorSort = null;
+                        if (filterFor4k)
+                        {
+                            monitorSort = q => q.OrderBy(c => c.VerticalResolution >= 2160 ? 0 : (c.VerticalResolution >= 1440 ? 1 : 2));
+                        }
+                        else if (i == 2)
+                        {
+                            monitorSort = q => q.OrderByDescending(c => c.VerticalResolution + c.MaxRefreshRate * 5m);
+                        }
+
+                        monitorComponent = await BuildGenerationHelper.FindComponentAsync(
+                            modernMonitorQuery,
+                            monitorMinPrice,
+                            monitorMaxPrice,
+                            monitorSort
+                        );
+
+                        if (monitorComponent == null)
+                        {
+                            monitorComponent = await BuildGenerationHelper.FindComponentAsync(
+                                monitorBaseQuery,
+                                monitorMinPrice,
+                                monitorMaxPrice,
+                                monitorSort
+                            );
+                        }
+
+                        if (monitorComponent == null)
+                        {
+                            attemptFailure = $"monitor failed to generate in batch {i + 1}";
+                            continue;
+                        }
+                        components.Add(monitorComponent);
+
+                        buildFound = true;
                         break;
                     }
-                    components.Add(cpuComponent);
-
-                    //Get the motherboard component
-                    var motherboardBaseQuery = _db.Components
-                        .OfType<MotherboardComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == cpuComponent.Id));
-
-                    var motherboardComponent = await BuildGenerationHelper.FindComponentAsync(
-                        motherboardBaseQuery,
-                        motherboardMinPrice,
-                        motherboardMaxPrice,
-                        q => q.OrderByIf(filterForRGB, c => (c.ARGB5vHeaderAmount > 0 || c.RGB12vHeaderAmount > 0) ? 0 : 1)
-                    );
-
-                    if (motherboardComponent == null)
+                    catch (Exception ex)
                     {
-                        failed = true;
-                        failureDescription = $"motherboard failed to generate in batch {i + 1}";
-                        break;
+                        await _logger.LogAsync(
+                            currentUserId,
+                            "POST",
+                            "Build",
+                            ip,
+                            Guid.Empty,
+                            PrivacyLevel.ERROR,
+                            $"Component Query Exception: {ex.Message} - {ex.InnerException?.Message}"
+                        );
+                        throw; //Re-throw to trigger proper error response
                     }
-                    components.Add(motherboardComponent);
-
-                    //Get the cooler component
-                    var coolerBaseQuery = _db.Components
-                        .OfType<CoolerComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == cpuComponent.Id) &&
-                            c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
-
-                    var coolerComponent = await BuildGenerationHelper.FindComponentAsync(
-                        coolerBaseQuery,
-                        coolerMinPrice,
-                        coolerMaxPrice,
-                        q => q.OrderByIf(filterForQuietFans, c => c.MinNoiseLevel)
-                    );
-
-                    if (coolerComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"cooler failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(coolerComponent);
-
-                    //Get the memory component
-                    var memoryBaseQuery = _db.Components
-                        .OfType<MemoryComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
-
-                    var memoryComponent = await BuildGenerationHelper.FindComponentAsync(
-                        memoryBaseQuery,
-                        memoryMinPrice,
-                        memoryMaxPrice,
-                        null
-                    );
-
-                    if (memoryComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"memory failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(memoryComponent);
-
-                    //Get the storage component
-                    var storageBaseQuery = _db.Components
-                        .OfType<StorageComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
-
-                    var storageComponent = await BuildGenerationHelper.FindComponentAsync(
-                        storageBaseQuery,
-                        storageMinPrice,
-                        storageMaxPrice,
-                        q => q.OrderByIf(filterForSSD, c => c.DriveType == "SSD" ? 0 : 1)
-                    );
-
-                    if (storageComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"storage failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(storageComponent);
-
-                    //Get the GPU component
-                    var gpuBaseQuery = _db.Components
-                        .OfType<GPUComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
-
-                    var gpuComponent = await BuildGenerationHelper.FindComponentAsync(
-                        gpuBaseQuery,
-                        gpuMinPrice,
-                        gpuMaxPrice,
-                        null
-                    );
-
-                    if (gpuComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"gpu failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(gpuComponent);
-
-                    //Get the power supply component adjusting for the power usage in other components
-                    var powerSupplyBaseQuery = _db.Components
-                        .OfType<PowerSupplyComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id))
-                        .Where(c => c.PowerOutput > gpuComponent.ThermalDesignPower + cpuComponent.ThermalDesignPower + 100.0m + additionalPower); //Adjust for GPU, CPU + 100 extra + if any extra needed
-
-                    var powerSupplyComponent = await BuildGenerationHelper.FindComponentAsync(
-                        powerSupplyBaseQuery,
-                        powerSupplyMinPrice,
-                        powerSupplyMaxPrice,
-                        null
-                    );
-
-                    if (powerSupplyComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"powerSupply failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(powerSupplyComponent);
-
-                    //Get the case component
-                    var caseBaseQuery = _db.Components
-                        .OfType<CaseComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == gpuComponent.Id) &&
-
-                        c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == coolerComponent.Id) &&
-                        c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == motherboardComponent.Id));
-
-                    var caseComponent = await BuildGenerationHelper.FindComponentAsync(
-                        caseBaseQuery,
-                        caseMinPrice,
-                        caseMaxPrice,
-                        null
-                    );
-
-                    if (caseComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"case failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(caseComponent);
-
-                    //Get the case fan component
-                    var caseFanBaseQuery = _db.Components
-                        .OfType<CaseFanComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == caseComponent.Id));
-
-                    var caseFanComponent = await BuildGenerationHelper.FindComponentAsync(
-                        caseFanBaseQuery,
-                        caseFanMinPrice,
-                        caseFanMaxPrice,
-                        q => q.OrderByIf(filterForQuietFans, c => c.MinNoiseLevel)
-                    );
-
-                    if (caseFanComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"caseFan failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(caseFanComponent);
-
-                    //Get the monitor component
-                    var monitorBaseQuery = _db.Components
-                        .OfType<MonitorComponent>()
-                        .Include(c => c.Prices.Where(p => p.FetchedAt >= recentDate))
-                        .AsSplitQuery()
-                        .Where(c => c.CompatibleComponents.Any(cc => cc.CompatibleComponentId == gpuComponent.Id));
-
-                    var monitorComponent = await BuildGenerationHelper.FindComponentAsync(
-                        monitorBaseQuery,
-                        monitorMinPrice,
-                        monitorMaxPrice,
-                        q => q.OrderByIf(filterFor4k, c => c.VerticalResolution >= 2160 ? 0 : 1)
-                    );
-
-                    if (monitorComponent == null)
-                    {
-                        failed = true;
-                        failureDescription = $"monitor failed to generate in batch {i + 1}";
-                        break;
-                    }
-                    components.Add(monitorComponent);
                 }
-                catch (Exception ex)
+
+                if (!buildFound || cpuComponent == null || motherboardComponent == null || coolerComponent == null ||
+                    memoryComponent == null || storageComponent == null || gpuComponent == null ||
+                    powerSupplyComponent == null || monitorComponent == null)
                 {
-                    await _logger.LogAsync(
-                        currentUserId,
-                        "POST",
-                        "Build",
-                        ip,
-                        Guid.Empty,
-                        PrivacyLevel.ERROR,
-                        $"CPU Query Exception: {ex.Message} - {ex.InnerException?.Message}"
-                    );
-                    throw; // Re-throw to trigger proper error response
+                    failed = true;
+                    failureDescription = attemptFailure;
+                    break;
                 }
 
-                //Add all the components to the build
+                //Queue all components to be saved once generation succeeds
                 foreach (BaseComponent component in components)
                 {
-                    BuildComponent buildComponent = new()
+                    pendingBuildComponents.Add(new BuildComponent
                     {
                         BuildId = build.Id,
                         ComponentId = component.Id,
                         Quantity = 1
-                    };
-
-                    _db.BuildComponents.Add(buildComponent);
+                    });
                 }
 
-                //Add a description to the build
-                var price = components.Select(c => c.Prices.OrderByDescending(p => p.FetchedAt).Select(p => p.Price).FirstOrDefault()).Sum();
-                build.Description = $"A Build generated just for you for the lowest possible price of {price:0}. Remember to verify the prices on your own as they can differ from vendor to vendor!";
+                //Calculate total estimated price and key part prices in PLN
+                static decimal LatestPrice(BaseComponent comp) =>
+                    comp.Prices.Where(p => p.Price > 0).OrderByDescending(p => p.FetchedAt).Select(p => p.Price).FirstOrDefault();
+
+                var totalPrice = components.Sum(LatestPrice);
+
+                completedBuilds.Add((
+                    build,
+                    totalPrice,
+                    LatestPrice(cpuComponent),
+                    LatestPrice(gpuComponent),
+                    cpuComponent,
+                    motherboardComponent,
+                    coolerComponent,
+                    memoryComponent,
+                    storageComponent,
+                    gpuComponent,
+                    powerSupplyComponent,
+                    monitorComponent,
+                    filterForQuietFans,
+                    filterForRGB
+                ));
             }
 
-            //Check if the components aren't null
+            //Sort the 3 builds by actual price so Budget <= Balanced <= Performance is always guaranteed,
+            //then build distinct, spec-accurate highlights for each card
+            if (!failed && completedBuilds.Count == 3)
+            {
+                completedBuilds = [.. completedBuilds.OrderBy(b => b.TotalPrice)];
+
+                static decimal NormalizeVramGb(decimal raw) => raw > 512m ? raw / 1024m : raw;
+                static decimal NormalizeRamGb(decimal raw) => raw > 1000000000m ? raw / 1000000000m : (raw > 512m ? raw / 1024m : raw);
+                static decimal NormalizeStorageGb(decimal raw) => (raw > 0m && raw <= 32m) ? raw * 1000m : (raw > 50000m ? raw / 1024m : raw);
+
+                //Compute comparative scores across the 3 builds
+                var gpuScores = completedBuilds.Select(b => NormalizeVramGb(b.Gpu.VideoMemoryAmount) * 100m + b.GpuPrice).ToList();
+                var cpuScores = completedBuilds.Select(b => b.Cpu.CoreTotal * 200m + b.CpuPrice).ToList();
+                var displayScores = completedBuilds.Select(b => b.Monitor.VerticalResolution + b.Monitor.MaxRefreshRate * 5m + b.Monitor.ScreenSize * 20m).ToList();
+
+                int strongestGpuRank = gpuScores.Max() > gpuScores.Min() ? gpuScores.IndexOf(gpuScores.Max()) : -1;
+                int strongestCpuRank = cpuScores.Max() > cpuScores.Min() ? cpuScores.IndexOf(cpuScores.Max()) : -1;
+                int bestDisplayRank = displayScores.Max() > displayScores.Min() ? displayScores.IndexOf(displayScores.Max()) : -1;
+
+                //Track used highlights across the 3 builds to avoid repeating identical bullet lists
+                HashSet<string> usedAcrossBuilds = new(StringComparer.OrdinalIgnoreCase);
+
+                for (int rank = 0; rank < completedBuilds.Count; rank++)
+                {
+                    var item = completedBuilds[rank];
+                    item.Build.Name = tierNames[rank];
+                    item.Build.DatabaseEntryAt = generationTime.AddMilliseconds(rank);
+                    item.Build.LastEditedAt = generationTime.AddMilliseconds(rank);
+
+                    var vramGb = NormalizeVramGb(item.Gpu.VideoMemoryAmount);
+                    var ramGb = NormalizeRamGb(item.Memory.Capacity);
+                    var storageGb = NormalizeStorageGb(item.Storage.Capacity);
+
+                    bool hasWifi = !string.IsNullOrWhiteSpace(item.Motherboard.WirelessNetworkingStandard) &&
+                        !item.Motherboard.WirelessNetworkingStandard.Equals("None", StringComparison.OrdinalIgnoreCase) &&
+                        !item.Motherboard.WirelessNetworkingStandard.Equals("N/A", StringComparison.OrdinalIgnoreCase);
+                    bool isDdr5 = (item.Memory.RAMType ?? "").Contains("DDR5", StringComparison.OrdinalIgnoreCase) ||
+                        (item.Motherboard.RAMType ?? "").Contains("DDR5", StringComparison.OrdinalIgnoreCase);
+                    bool isHighEfficiencyPsu = (item.PowerSupply.EfficiencyRating ?? "").Contains("Gold", StringComparison.OrdinalIgnoreCase) ||
+                        (item.PowerSupply.EfficiencyRating ?? "").Contains("Platinum", StringComparison.OrdinalIgnoreCase) ||
+                        (item.PowerSupply.EfficiencyRating ?? "").Contains("Titanium", StringComparison.OrdinalIgnoreCase);
+                    bool hasUpgradeHeadroom = item.Motherboard.RAMSlotsAmount >= 4 &&
+                        item.PowerSupply.PowerOutput >= item.Gpu.ThermalDesignPower + item.Cpu.ThermalDesignPower + 220m;
+                    bool isQuietCooling = item.FilterForQuietFans ||
+                        (item.Cooler.MinNoiseLevel.HasValue && item.Cooler.MinNoiseLevel.Value > 0m && item.Cooler.MinNoiseLevel.Value <= 25m);
+                    bool isWideIpsOrOled = item.Monitor.ScreenSize >= 27m &&
+                        ((item.Monitor.PanelType ?? "").Contains("IPS", StringComparison.OrdinalIgnoreCase) ||
+                         (item.Monitor.PanelType ?? "").Contains("OLED", StringComparison.OrdinalIgnoreCase));
+                    bool hasRgb = item.FilterForRGB &&
+                        (item.Motherboard.ARGB5vHeaderAmount > 0 || item.Motherboard.RGB12vHeaderAmount > 0 || item.Memory.HaveRGB);
+
+                    //Build a prioritized candidate list tailored to this build's rank and true specs
+                    List<string> candidates = [];
+
+                    void AddCandidate(bool condition, string key)
+                    {
+                        if (condition && !candidates.Contains(key))
+                            candidates.Add(key);
+                    }
+
+                    //Lead with comparative strengths unique to this option
+                    AddCandidate(rank == 0, "lowest_cost_option");
+                    AddCandidate(rank == strongestGpuRank, "strongest_graphics");
+                    AddCandidate(rank == strongestCpuRank, "strongest_processor");
+                    AddCandidate(rank == bestDisplayRank, "best_display_option");
+
+                    //Order hardware strengths by tier emphasis
+                    if (rank == 0)
+                    {
+                        AddCandidate(isHighEfficiencyPsu, "high_efficiency_psu");
+                        AddCandidate(item.Storage.HasNVMe, "nvme_storage");
+                        AddCandidate(!item.Storage.HasNVMe && string.Equals(item.Storage.DriveType, "SSD", StringComparison.OrdinalIgnoreCase), "fast_ssd");
+                        AddCandidate(hasWifi, "wifi_ready");
+                        AddCandidate(ramGb >= 32m, "large_ram");
+                        AddCandidate(ramGb >= 16m && ramGb < 32m, "solid_ram");
+                        AddCandidate(vramGb >= 12m, "high_vram_gpu");
+                        AddCandidate(vramGb >= 8m && vramGb < 12m, "capable_gpu");
+                        AddCandidate(item.Cpu.CoreTotal >= 8, "multi_core_cpu");
+                        AddCandidate(storageGb >= 1900m, "large_storage");
+                        AddCandidate(isQuietCooling, "quiet_cooling");
+                        AddCandidate(item.Monitor.MaxRefreshRate >= 120m, "high_refresh_monitor");
+                        AddCandidate(item.Monitor.VerticalResolution >= 1440, "high_res_monitor");
+                        AddCandidate(isDdr5, "ddr5_platform");
+                        AddCandidate(hasUpgradeHeadroom, "upgrade_headroom");
+                        AddCandidate(hasRgb, "rgb_aesthetics");
+                    }
+                    else if (rank == 1)
+                    {
+                        AddCandidate(hasUpgradeHeadroom, "upgrade_headroom");
+                        AddCandidate(isDdr5, "ddr5_platform");
+                        AddCandidate(hasWifi, "wifi_ready");
+                        AddCandidate(isQuietCooling, "quiet_cooling");
+                        AddCandidate(ramGb >= 32m, "large_ram");
+                        AddCandidate(isWideIpsOrOled, "wide_ips_oled_display");
+                        AddCandidate(item.Cooler.IsWaterCooled, "liquid_cooling");
+                        AddCandidate(item.Storage.HasNVMe, "nvme_storage");
+                        AddCandidate(storageGb >= 1900m, "large_storage");
+                        AddCandidate(isHighEfficiencyPsu, "high_efficiency_psu");
+                        AddCandidate(item.Cpu.CoreTotal >= 8, "multi_core_cpu");
+                        AddCandidate(vramGb >= 12m, "high_vram_gpu");
+                        AddCandidate(vramGb >= 8m && vramGb < 12m, "capable_gpu");
+                        AddCandidate(item.Monitor.VerticalResolution >= 1440, "high_res_monitor");
+                        AddCandidate(item.Monitor.MaxRefreshRate >= 120m, "high_refresh_monitor");
+                        AddCandidate(ramGb >= 16m && ramGb < 32m, "solid_ram");
+                        AddCandidate(string.Equals(item.Storage.DriveType, "SSD", StringComparison.OrdinalIgnoreCase), "fast_ssd");
+                        AddCandidate(hasRgb, "rgb_aesthetics");
+                    }
+                    else
+                    {
+                        AddCandidate(vramGb >= 12m, "high_vram_gpu");
+                        AddCandidate(item.Cpu.CoreTotal >= 8, "multi_core_cpu");
+                        AddCandidate(isWideIpsOrOled, "wide_ips_oled_display");
+                        AddCandidate(item.Monitor.VerticalResolution >= 1440, "high_res_monitor");
+                        AddCandidate(item.Monitor.MaxRefreshRate >= 120m, "high_refresh_monitor");
+                        AddCandidate(item.Cooler.IsWaterCooled, "liquid_cooling");
+                        AddCandidate(storageGb >= 1900m, "large_storage");
+                        AddCandidate(item.Storage.HasNVMe, "nvme_storage");
+                        AddCandidate(isDdr5, "ddr5_platform");
+                        AddCandidate(ramGb >= 32m, "large_ram");
+                        AddCandidate(isHighEfficiencyPsu, "high_efficiency_psu");
+                        AddCandidate(hasUpgradeHeadroom, "upgrade_headroom");
+                        AddCandidate(hasWifi, "wifi_ready");
+                        AddCandidate(isQuietCooling, "quiet_cooling");
+                        AddCandidate(vramGb >= 8m && vramGb < 12m, "capable_gpu");
+                        AddCandidate(ramGb >= 16m && ramGb < 32m, "solid_ram");
+                        AddCandidate(string.Equals(item.Storage.DriveType, "SSD", StringComparison.OrdinalIgnoreCase), "fast_ssd");
+                        AddCandidate(hasRgb, "rgb_aesthetics");
+                    }
+
+                    //Pick up to 4 highlights: first select unused highlights to keep cards distinct,
+                    //then backfill with remaining valid highlights if fewer than 4 are unique
+                    List<string> selectedHighlights = [];
+                    foreach (var key in candidates)
+                    {
+                        if (selectedHighlights.Count >= 4)
+                            break;
+                        if (!usedAcrossBuilds.Contains(key))
+                        {
+                            selectedHighlights.Add(key);
+                            usedAcrossBuilds.Add(key);
+                        }
+                    }
+                    foreach (var key in candidates)
+                    {
+                        if (selectedHighlights.Count >= 4)
+                            break;
+                        if (!selectedHighlights.Contains(key))
+                            selectedHighlights.Add(key);
+                    }
+
+                    //Store structured JSON summary for localized frontend display
+                    var summaryPayload = new
+                    {
+                        v = 1,
+                        tier = tierKeys[rank],
+                        pricePln = Math.Round(item.TotalPrice, 0),
+                        usages = usageKeys,
+                        workload = workloadKeys.FirstOrDefault(),
+                        priorities = priorityKeys,
+                        highlights = selectedHighlights
+                    };
+
+                    item.Build.Description = JsonSerializer.Serialize(summaryPayload);
+                }
+            }
+
+            //Check if generation failed
             if (failed)
             {
                 //Log failure
@@ -1412,6 +1740,9 @@ namespace KAZABUILD.API.Controllers.Builds
                 //Return proper error response
                 return BadRequest(new { message = "No components found that fit the criteria!" });
             }
+
+            //Attach all generated components now that all 3 builds succeeded
+            _db.BuildComponents.AddRange(pendingBuildComponents);
 
             //Save changes to the database
             await _db.SaveChangesAsync();

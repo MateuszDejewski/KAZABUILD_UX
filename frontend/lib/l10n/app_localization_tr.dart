@@ -3881,58 +3881,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get noQuestionsAvailable => 'No questions available';
-
-  @override
-  String get errorLoadingQuestions => 'Error loading questions';
-
-  @override
-  String get weCouldNotFindComponentsThatMatchYourAnswers =>
-      'We could not find components that match your answers. Please retake the quiz.';
-
-  @override
-  String get failedToGenerateBuildsPleaseTryAgain =>
-      'Failed to generate builds. Please try again.';
-
-  @override
-  String stepOf(Object currentStep, Object totalSteps) {
-    return 'Step $currentStep of $totalSteps';
-  }
-
-  @override
   String get back => 'Back';
-
-  @override
-  String get selectionRequired => 'Selection required';
-
-  @override
-  String get pleaseChooseAtLeastOneAnswerToContinue =>
-      'Please choose at least one answer to continue.';
-
-  @override
-  String get generatingYour3RecommendedBuilds =>
-      'Generating your 3 recommended builds...';
-
-  @override
-  String get werePreparingABatchOf3BuildsBasedOn =>
-      'We\'re preparing a batch of 3 builds based on your answers.';
-
-  @override
-  String get retakeQuiz => 'Retake Quiz';
-
-  @override
-  String get signInToViewYourPersonalizedRecommendations =>
-      'Sign in to view your personalized recommendations.';
-
-  @override
-  String get yourRecommendedBuilds => 'Your Recommended Builds';
-
-  @override
-  String get basedOnYourPreferencesWeveCuratedTheseBuildsFor =>
-      'Based on your preferences, we\'ve curated these builds for you';
-
-  @override
-  String get buildYourOwnPc => 'Build Your Own PC';
 
   @override
   String get unableToLoadComponentsForThisBuild =>
@@ -3944,30 +3893,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get noBuildsWereGeneratedForYourAnswers =>
-      'No builds were generated for your answers.';
-
-  @override
-  String get tryAdjustingYourPreferencesAndRunTheQuizAgain =>
-      'Try adjusting your preferences and run the quiz again.';
-
-  @override
-  String get componentsUnavailable => 'Components unavailable';
-
-  @override
-  String get aBalancedBuildTailoredToYourPreferences =>
-      'A balanced build tailored to your preferences.';
-
-  @override
   String get allComponents => 'All components';
-
-  @override
-  String get viewDetails => 'View Details';
-
-  @override
-  String unableToLoadYourBuilds(Object error) {
-    return 'Unable to load your builds.\n$error';
-  }
 
   @override
   String get backendServerIsNotRespondingPleaseCheckIfThe =>
@@ -4696,4 +4622,479 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pageNotFound => 'Page not found';
+
+  @override
+  String get homeQuizCardTitle => 'Bana Uygun PC\'yi Bul';
+
+  @override
+  String get homeQuizCardBadge => 'Yeni Başlayanlar İçin Önerilen';
+
+  @override
+  String get homeQuizCardDescription =>
+      'İhtiyaçlarınıza ve bütçenize uygun 3 hazır PC önerisi almak için 4 basit soruyu yanıtlayın.';
+
+  @override
+  String get homeQuizCardAction => 'Rehberli Quize Başla';
+
+  @override
+  String get homeBuilderCardTitle => 'Sıfırdan PC Oluştur';
+
+  @override
+  String get homeBuilderCardBadge => 'Tam Manuel Kontrol';
+
+  @override
+  String get homeBuilderCardDescription =>
+      'Otomatik uyumluluk kontrolü ve canlı fiyat tahminleriyle her bileşeni kendiniz seçin.';
+
+  @override
+  String get homeBuilderCardAction => 'PC Oluşturucuyu Aç';
+
+  @override
+  String get quizIntroTitle => 'Size En Uygun PC\'yi Bulalım!';
+
+  @override
+  String get quizIntroSubtitle =>
+      'Size özel 3 PC önerisi almak için yaklaşık 1 dakikada 4 kısa soruyu yanıtlayın!';
+
+  @override
+  String get quizIntroStep1Title =>
+      '1. Bilgisayarın ne için kullanılacağını seçin';
+
+  @override
+  String get quizIntroStep1Desc =>
+      'Günlük kullanım, oyun, yaratıcı işler veya özel uygulamalar arasından seçim yapın.';
+
+  @override
+  String get quizIntroStep2Title => '2. Öncelikleri ve bütçeyi belirleyin';
+
+  @override
+  String get quizIntroStep2Desc =>
+      'Sizin için en önemli özellikleri ve PLN cinsinden bütçe aralığını seçin.';
+
+  @override
+  String get quizIntroStep3Title => '3. 3 özel öneriyi karşılaştırın';
+
+  @override
+  String get quizIntroStep3Desc =>
+      'İhtiyaçlarınıza hangisinin uyduğunu görmek için her seviye için özel olarak hazırlanmış açıklamaları inceleyin.';
+
+  @override
+  String get quizIntroForSomeoneElseTitle =>
+      'Başkası için mi PC topluyorsunuz?';
+
+  @override
+  String get quizIntroForSomeoneElseDesc =>
+      'Soruları bilgisayarı kullanacak kişiymiş gibi yanıtlamanız yeterli!';
+
+  @override
+  String get quizIntroSignInTitle =>
+      'Sistem oluşturmak için giriş yapmanız gerekir';
+
+  @override
+  String get quizIntroSignInDesc =>
+      'Cevaplarınızı kaydedebilmemiz ve size özel 3 PC önerisi oluşturabilmemiz için lütfen önce giriş yapın.';
+
+  @override
+  String get quizIntroStartButton => 'Ankete Başla';
+
+  @override
+  String get quizNoQuestions => 'Mevcut soru bulunamadı';
+
+  @override
+  String get quizErrorLoading => 'Sorular yüklenirken hata oluştu';
+
+  @override
+  String quizStepOf(Object current, Object total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String get quizSelectOneHint => 'Bir seçenek belirleyin';
+
+  @override
+  String get quizSelectMultipleHint =>
+      'Bir veya daha fazla seçenek belirleyebilirsiniz';
+
+  @override
+  String get quizOptionalHint =>
+      'İsteğe bağlı — önemli özellikleri seçin veya devam etmek için atlayın';
+
+  @override
+  String get quizBack => 'Geri';
+
+  @override
+  String get quizSkip => 'Atla';
+
+  @override
+  String get quizGenerateBuilds => 'Sistemleri Oluştur';
+
+  @override
+  String get quizSelectionRequiredTitle => 'Seçim gerekli';
+
+  @override
+  String get quizSelectionRequiredMessage =>
+      'Devam etmek için lütfen en az bir cevap seçin.';
+
+  @override
+  String get quizOk => 'Tamam';
+
+  @override
+  String get quizGeneratingTitle => 'Önerilen 3 sisteminiz oluşturuluyor...';
+
+  @override
+  String get quizGeneratingSubtitle =>
+      'Cevaplarınıza göre PLN cinsinden uyumlu bileşenleri eşleştiriyoruz.';
+
+  @override
+  String get quizNoMatchingComponents =>
+      'Cevaplarınıza uyan bileşenler bulunamadı. Lütfen seçimlerinizi değiştirip quizi tekrar deneyin.';
+
+  @override
+  String get quizGenerationFailed =>
+      'Sistemler oluşturulamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get quizTryAgain => 'Tekrar Dene';
+
+  @override
+  String get quizRetake => 'Quizi Tekrarla';
+
+  @override
+  String get quizQ01Usage =>
+      'Bu bilgisayarı ağırlıklı olarak ne için kullanacaksınız?';
+
+  @override
+  String get quizAUsageEverydayTitle => 'Günlük Kullanım ve Eğitim';
+
+  @override
+  String get quizAUsageEverydayDesc =>
+      'İnternette gezinme, filmler, ofis uygulamaları ve çevrimiçi dersler.';
+
+  @override
+  String get quizAUsageGamingTitle => 'Oyun';
+
+  @override
+  String get quizAUsageGamingDesc =>
+      'Modern 3D oyunları yüksek görsel kalitede akıcı şekilde oynama.';
+
+  @override
+  String get quizAUsageCreativeTitle => 'Fotoğraf ve Video Düzenleme';
+
+  @override
+  String get quizAUsageCreativeDesc =>
+      'Video kurgu, grafik tasarım, çizim ve içerik üretimi.';
+
+  @override
+  String get quizAUsage3dTitle => '3D Tasarım ve Mühendislik';
+
+  @override
+  String get quizAUsage3dDesc =>
+      '3D modelleme, CAD yazılımları, mimari ve render işlemleri.';
+
+  @override
+  String get quizAUsageCodingAiTitle => 'Programlama, Veri ve Yapay Zeka';
+
+  @override
+  String get quizAUsageCodingAiDesc =>
+      'Yazılım geliştirme, veri analizi ve yapay zeka iş yükleri.';
+
+  @override
+  String get quizAUsageStreamingTitle => 'Yayın ve Müzik';
+
+  @override
+  String get quizAUsageStreamingDesc =>
+      'Canlı yayın, video kaydı ve müzik prodüksiyonu.';
+
+  @override
+  String get quizQ02Workload => 'Günlük işleriniz ne kadar yoğun?';
+
+  @override
+  String get quizAWorkloadLightTitle => 'Hafif ve Günlük';
+
+  @override
+  String get quizAWorkloadLightDesc =>
+      'Temel uygulamalar, birkaç tarayıcı sekmesi veya ara sıra hafif oyunlar.';
+
+  @override
+  String get quizAWorkloadModerateTitle => 'Düzenli Çoklu Görev';
+
+  @override
+  String get quizAWorkloadModerateDesc =>
+      'Birçok açık program, düzenli oyun veya hobi projeleri.';
+
+  @override
+  String get quizAWorkloadHeavyTitle => 'Yoğun Günlük Kullanım';
+
+  @override
+  String get quizAWorkloadHeavyDesc =>
+      'Uzun oyun seansları, büyük dosyalar veya yüksek gereksinimli yazılımlar.';
+
+  @override
+  String get quizAWorkloadProTitle => 'Profesyonel İş İstasyonu';
+
+  @override
+  String get quizAWorkloadProDesc =>
+      'Tam zamanlı render, yapay zeka eğitimi veya ağır prodüksiyon işleri.';
+
+  @override
+  String get quizQ03Priority =>
+      'Bilgisayarınızda sizin için en önemli olan nedir?';
+
+  @override
+  String get quizAPriorityGraphicsTitle => 'Güçlü Grafik Performansı';
+
+  @override
+  String get quizAPriorityGraphicsDesc =>
+      'Daha yüksek görsel detaylar ve daha keskin ekran çözünürlüğü.';
+
+  @override
+  String get quizAPriorityMultitaskingTitle => 'Hızlı Çoklu Görev';
+
+  @override
+  String get quizAPriorityMultitaskingDesc =>
+      'Aynı anda birçok uygulamayı akıcı çalıştırmak için ek işlemci çekirdekleri.';
+
+  @override
+  String get quizAPriorityQuietTitle => 'Sessiz Çalışma';
+
+  @override
+  String get quizAPriorityQuietDesc =>
+      'Odaklanma, kayıt alma veya ortak odalar için düşük fan gürültüsü.';
+
+  @override
+  String get quizAPriorityReliabilityTitle => 'Hızlı ve Güvenilir Depolama';
+
+  @override
+  String get quizAPriorityReliabilityDesc =>
+      'Hızlı sistem açılışı ve kısa yükleme süreleri için SSD depolama.';
+
+  @override
+  String get quizAPriorityLooksTitle => 'Modern Görünüm ve Aydınlatma';
+
+  @override
+  String get quizAPriorityLooksDesc =>
+      'Şık kasa ve özelleştirilebilir RGB aydınlatma.';
+
+  @override
+  String get quizQ04Budget => 'Bütçeniz ne kadar?';
+
+  @override
+  String get quizABudgetEntryTitle => '2 000 – 3 200 zł';
+
+  @override
+  String get quizABudgetEntryDesc =>
+      'Günlük kullanım ve hafif görevler için giriş seviyesi.';
+
+  @override
+  String get quizABudgetBalancedTitle => '3 200 – 4 800 zł';
+
+  @override
+  String get quizABudgetBalancedDesc =>
+      'Çoğu kullanıcı için dengeli fiyat ve performans.';
+
+  @override
+  String get quizABudgetMidHighTitle => '4 800 – 7 000 zł';
+
+  @override
+  String get quizABudgetMidHighDesc =>
+      'Akıcı oyun ve yaratıcı çalışmalar için üst orta seviye.';
+
+  @override
+  String get quizABudgetPerformanceTitle => '7 000 – 10 500 zł';
+
+  @override
+  String get quizABudgetPerformanceDesc =>
+      'Zorlu oyunlar ve ağır uygulamalar için yüksek performans.';
+
+  @override
+  String get quizABudgetEnthusiastTitle => '10 500 – 15 000 zł';
+
+  @override
+  String get quizABudgetEnthusiastDesc =>
+      'Maksimum güç ve uzun ömür için üst düzey donanım.';
+
+  @override
+  String get quizResultsSignInPrompt =>
+      'Kişiselleştirilmiş önerilerinizi görmek için giriş yapın.';
+
+  @override
+  String get quizResultsTitle => 'Önerilen Sistemleriniz';
+
+  @override
+  String get quizResultsSubtitle =>
+      'Cevaplarınıza göre farklı fiyat seviyelerinde 3 uyumlu sistem hazırladık.';
+
+  @override
+  String get quizResultsEmptyTitle =>
+      'Cevaplarınız için sistem oluşturulamadı.';
+
+  @override
+  String get quizResultsEmptySubtitle =>
+      'Tercihlerinizi değiştirip quizi yeniden çalıştırmayı deneyin.';
+
+  @override
+  String get quizResultsLoadError => 'Sistemleriniz yüklenemedi.';
+
+  @override
+  String get quizResultsBuildOwnButton => 'Kendi PC\'ni Oluştur';
+
+  @override
+  String get quizResultsEstimatedPrice => 'Tahmini fiyat';
+
+  @override
+  String get quizResultsPriceDisclaimer =>
+      'PLN cinsinden tahmini toplam. Güncel fiyatları satıcılardan doğrulayın.';
+
+  @override
+  String get quizResultsWhyFitsTitle => 'Bu sistem neden size uygun';
+
+  @override
+  String quizResultsBestForLabel(Object usages) {
+    return 'Uygun kullanım: $usages';
+  }
+
+  @override
+  String quizResultsShowAllComponents(Object count) {
+    return 'Tüm bileşenleri göster ($count)';
+  }
+
+  @override
+  String get quizResultsLoadingComponents => 'Bileşenler yükleniyor...';
+
+  @override
+  String get quizResultsComponentsUnavailable => 'Bileşenler mevcut değil';
+
+  @override
+  String get quizResultsCustomizeButton => 'Oluşturucuda Özelleştir';
+
+  @override
+  String get quizResultsDefaultSummary =>
+      'Tercihlerinize göre hazırlanmış dengeli bir sistem.';
+
+  @override
+  String get quizTierBudgetBadge => 'Ekonomik';
+
+  @override
+  String get quizTierBudgetTitle => 'Fiyat Odaklı Başlangıç';
+
+  @override
+  String get quizTierBudgetSummary =>
+      'Toplam maliyeti bütçenizin alt sınırında tutarak temel ihtiyaçlarınızı karşılar.';
+
+  @override
+  String get quizTierBalancedBadge => 'Dengeli Seçim';
+
+  @override
+  String get quizTierBalancedTitle => 'Önerilen Çok Yönlü Sistem';
+
+  @override
+  String get quizTierBalancedSummary =>
+      'Günlük hız, grafik gücü ve fiyat arasında en iyi dengeyi sunar.';
+
+  @override
+  String get quizTierPerformanceBadge => 'Maksimum Performans';
+
+  @override
+  String get quizTierPerformanceTitle => 'Yüksek Güçlü Sistem';
+
+  @override
+  String get quizTierPerformanceSummary =>
+      'Daha güçlü donanım ve uzun süreli kullanım için bütçenizin üst sınırını değerlendirir.';
+
+  @override
+  String get quizHighlightHighVramGpu =>
+      'Zorlu 3D oyunlar, render ve yoğun grafik işleri için yüksek bellekli ekran kartı.';
+
+  @override
+  String get quizHighlightCapableGpu =>
+      'Akıcı modern oyunlar ve yaratıcı uygulamalar için uygun harici ekran kartı.';
+
+  @override
+  String get quizHighlightMultiCoreCpu =>
+      'Yoğun çoklu görevleri sorunsuz yürütmek için çok çekirdekli işlemci.';
+
+  @override
+  String get quizHighlightLargeRam =>
+      'Büyük projeler, kurgu ve aynı anda birçok program için yüksek bellek kapasitesi.';
+
+  @override
+  String get quizHighlightSolidRam =>
+      'Rahat günlük çoklu görev ve oyun performansı için ideal bellek kapasitesi.';
+
+  @override
+  String get quizHighlightFastSsd =>
+      'Hızlı sistem açılışı ve kısa yükleme süreleri için SSD depolama.';
+
+  @override
+  String get quizHighlightQuietCooling =>
+      'Günlük kullanımda daha sessiz çalışma için düşük gürültülü soğutma.';
+
+  @override
+  String get quizHighlightHighResMonitor =>
+      'Keskin metinler, yüksek detay ve geniş çalışma alanı için yüksek çözünürlüklü monitör.';
+
+  @override
+  String get quizHighlightHighRefreshMonitor =>
+      'Akıcı hareket ve tepkisel oyun deneyimi için yüksek yenileme hızlı monitör.';
+
+  @override
+  String get quizHighlightRgbAesthetics =>
+      'Modern ve özelleştirilebilir görünüm için aydınlatma destekli bileşenler.';
+
+  @override
+  String get adminQuizKeyNotice =>
+      'Not: Temel quiz soruları ve cevapları, sistem oluşturma mantığına ve uygulama çevirilerine bağlı sabit veritabanı anahtarları kullanır. Backend ve çeviri dosyaları birlikte güncellenmedikçe temel anahtarları yeniden adlandırmayın.';
+
+  @override
+  String adminQuizKeyLabel(Object key) {
+    return 'Anahtar: $key';
+  }
+
+  @override
+  String get quizHighlightLowestCostOption =>
+      'Bütçenizdeki en ekonomik seçenek; aksesuar veya tasarruf için ekstra pay bırakır.';
+
+  @override
+  String get quizHighlightStrongestGraphics =>
+      'Daha yüksek görsel kalite için 3 seçenek arasındaki en güçlü ekran kartını içerir.';
+
+  @override
+  String get quizHighlightStrongestProcessor =>
+      'Zorlu görevler için 3 seçenek arasındaki en güçlü işlemciyi içerir.';
+
+  @override
+  String get quizHighlightBestDisplayOption =>
+      'Önerilen 3 sistem arasında en keskin veya en akıcı monitöre sahiptir.';
+
+  @override
+  String get quizHighlightNvmeStorage =>
+      'Neredeyse anında sistem açılışı ve hızlı dosya yükleme için ultra hızlı NVMe depolama.';
+
+  @override
+  String get quizHighlightLargeStorage =>
+      'Büyük oyunlar, videolar ve proje dosyaları için geniş depolama alanı (2 TB+).';
+
+  @override
+  String get quizHighlightDdr5Platform =>
+      'Daha hızlı bellek ve kolay yükseltme için modern DDR5 platformu.';
+
+  @override
+  String get quizHighlightWifiReady =>
+      'Dahili Wi-Fi destekli anakart sayesinde kablosuz ağa hemen bağlanabilirsiniz.';
+
+  @override
+  String get quizHighlightUpgradeHeadroom =>
+      'Ek bellek yuvaları ve güç kaynağı kapasitesi gelecekteki yükseltmeleri kolaylaştırır.';
+
+  @override
+  String get quizHighlightLiquidCooling =>
+      'Uzun ve yoğun kullanımlarda sıcaklıkları dengede tutan sıvı işlemci soğutucu.';
+
+  @override
+  String get quizHighlightHighEfficiencyPsu =>
+      'Daha az ısı ve daha düşük enerji kaybı için yüksek verimli güç kaynağı.';
+
+  @override
+  String get quizHighlightWideIpsOledDisplay =>
+      'Doğru renkler ve rahat izleme deneyimi için geniş 27\"+ IPS veya OLED monitör.';
 }

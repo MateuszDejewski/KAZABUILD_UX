@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
+import '../../l10n/app_localization.dart';
+import '../../utils/quiz_localization_helper.dart';
+
 import 'package:frontend/l10n/l10n.dart';
 import 'package:frontend/utils/error_utils.dart';
 
@@ -23,6 +26,43 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
   List<AdminQuizAnswer> _answers = [];
   final Map<String, TextEditingController> _answerControllers = {};
   final Map<String, String?> _answerErrors = {};
+
+  Widget _buildKeyNoticeBanner(BuildContext context, bool isDark) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: isDark
+            ? const Color(0xFF211A38)
+            : Theme.of(context).colorScheme.primaryContainer
+                  .withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline,
+            size: 20,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              l10n.adminQuizKeyNotice,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(height: 1.4),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,9 +93,18 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 children: [
                   _buildHeader(isDark, answers, isMobile),
                   SizedBox(height: isMobile ? 12 : 16),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 16 : 24,
+                    ),
+                    child: _buildKeyNoticeBanner(context, isDark),
+                  ),
+                  SizedBox(height: isMobile ? 12 : 16),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 24),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isMobile ? 16 : 24,
+                      ),
                       child: _buildQuestionList(
                         questions,
                         answersByQuestion,
@@ -70,9 +119,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               if (_isProcessing)
                 Container(
                   color: Colors.black.withValues(alpha: 0.3),
-                  child: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: const Center(child: CircularProgressIndicator()),
                 ),
             ],
           );
@@ -84,8 +131,10 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
             children: [
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: 16),
-              Text(context.l10n.failedToLoadQuizData(getUserFriendlyError(error)),
-                  textAlign: TextAlign.center),
+              Text(
+                context.l10n.failedToLoadQuizData(getUserFriendlyError(error)),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => ref.invalidate(adminQuizDataProvider),
@@ -106,7 +155,11 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     super.dispose();
   }
 
-  Widget _buildHeader(bool isDark, List<AdminQuizAnswer> allAnswers, bool isMobile) {
+  Widget _buildHeader(
+    bool isDark,
+    List<AdminQuizAnswer> allAnswers,
+    bool isMobile,
+  ) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(isMobile ? 16 : 24),
@@ -142,9 +195,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                   child: ElevatedButton.icon(
                     onPressed: _isProcessing
                         ? null
-                        : () => _showQuestionDialog(
-                              allAnswers: allAnswers,
-                            ),
+                        : () => _showQuestionDialog(allAnswers: allAnswers),
                     icon: const Icon(Icons.add, size: 18),
                     label: Text(context.l10n.addQuestion),
                     style: ElevatedButton.styleFrom(
@@ -177,9 +228,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 ElevatedButton.icon(
                   onPressed: _isProcessing
                       ? null
-                      : () => _showQuestionDialog(
-                            allAnswers: allAnswers,
-                          ),
+                      : () => _showQuestionDialog(allAnswers: allAnswers),
                   icon: const Icon(Icons.add),
                   label: Text(context.l10n.addQuestion),
                   style: ElevatedButton.styleFrom(
@@ -208,14 +257,11 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               : AppColorsLight.backgroundTertiary,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Center(
-          child: Text(context.l10n.noQuizQuestionsFound),
-        ),
+        child: Center(child: Text(context.l10n.noQuizQuestionsFound)),
       );
     }
 
-    final allAnswers =
-        answersByQuestion.values.expand((list) => list).toList();
+    final allAnswers = answersByQuestion.values.expand((list) => list).toList();
 
     return ListView.separated(
       itemCount: questions.length,
@@ -241,6 +287,12 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     required bool isDark,
     required bool isMobile,
   }) {
+    final l10n = AppLocalizations.of(context)!;
+    final questionMeta = QuizLocalizationHelper.localizeQuestion(
+      l10n,
+      question.question,
+    );
+    final isCoreQuestion = QuizLocalizationHelper.isCoreKey(question.question);
     final controller = _answerControllers.putIfAbsent(
       question.id,
       () => TextEditingController(),
@@ -262,23 +314,36 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        question.question,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
+                        questionMeta.title,
+                        style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),
+                      if (isCoreQuestion) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.adminQuizKeyLabel(question.question),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.outline,
+                              ),
+                        ),
+                      ],
                       const SizedBox(height: 8),
                       Row(
                         children: [
                           Chip(
-                            label: Text(context.l10n.answerCount(answers.length)),
+                            label: Text(
+                              context.l10n.answerCount(answers.length),
+                            ),
                           ),
                           if (question.parentAnswerId != null)
                             Padding(
                               padding: const EdgeInsets.only(left: 8),
                               child: Chip(
-                                avatar: const Icon(Icons.subdirectory_arrow_right, size: 16),
+                                avatar: const Icon(
+                                  Icons.subdirectory_arrow_right,
+                                  size: 16,
+                                ),
                                 label: Text(context.l10n.followUpQuestion),
                               ),
                             ),
@@ -295,9 +360,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       onPressed: _isProcessing
                           ? null
                           : () => _showQuestionDialog(
-                                existing: question,
-                                allAnswers: allAnswers,
-                              ),
+                              existing: question,
+                              allAnswers: allAnswers,
+                            ),
                     ),
                     IconButton(
                       tooltip: context.l10n.deleteQuestion,
@@ -311,10 +376,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               ],
             ),
             const SizedBox(height: 16),
-            _buildAnswerList(
-              question: question,
-              answers: answers,
-            ),
+            _buildAnswerList(question: question, answers: answers),
             const SizedBox(height: 16),
             _buildInlineAnswerForm(
               question: question,
@@ -328,7 +390,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
   }
 
   Map<String, List<AdminQuizAnswer>> _groupAnswers(
-      List<AdminQuizAnswer> answers) {
+    List<AdminQuizAnswer> answers,
+  ) {
     final map = <String, List<AdminQuizAnswer>>{};
     for (final answer in answers) {
       map.putIfAbsent(answer.questionId, () => []).add(answer);
@@ -343,14 +406,20 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     final result = await showDialog<_QuestionFormResult>(
       context: context,
       builder: (context) {
-        final controller = TextEditingController(text: existing?.question ?? '');
+        final controller = TextEditingController(
+          text: existing?.question ?? '',
+        );
         String? selectedParent = existing?.parentAnswerId;
         String? error;
 
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: Text(existing == null ? context.l10n.addQuestion : context.l10n.editQuestion2),
+              title: Text(
+                existing == null
+                    ? context.l10n.addQuestion
+                    : context.l10n.editQuestion2,
+              ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -394,7 +463,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 FilledButton(
                   onPressed: () {
                     if (controller.text.trim().isEmpty) {
-                      setState(() => error = context.l10n.questionTextIsRequired);
+                      setState(
+                        () => error = context.l10n.questionTextIsRequired,
+                      );
                       return;
                     }
                     Navigator.of(context).pop(
@@ -453,7 +524,11 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: Text(existing == null ? context.l10n.addAnswer : context.l10n.editAnswer),
+              title: Text(
+                existing == null
+                    ? context.l10n.addAnswer
+                    : context.l10n.editAnswer,
+              ),
               content: TextField(
                 controller: controller,
                 decoration: InputDecoration(
@@ -473,9 +548,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       setState(() => error = context.l10n.answerCannotBeEmpty);
                       return;
                     }
-                    Navigator.of(context).pop(
-                      _AnswerFormResult(answer: trimmed),
-                    );
+                    Navigator.of(context)
+                        .pop(_AnswerFormResult(answer: trimmed));
                   },
                   child: Text(context.l10n.save),
                 ),
@@ -503,10 +577,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           _showSnack(currentL10n.couldNotEditAnswerPleaseRefreshAndTryAgain);
           return;
         }
-        await adminService.updateQuizAnswer(
-          target.id,
-          answer: result.answer,
-        );
+        await adminService.updateQuizAnswer(target.id, answer: result.answer);
         _showSnack(currentL10n.answerUpdated);
       }
       await _loadData();
@@ -610,9 +681,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
 
   void _showSnack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _syncLocalData(AdminQuizData data) {
@@ -691,9 +761,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     if (answers.isEmpty) {
       return Text(
         context.l10n.noAnswersDefinedForThisQuestionYet,
-        style: Theme.of(context)
-            .textTheme
-            .bodyMedium
+        style: Theme.of(context).textTheme.bodyMedium
             ?.copyWith(color: Theme.of(context).colorScheme.outline),
       );
     }
@@ -704,13 +772,37 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
       itemCount: answers.length,
       separatorBuilder: (_, __) => const Divider(),
       itemBuilder: (context, index) {
+        final l10n = AppLocalizations.of(context)!;
         final answer = answers[index];
+        final answerMeta = QuizLocalizationHelper.localizeAnswer(
+          l10n,
+          answer.answer,
+        );
+        final isCoreAnswer = QuizLocalizationHelper.isCoreKey(answer.answer);
+        final createdText = context.l10n.created2(
+          answer.createdAt?.toLocal().toString().split(".").first ?? "--",
+        );
+
         return ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(answer.answer),
-          subtitle: Text(
-            context.l10n.created2(answer.createdAt?.toLocal().toString().split(".").first ?? "--"),
-            style: Theme.of(context).textTheme.bodySmall,
+          title: Text(answerMeta.title),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (answerMeta.subtitle != null &&
+                  answerMeta.subtitle!.isNotEmpty)
+                Text(
+                  answerMeta.subtitle!,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              Text(
+                isCoreAnswer
+                    ? '${l10n.adminQuizKeyLabel(answer.answer)} • $createdText'
+                    : createdText,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.outline),
+              ),
+            ],
           ),
           trailing: Wrap(
             children: [
@@ -720,9 +812,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 onPressed: _isProcessing
                     ? null
                     : () => _showAnswerDialog(
-                          question: question,
-                          existing: answer,
-                        ),
+                        question: question,
+                        existing: answer,
+                      ),
               ),
               IconButton(
                 tooltip: context.l10n.deleteAnswer,
@@ -785,8 +877,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         Align(
           alignment: Alignment.centerRight,
           child: TextButton.icon(
-            onPressed:
-                _isProcessing ? null : () => _showBulkAddDialog(question),
+            onPressed: _isProcessing
+                ? null
+                : () => _showBulkAddDialog(question),
             icon: const Icon(Icons.playlist_add),
             label: Text(context.l10n.bulkAddAnswers),
           ),
@@ -844,15 +937,15 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    context.l10n.enterOneAnswerPerLine,
-                  ),
+                  Text(context.l10n.enterOneAnswerPerLine),
                   const SizedBox(height: 12),
                   TextField(
                     controller: controller,
                     maxLines: 6,
                     decoration: InputDecoration(
-                      hintText: context.l10n.exampleGamingOnUltraStreamingSetupVideoEditingWorkhorse,
+                      hintText: context
+                          .l10n
+                          .exampleGamingOnUltraStreamingSetupVideoEditingWorkhorse,
                       errorText: errorText,
                     ),
                   ),
@@ -872,7 +965,10 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                         .toList();
 
                     if (entries.isEmpty) {
-                      setState(() => errorText = context.l10n.pleaseEnterAtLeastOneAnswer);
+                      setState(
+                        () => errorText =
+                            context.l10n.pleaseEnterAtLeastOneAnswer,
+                      );
                       return;
                     }
                     Navigator.of(context).pop(true);
@@ -948,4 +1044,3 @@ class _AnswerFormResult {
 
   _AnswerFormResult({required this.answer});
 }
-
