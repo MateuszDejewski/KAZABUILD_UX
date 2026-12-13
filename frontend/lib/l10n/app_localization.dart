@@ -2061,6 +2061,798 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear Selection'**
   String get clearSelection;
+
+  /// No description provided for @homeQuizCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find My PC Build'**
+  String get homeQuizCardTitle;
+
+  /// No description provided for @homeQuizCardBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for Beginners'**
+  String get homeQuizCardBadge;
+
+  /// No description provided for @homeQuizCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 4 simple questions to get 3 ready-to-use PC builds tailored to your needs and budget.'**
+  String get homeQuizCardDescription;
+
+  /// No description provided for @homeQuizCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Guided Quiz'**
+  String get homeQuizCardAction;
+
+  /// No description provided for @homeBuilderCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build From Scratch'**
+  String get homeBuilderCardTitle;
+
+  /// No description provided for @homeBuilderCardBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Manual Control'**
+  String get homeBuilderCardBadge;
+
+  /// No description provided for @homeBuilderCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick every component manually with automatic compatibility checks and live price estimates.'**
+  String get homeBuilderCardDescription;
+
+  /// No description provided for @homeBuilderCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PC Builder'**
+  String get homeBuilderCardAction;
+
+  /// No description provided for @quizIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Find the Right PC for You!'**
+  String get quizIntroTitle;
+
+  /// No description provided for @quizIntroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 4 quick questions in about 1 minute to receive 3 customized PC builds!'**
+  String get quizIntroSubtitle;
+
+  /// No description provided for @quizIntroStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Tell us how the PC will be used'**
+  String get quizIntroStep1Title;
+
+  /// No description provided for @quizIntroStep1Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose everyday tasks, gaming, creative work, or specialized apps.'**
+  String get quizIntroStep1Desc;
+
+  /// No description provided for @quizIntroStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Set priorities and budget'**
+  String get quizIntroStep2Title;
+
+  /// No description provided for @quizIntroStep2Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what matters most and choose a budget range in PLN.'**
+  String get quizIntroStep2Desc;
+
+  /// No description provided for @quizIntroStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Compare 3 tailored builds'**
+  String get quizIntroStep3Title;
+
+  /// No description provided for @quizIntroStep3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review specially prepared explanations for each tier to see which one fits your needs.'**
+  String get quizIntroStep3Desc;
+
+  /// No description provided for @quizIntroForSomeoneElseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Building a PC for someone else?'**
+  String get quizIntroForSomeoneElseTitle;
+
+  /// No description provided for @quizIntroForSomeoneElseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Simply answer the questions as if you were the person who will use the computer!'**
+  String get quizIntroForSomeoneElseDesc;
+
+  /// No description provided for @quizIntroSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in required to generate builds'**
+  String get quizIntroSignInTitle;
+
+  /// No description provided for @quizIntroSignInDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in first so we can save your answers and generate 3 personalized PC builds.'**
+  String get quizIntroSignInDesc;
+
+  /// No description provided for @quizIntroStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Questionnaire'**
+  String get quizIntroStartButton;
+
+  /// No description provided for @quizNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions available'**
+  String get quizNoQuestions;
+
+  /// No description provided for @quizErrorLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading questions'**
+  String get quizErrorLoading;
+
+  /// No description provided for @quizStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String quizStepOf(Object current, Object total);
+
+  /// No description provided for @quizSelectOneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one option'**
+  String get quizSelectOneHint;
+
+  /// No description provided for @quizSelectMultipleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose one or more options'**
+  String get quizSelectMultipleHint;
+
+  /// No description provided for @quizOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — choose any that matter, or skip to continue'**
+  String get quizOptionalHint;
+
+  /// No description provided for @quizBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get quizBack;
+
+  /// No description provided for @quizSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get quizSkip;
+
+  /// No description provided for @quizGenerateBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Builds'**
+  String get quizGenerateBuilds;
+
+  /// No description provided for @quizSelectionRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection required'**
+  String get quizSelectionRequiredTitle;
+
+  /// No description provided for @quizSelectionRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose at least one answer to continue.'**
+  String get quizSelectionRequiredMessage;
+
+  /// No description provided for @quizOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get quizOk;
+
+  /// No description provided for @quizGeneratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating your 3 recommended builds...'**
+  String get quizGeneratingTitle;
+
+  /// No description provided for @quizGeneratingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We are matching compatible components in PLN based on your answers.'**
+  String get quizGeneratingSubtitle;
+
+  /// No description provided for @quizNoMatchingComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find components that match your answers. Please retake the quiz and adjust your choices.'**
+  String get quizNoMatchingComponents;
+
+  /// No description provided for @quizGenerationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate builds. Please try again.'**
+  String get quizGenerationFailed;
+
+  /// No description provided for @quizTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get quizTryAgain;
+
+  /// No description provided for @quizRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake Quiz'**
+  String get quizRetake;
+
+  /// No description provided for @quizQ01Usage.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you mainly use this PC for?'**
+  String get quizQ01Usage;
+
+  /// No description provided for @quizAUsageEverydayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Use & Study'**
+  String get quizAUsageEverydayTitle;
+
+  /// No description provided for @quizAUsageEverydayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Web browsing, movies, Office apps, and online classes.'**
+  String get quizAUsageEverydayDesc;
+
+  /// No description provided for @quizAUsageGamingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get quizAUsageGamingTitle;
+
+  /// No description provided for @quizAUsageGamingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing modern 3D games smoothly with good visuals.'**
+  String get quizAUsageGamingDesc;
+
+  /// No description provided for @quizAUsageCreativeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo & Video Editing'**
+  String get quizAUsageCreativeTitle;
+
+  /// No description provided for @quizAUsageCreativeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing videos, graphic design, drawing, and content creation.'**
+  String get quizAUsageCreativeDesc;
+
+  /// No description provided for @quizAUsage3dTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Design & Engineering'**
+  String get quizAUsage3dTitle;
+
+  /// No description provided for @quizAUsage3dDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'3D modeling, CAD software, architecture, and rendering.'**
+  String get quizAUsage3dDesc;
+
+  /// No description provided for @quizAUsageCodingAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Programming, Data & AI'**
+  String get quizAUsageCodingAiTitle;
+
+  /// No description provided for @quizAUsageCodingAiDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Software development, data analysis, and AI workloads.'**
+  String get quizAUsageCodingAiDesc;
+
+  /// No description provided for @quizAUsageStreamingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming & Music'**
+  String get quizAUsageStreamingTitle;
+
+  /// No description provided for @quizAUsageStreamingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Live broadcasting, video recording, and music production.'**
+  String get quizAUsageStreamingDesc;
+
+  /// No description provided for @quizQ02Workload.
+  ///
+  /// In en, this message translates to:
+  /// **'How demanding are your daily tasks?'**
+  String get quizQ02Workload;
+
+  /// No description provided for @quizAWorkloadLightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Light & Casual'**
+  String get quizAWorkloadLightTitle;
+
+  /// No description provided for @quizAWorkloadLightDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic apps, a few browser tabs, or occasional light gaming.'**
+  String get quizAWorkloadLightDesc;
+
+  /// No description provided for @quizAWorkloadModerateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular Multitasking'**
+  String get quizAWorkloadModerateTitle;
+
+  /// No description provided for @quizAWorkloadModerateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Many open programs, regular gaming, or hobby projects.'**
+  String get quizAWorkloadModerateDesc;
+
+  /// No description provided for @quizAWorkloadHeavyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Daily Use'**
+  String get quizAWorkloadHeavyTitle;
+
+  /// No description provided for @quizAWorkloadHeavyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Long gaming sessions, large files, or demanding software.'**
+  String get quizAWorkloadHeavyDesc;
+
+  /// No description provided for @quizAWorkloadProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Workstation'**
+  String get quizAWorkloadProTitle;
+
+  /// No description provided for @quizAWorkloadProDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-time rendering, AI training, or heavy production work.'**
+  String get quizAWorkloadProDesc;
+
+  /// No description provided for @quizQ03Priority.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most to you in your PC?'**
+  String get quizQ03Priority;
+
+  /// No description provided for @quizAPriorityGraphicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong Graphics'**
+  String get quizAPriorityGraphicsTitle;
+
+  /// No description provided for @quizAPriorityGraphicsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher visual detail and sharper screen resolution.'**
+  String get quizAPriorityGraphicsDesc;
+
+  /// No description provided for @quizAPriorityMultitaskingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Multitasking'**
+  String get quizAPriorityMultitaskingTitle;
+
+  /// No description provided for @quizAPriorityMultitaskingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra processor cores for running many apps at once.'**
+  String get quizAPriorityMultitaskingDesc;
+
+  /// No description provided for @quizAPriorityQuietTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet Operation'**
+  String get quizAPriorityQuietTitle;
+
+  /// No description provided for @quizAPriorityQuietDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Low fan noise for focus, recording, or shared rooms.'**
+  String get quizAPriorityQuietDesc;
+
+  /// No description provided for @quizAPriorityReliabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast & Reliable Storage'**
+  String get quizAPriorityReliabilityTitle;
+
+  /// No description provided for @quizAPriorityReliabilityDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid-state storage (SSD) for quick startup and loading.'**
+  String get quizAPriorityReliabilityDesc;
+
+  /// No description provided for @quizAPriorityLooksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern Look & Lighting'**
+  String get quizAPriorityLooksTitle;
+
+  /// No description provided for @quizAPriorityLooksDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Stylish case and customizable RGB lighting.'**
+  String get quizAPriorityLooksDesc;
+
+  /// No description provided for @quizQ04Budget.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your budget?'**
+  String get quizQ04Budget;
+
+  /// No description provided for @quizABudgetEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2 000 – 3 200 zł'**
+  String get quizABudgetEntryTitle;
+
+  /// No description provided for @quizABudgetEntryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry level for everyday use and light tasks.'**
+  String get quizABudgetEntryDesc;
+
+  /// No description provided for @quizABudgetBalancedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3 200 – 4 800 zł'**
+  String get quizABudgetBalancedTitle;
+
+  /// No description provided for @quizABudgetBalancedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced price and performance for most users.'**
+  String get quizABudgetBalancedDesc;
+
+  /// No description provided for @quizABudgetMidHighTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'4 800 – 7 000 zł'**
+  String get quizABudgetMidHighTitle;
+
+  /// No description provided for @quizABudgetMidHighDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upper mid-range for smooth gaming and creative work.'**
+  String get quizABudgetMidHighDesc;
+
+  /// No description provided for @quizABudgetPerformanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7 000 – 10 500 zł'**
+  String get quizABudgetPerformanceTitle;
+
+  /// No description provided for @quizABudgetPerformanceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'High performance for demanding games and heavy apps.'**
+  String get quizABudgetPerformanceDesc;
+
+  /// No description provided for @quizABudgetEnthusiastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'10 500 – 15 000 zł'**
+  String get quizABudgetEnthusiastTitle;
+
+  /// No description provided for @quizABudgetEnthusiastDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Top-tier hardware for maximum power and longevity.'**
+  String get quizABudgetEnthusiastDesc;
+
+  /// No description provided for @quizResultsSignInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view your personalized recommendations.'**
+  String get quizResultsSignInPrompt;
+
+  /// No description provided for @quizResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Recommended Builds'**
+  String get quizResultsTitle;
+
+  /// No description provided for @quizResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your answers, we prepared 3 compatible builds across different price tiers.'**
+  String get quizResultsSubtitle;
+
+  /// No description provided for @quizResultsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds were generated for your answers.'**
+  String get quizResultsEmptyTitle;
+
+  /// No description provided for @quizResultsEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your preferences and run the quiz again.'**
+  String get quizResultsEmptySubtitle;
+
+  /// No description provided for @quizResultsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your builds.'**
+  String get quizResultsLoadError;
+
+  /// No description provided for @quizResultsBuildOwnButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Your Own PC'**
+  String get quizResultsBuildOwnButton;
+
+  /// No description provided for @quizResultsEstimatedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated price'**
+  String get quizResultsEstimatedPrice;
+
+  /// No description provided for @quizResultsPriceDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total in PLN. Verify final prices with individual vendors.'**
+  String get quizResultsPriceDisclaimer;
+
+  /// No description provided for @quizResultsWhyFitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this build fits you'**
+  String get quizResultsWhyFitsTitle;
+
+  /// No description provided for @quizResultsBestForLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailored for: {usages}'**
+  String quizResultsBestForLabel(Object usages);
+
+  /// No description provided for @quizResultsShowAllComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all components ({count})'**
+  String quizResultsShowAllComponents(Object count);
+
+  /// No description provided for @quizResultsLoadingComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading components...'**
+  String get quizResultsLoadingComponents;
+
+  /// No description provided for @quizResultsComponentsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Components unavailable'**
+  String get quizResultsComponentsUnavailable;
+
+  /// No description provided for @quizResultsCustomizeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize in Builder'**
+  String get quizResultsCustomizeButton;
+
+  /// No description provided for @quizResultsDefaultSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced build tailored to your preferences.'**
+  String get quizResultsDefaultSummary;
+
+  /// No description provided for @quizTierBudgetBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget-Friendly'**
+  String get quizTierBudgetBadge;
+
+  /// No description provided for @quizTierBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Value Starter Build'**
+  String get quizTierBudgetTitle;
+
+  /// No description provided for @quizTierBudgetSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers your core needs while keeping the total cost at the lower end of your budget.'**
+  String get quizTierBudgetSummary;
+
+  /// No description provided for @quizTierBalancedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced Choice'**
+  String get quizTierBalancedBadge;
+
+  /// No description provided for @quizTierBalancedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended All-Rounder'**
+  String get quizTierBalancedTitle;
+
+  /// No description provided for @quizTierBalancedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Hits the best balance between everyday speed, graphics capability, and price.'**
+  String get quizTierBalancedSummary;
+
+  /// No description provided for @quizTierPerformanceBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Performance'**
+  String get quizTierPerformanceBadge;
+
+  /// No description provided for @quizTierPerformanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Power Build'**
+  String get quizTierPerformanceTitle;
+
+  /// No description provided for @quizTierPerformanceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the top of your budget for stronger hardware and longer future usability.'**
+  String get quizTierPerformanceSummary;
+
+  /// No description provided for @quizHighlightHighVramGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'High-memory graphics card for demanding 3D games, rendering, and heavy visuals.'**
+  String get quizHighlightHighVramGpu;
+
+  /// No description provided for @quizHighlightCapableGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'Dedicated graphics card well suited for smooth modern gaming and creative apps.'**
+  String get quizHighlightCapableGpu;
+
+  /// No description provided for @quizHighlightMultiCoreCpu.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-core processor built to handle heavy multitasking smoothly.'**
+  String get quizHighlightMultiCoreCpu;
+
+  /// No description provided for @quizHighlightLargeRam.
+  ///
+  /// In en, this message translates to:
+  /// **'High memory capacity for large projects, editing, and many open programs.'**
+  String get quizHighlightLargeRam;
+
+  /// No description provided for @quizHighlightSolidRam.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid memory capacity for comfortable everyday multitasking and gaming.'**
+  String get quizHighlightSolidRam;
+
+  /// No description provided for @quizHighlightFastSsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast SSD storage for quick system startup and short loading times.'**
+  String get quizHighlightFastSsd;
+
+  /// No description provided for @quizHighlightQuietCooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-noise cooling selected for quieter day-to-day operation.'**
+  String get quizHighlightQuietCooling;
+
+  /// No description provided for @quizHighlightHighResMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'High-resolution monitor included for sharp text, detail, and extra workspace.'**
+  String get quizHighlightHighResMonitor;
+
+  /// No description provided for @quizHighlightHighRefreshMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'High-refresh-rate monitor included for smooth motion and responsive gameplay.'**
+  String get quizHighlightHighRefreshMonitor;
+
+  /// No description provided for @quizHighlightRgbAesthetics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting-ready components selected for a modern, customizable look.'**
+  String get quizHighlightRgbAesthetics;
+
+  /// No description provided for @adminQuizKeyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Core quiz questions and answers use fixed database keys linked to build generation logic and app translations. Avoid renaming core keys unless backend and localization files are updated together.'**
+  String get adminQuizKeyNotice;
+
+  /// No description provided for @adminQuizKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key: {key}'**
+  String adminQuizKeyLabel(Object key);
+
+  /// No description provided for @quizHighlightLowestCostOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Most affordable choice in your budget, leaving extra money for accessories or savings.'**
+  String get quizHighlightLowestCostOption;
+
+  /// No description provided for @quizHighlightStrongestGraphics.
+  ///
+  /// In en, this message translates to:
+  /// **'Features the strongest graphics card among your 3 options for higher visual quality.'**
+  String get quizHighlightStrongestGraphics;
+
+  /// No description provided for @quizHighlightStrongestProcessor.
+  ///
+  /// In en, this message translates to:
+  /// **'Features the strongest processor among your 3 options for demanding tasks.'**
+  String get quizHighlightStrongestProcessor;
+
+  /// No description provided for @quizHighlightBestDisplayOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes the sharpest or smoothest monitor out of the 3 suggested builds.'**
+  String get quizHighlightBestDisplayOption;
+
+  /// No description provided for @quizHighlightNvmeStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Ultra-fast NVMe storage for near-instant system startup and file loading.'**
+  String get quizHighlightNvmeStorage;
+
+  /// No description provided for @quizHighlightLargeStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Generous storage space (2 TB+) for large games, videos, and project files.'**
+  String get quizHighlightLargeStorage;
+
+  /// No description provided for @quizHighlightDdr5Platform.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern DDR5 platform built for faster memory speeds and easier future upgrades.'**
+  String get quizHighlightDdr5Platform;
+
+  /// No description provided for @quizHighlightWifiReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Motherboard includes built-in Wi-Fi so you can connect wirelessly right away.'**
+  String get quizHighlightWifiReady;
+
+  /// No description provided for @quizHighlightUpgradeHeadroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra memory slots and power headroom make future upgrades simple.'**
+  String get quizHighlightUpgradeHeadroom;
+
+  /// No description provided for @quizHighlightLiquidCooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid CPU cooler included to keep temperatures steady during long, heavy sessions.'**
+  String get quizHighlightLiquidCooling;
+
+  /// No description provided for @quizHighlightHighEfficiencyPsu.
+  ///
+  /// In en, this message translates to:
+  /// **'High-efficiency power supply selected for lower heat and electricity waste.'**
+  String get quizHighlightHighEfficiencyPsu;
+
+  /// No description provided for @quizHighlightWideIpsOledDisplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Large 27\"+ IPS or OLED monitor for accurate colors and comfortable viewing.'**
+  String get quizHighlightWideIpsOledDisplay;
 }
 
 class _AppLocalizationsDelegate

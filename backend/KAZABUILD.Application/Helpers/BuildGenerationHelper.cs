@@ -20,10 +20,28 @@ namespace KAZABUILD.Application.Helpers
         public static (float Min, float Max) AllocateBudget(float ratio, float totalRatio, float minBudget, float maxBudget)
         {
             float baseAmount = ratio / totalRatio;
-            float min = baseAmount * minBudget * 0.98f;
-            float max = baseAmount * maxBudget * 1.02f;
+            float min = baseAmount * minBudget * 0.92f;
+            float max = baseAmount * maxBudget * 1.08f;
             return (min, max);
         }
+
+        //Stable database keys for questionnaire questions
+        public const string UsageQuestionKey = "quiz_q_01_usage";
+        public const string WorkloadQuestionKey = "quiz_q_02_workload";
+        public const string PriorityQuestionKey = "quiz_q_03_priority";
+        public const string BudgetQuestionKey = "quiz_q_04_budget";
+
+        /// <summary>
+        /// Direct PLN budget ranges mapped to budget answer keys.
+        /// </summary>
+        public static Dictionary<string, (float Min, float Max)> BudgetBoundsPln = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["budget_01_entry"] = (2000.0f, 3200.0f),
+            ["budget_02_balanced"] = (3200.0f, 4800.0f),
+            ["budget_03_mid_high"] = (4800.0f, 7000.0f),
+            ["budget_04_performance"] = (7000.0f, 10500.0f),
+            ["budget_05_enthusiast"] = (10500.0f, 15000.0f)
+        };
 
         /// <summary>
         /// Dictionaries containing score adjustments for components.
@@ -34,77 +52,31 @@ namespace KAZABUILD.Application.Helpers
         /// 2 - can be just alright
         /// 1 - anything will suffice
         /// </summary>
-        public static Dictionary<string, ComponentAdjustment> HobbyAdjustments = new()
+        public static Dictionary<string, ComponentAdjustment> UsageAdjustments = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["Gaming"] = new(gpu: 5, cpu: 4, memory: 4, storage: 3, monitor: 3, cooler: 3),
-            ["Video Editing"] = new(gpu: 4, cpu: 4, memory: 5, storage: 5, monitor: 4, cooler: 4),
-            ["3D Modeling"] = new(gpu: 5, cpu: 4, memory: 4, storage: 4, monitor: 3, cooler: 4),
-            ["Graphic Design"] = new(gpu: 3, cpu: 3, memory: 3, storage: 4, monitor: 4, cooler: 2),
-            ["Livestreaming"] = new(gpu: 5, cpu: 5, memory: 4, storage: 4, monitor: 3, cooler: 4),
-            ["Music production"] = new(gpu: 2, cpu: 3, memory: 3, storage: 4, monitor: 2, cooler: 2),
-            ["Video Recording"] = new(gpu: 3, cpu: 4, memory: 4, storage: 5, monitor: 3, cooler: 2),
-            ["Coding"] = new(gpu: 3, cpu: 4, memory: 4, storage: 5, monitor: 2, cooler: 2),
-            ["Drawing"] = new(gpu: 2, cpu: 3, memory: 3, storage: 4, monitor: 2, cooler: 2),
-            ["3D printing"] = new(gpu: 3, cpu: 4, memory: 4, storage: 4, monitor: 2, cooler: 3),
-            ["Social Media Activities"] = new(gpu: 3, cpu: 3, memory: 3, storage: 4, monitor: 3, cooler: 3),
-            ["Sports"] = new(gpu: 2, cpu: 2, memory: 2, storage: 4, monitor: 1, cooler: 1),
-            ["Sim Racing"] = new(gpu: 5, cpu: 5, memory: 5, storage: 4, monitor: 4, cooler: 4),
-            ["Watching Movies & Shows"] = new(gpu: 2, cpu: 3, memory: 2, storage: 3, monitor: 3, cooler: 1),
-            ["Browsing The Internet"] = new(gpu: 2, cpu: 3, memory: 2, storage: 2, monitor: 1, cooler: 1)
+            ["usage_everyday"] = new(gpu: 1, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
+            ["usage_gaming"] = new(gpu: 5, cpu: 4, memory: 4, storage: 3, monitor: 4, cooler: 3),
+            ["usage_creative"] = new(gpu: 4, cpu: 4, memory: 5, storage: 5, monitor: 4, cooler: 3),
+            ["usage_3d_engineering"] = new(gpu: 5, cpu: 5, memory: 5, storage: 4, monitor: 4, cooler: 4),
+            ["usage_coding_ai"] = new(gpu: 4, cpu: 5, memory: 5, storage: 5, monitor: 2, cooler: 4),
+            ["usage_streaming_audio"] = new(gpu: 4, cpu: 5, memory: 4, storage: 4, monitor: 3, cooler: 4)
         };
-        public static Dictionary<string, ComponentAdjustment> UsageAdjustments = new()
+
+        public static Dictionary<string, ComponentAdjustment> WorkloadAdjustments = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["General Everyday Use"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Gaming"] = new(gpu: 5, cpu: 4, memory: 4, storage: 3, monitor: 3, cooler: 3),
-            ["Work"] = new(gpu: 2, cpu: 4, memory: 4, storage: 4, monitor: 3, cooler: 2),
-            ["School"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Video Editing"] = new(gpu: 4, cpu: 4, memory: 5, storage: 5, monitor: 4, cooler: 4),
-            ["3D Art"] = new(gpu: 5, cpu: 4, memory: 4, storage: 4, monitor: 3, cooler: 4),
-            ["Graphic Design"] = new(gpu: 3, cpu: 3, memory: 3, storage: 4, monitor: 4, cooler: 2),
-            ["Livestreaming"] = new(gpu: 5, cpu: 5, memory: 4, storage: 4, monitor: 3, cooler: 4),
-            ["Multi-cast Streaming"] = new(gpu: 5, cpu: 5, memory: 5, storage: 4, monitor: 3, cooler: 4),
-            ["Music Production"] = new(gpu: 2, cpu: 3, memory: 3, storage: 4, monitor: 2, cooler: 2),
-            ["Video Recording"] = new(gpu: 3, cpu: 4, memory: 4, storage: 5, monitor: 3, cooler: 2),
-            ["Software Development"] = new(gpu: 3, cpu: 4, memory: 4, storage: 5, monitor: 2, cooler: 2),
-            ["Game Development"] = new(gpu: 5, cpu: 4, memory: 4, storage: 4, monitor: 3, cooler: 3),
-            ["Data Science"] = new(gpu: 4, cpu: 5, memory: 5, storage: 5, monitor: 3, cooler: 3),
-            ["3D Printing"] = new(gpu: 3, cpu: 4, memory: 4, storage: 4, monitor: 2, cooler: 3),
-            ["Computer-Aided Design"] = new(gpu: 5, cpu: 5, memory: 5, storage: 4, monitor: 4, cooler: 4),
-            ["Social Media"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 3, cooler: 2),
-            ["Server Hosting"] = new(gpu: 1, cpu: 5, memory: 5, storage: 5, monitor: 1, cooler: 4),
-            ["AI Training"] = new(gpu: 5, cpu: 5, memory: 5, storage: 5, monitor: 2, cooler: 4),
-            ["Data Management"] = new(gpu: 1, cpu: 4, memory: 4, storage: 5, monitor: 2, cooler: 2)
+            ["workload_light"] = new(gpu: 1, cpu: 2, memory: 2, storage: 2, monitor: 2, cooler: 1),
+            ["workload_moderate"] = new(gpu: 3, cpu: 3, memory: 3, storage: 3, monitor: 3, cooler: 2),
+            ["workload_heavy"] = new(gpu: 4, cpu: 4, memory: 4, storage: 4, monitor: 3, cooler: 3),
+            ["workload_pro"] = new(gpu: 5, cpu: 5, memory: 5, storage: 5, monitor: 4, cooler: 4)
         };
-        public static Dictionary<string, ComponentAdjustment> JobAdjustments = new()
+
+        public static Dictionary<string, ComponentAdjustment> PriorityAdjustments = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["Still In School"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Office Work"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Art"] = new(gpu: 4, cpu: 3, memory: 4, storage: 4, monitor: 4, cooler: 2),
-            ["Engineering"] = new(gpu: 5, cpu: 5, memory: 5, storage: 4, monitor: 4, cooler: 4),
-            ["Cybersecurity"] = new(gpu: 3, cpu: 4, memory: 4, storage: 4, monitor: 2, cooler: 2),
-            ["Software Development"] = new(gpu: 3, cpu: 4, memory: 4, storage: 5, monitor: 2, cooler: 2),
-            ["Data Science"] = new(gpu: 5, cpu: 5, memory: 5, storage: 5, monitor: 3, cooler: 3),
-            ["Game Development"] = new(gpu: 5, cpu: 4, memory: 4, storage: 4, monitor: 4, cooler: 3),
-            ["Music Production"] = new(gpu: 2, cpu: 3, memory: 3, storage: 4, monitor: 2, cooler: 2),
-            ["AI Research"] = new(gpu: 5, cpu: 5, memory: 5, storage: 5, monitor: 3, cooler: 4),
-            ["Real Estate"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Architecture"] = new(gpu: 5, cpu: 4, memory: 4, storage: 4, monitor: 4, cooler: 3),
-            ["IT"] = new(gpu: 3, cpu: 4, memory: 4, storage: 4, monitor: 2, cooler: 2),
-            ["Telecommunication"] = new(gpu: 3, cpu: 4, memory: 4, storage: 4, monitor: 2, cooler: 2),
-            ["Content Creation"] = new(gpu: 4, cpu: 4, memory: 4, storage: 5, monitor: 4, cooler: 3),
-            ["Livestreaming"] = new(gpu: 5, cpu: 5, memory: 4, storage: 4, monitor: 3, cooler: 4),
-            ["Healthcare"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Scientific Research"] = new(gpu: 5, cpu: 5, memory: 5, storage: 5, monitor: 3, cooler: 3),
-            ["Business"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1),
-            ["Personal Use"] = new(gpu: 2, cpu: 3, memory: 3, storage: 3, monitor: 2, cooler: 1)
-        };
-        public static Dictionary<string, ComponentAdjustment> PriorityAdjustments = new()
-        {
-            ["Reliability"] = new(gpu: 0, cpu: 0, memory: 5, storage: 5, monitor: 0, cooler: 0),
-            ["Quiet Operation"] = new(gpu: 5, cpu: 1, memory: 5, storage: 5, monitor: 5, cooler: 1),
-            ["Strong Graphics"] = new(gpu: 1, cpu: 5, memory: 0, storage: 0, monitor: 4, cooler: 4),
-            ["Fast Multitasking"] = new(gpu: 3, cpu: 0, memory: 0, storage: 0, monitor: 0, cooler: 0),
-            ["Looks"] = new(gpu: 0, cpu: 0, memory: 0, storage: 0, monitor: 3, cooler: 0)
+            ["priority_graphics"] = new(gpu: 5, cpu: 2, memory: 1, storage: 0, monitor: 4, cooler: 2),
+            ["priority_multitasking"] = new(gpu: 0, cpu: 5, memory: 5, storage: 2, monitor: 0, cooler: 2),
+            ["priority_quiet"] = new(gpu: 1, cpu: 1, memory: 0, storage: 1, monitor: 0, cooler: 5),
+            ["priority_reliability"] = new(gpu: 0, cpu: 1, memory: 3, storage: 5, monitor: 0, cooler: 2),
+            ["priority_looks"] = new(gpu: 1, cpu: 0, memory: 1, storage: 0, monitor: 2, cooler: 2)
         };
 
         /// <summary>
@@ -137,7 +109,7 @@ namespace KAZABUILD.Application.Helpers
         /// <returns></returns>
         public static IOrderedQueryable<T> OrderByIf<T, TKey>(this IQueryable<T> source, bool condition, Expression<Func<T, TKey>> keySelector)
         {
-            return condition ? source.OrderBy(keySelector) : (IOrderedQueryable<T>)source;
+            return condition ? source.OrderBy(keySelector) : source.OrderBy(_ => 0);
         }
 
         /// <summary>
@@ -151,7 +123,7 @@ namespace KAZABUILD.Application.Helpers
         /// <returns></returns>
         public static IOrderedQueryable<T> OrderByDescendingIf<T, TKey>(this IQueryable<T> source, bool condition, Expression<Func<T, TKey>> keySelector)
         {
-            return condition ? source.OrderByDescending(keySelector) : (IOrderedQueryable<T>)source;
+            return condition ? source.OrderByDescending(keySelector) : source.OrderBy(_ => 0);
         }
 
         /// <summary>
@@ -183,7 +155,8 @@ namespace KAZABUILD.Application.Helpers
         }
 
         /// <summary>
-        /// Helper method to find a component within a price range, with fallbacks if no component is found.
+        /// Helper method to find a priced component within a target price range,
+        /// expanding symmetrically on fallback and anchoring to the closest price if needed.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="baseQuery"></param>
@@ -202,63 +175,75 @@ namespace KAZABUILD.Application.Helpers
             if (candidates.Count == 0)
                 return null;
 
-            //Get the amount to decrease the minimum price by on each iteration
-            var skipAmount = minPrice * 0.1;
-
-            //Iterate until a correct price restriction is found
-            while (true)
-            {
-                //Filter by price in memory
-                var validCandidates = candidates.Where(c =>
+            //Keep only components with a valid positive latest price
+            var pricedCandidates = candidates
+                .Select(c => new
                 {
-                    //Get the latest price
-                    var latest = c.Prices.OrderByDescending(p => p.FetchedAt).FirstOrDefault();
-                    if (latest == null)
-                        return true;
+                    Component = c,
+                    LatestPrice = c.Prices
+                        .Where(p => p.Price > 0)
+                        .OrderByDescending(p => p.FetchedAt)
+                        .Select(p => (double?)p.Price)
+                        .FirstOrDefault()
+                })
+                .Where(x => x.LatestPrice.HasValue)
+                .Select(x => new
+                {
+                    x.Component,
+                    Price = x.LatestPrice!.Value
+                })
+                .ToList();
 
-                    var price = (double)latest.Price;
+            //Return null if no priced components are available
+            if (pricedCandidates.Count == 0)
+                return null;
 
-                    //If the price minimum drops below zero, allow any price
-                    if (minPrice <= 0)
-                        return true;
+            //Calculate target midpoint and symmetric expansion step
+            double currentMin = Math.Max(0.0, minPrice);
+            double currentMax = Math.Max(currentMin, maxPrice);
+            double targetMidpoint = (currentMin + currentMax) / 2.0;
+            double expandStep = Math.Max((currentMax - currentMin) * 0.5, targetMidpoint * 0.15);
 
-                    //Return whether the price is within range
-                    return price >= minPrice && price <= maxPrice;
-                }).ToList();
+            //Try expanding the budget window outward up to 6 times
+            for (int step = 0; step < 6; step++)
+            {
+                var validCandidates = pricedCandidates
+                    .Where(x => x.Price >= currentMin && x.Price <= currentMax)
+                    .Select(x => x.Component)
+                    .ToList();
 
-                //If there are candidate in the current price range
                 if (validCandidates.Count > 0)
                 {
-                    //Convert back to a Queryable
-                    var queryableCandidates = validCandidates.AsQueryable();
-
-                    //Apply the random sort and additional filters
+                    //Apply priority sorting when requested, otherwise pick randomly within budget
                     if (orderBy != null)
                     {
-                        var sortedQuery = orderBy(queryableCandidates);
-                        var topPool = sortedQuery.Take(15).ToList();
+                        var sortedPool = orderBy(validCandidates.AsQueryable()).Take(15).ToList();
+                        return sortedPool[Random.Shared.Next(sortedPool.Count)];
+                    }
 
-                        //Pick a random candidate from the valid ones
-                        var randomIndex = Random.Shared.Next(topPool.Count);
-                        return topPool[randomIndex];
-                    }
-                    else //Apply only the random sort
-                    {
-                        int index = Random.Shared.Next(validCandidates.Count);
-                        return validCandidates[index];
-                    }
+                    return validCandidates[Random.Shared.Next(validCandidates.Count)];
                 }
 
-                //If the minimum price has dropped below zero, stop searching
-                if (minPrice <= 0)
-                    break;
-
-                //If there are no candidates within the current price range, expand it
-                minPrice -= skipAmount;
+                //Expand both bounds symmetrically
+                currentMin = Math.Max(0.0, currentMin - expandStep);
+                currentMax += expandStep;
             }
 
-            //If no candidates were found, return null
-            return null;
+            //Final fallback: anchor to the compatible candidates closest to the target price midpoint
+            var closestCandidates = pricedCandidates
+                .OrderBy(x => Math.Abs(x.Price - targetMidpoint))
+                .Take(10)
+                .Select(x => x.Component)
+                .ToList();
+
+            if (orderBy != null)
+            {
+                var sortedClosest = orderBy(closestCandidates.AsQueryable()).Take(5).ToList();
+                return sortedClosest[Random.Shared.Next(sortedClosest.Count)];
+            }
+
+            var topClosest = closestCandidates.Take(5).ToList();
+            return topClosest[Random.Shared.Next(topClosest.Count)];
         }
     }
 }
