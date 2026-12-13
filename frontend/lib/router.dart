@@ -27,6 +27,8 @@ import 'package:frontend/screens/home/homepage.dart';
 import 'package:frontend/screens/explore_build/build_detail_page.dart';
 import 'package:frontend/screens/explore_build/edit_build_page.dart';
 import 'package:frontend/screens/explore_build/explore_builds_page.dart';
+import 'package:frontend/screens/guides/guide_detail_page.dart';
+import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/screens/guides/guides_page.dart';
 import 'package:frontend/screens/forum/forums_page.dart';
 import 'package:frontend/screens/forum/post_detail_page.dart';
@@ -143,10 +145,39 @@ Page<T> noTransitionPage<T extends Object?>({
 }
 
 // ─────────────────────── Post Detail Wrapper ─────────────────────
-/// Wrapper widget that handles loading, error states, and data fetching for forum post details
-class _PostDetailWrapper extends ConsumerWidget {
+/// Places the shared navigation bar above the forum post details, so that it
+/// stays visible while the post is loading and when it fails to load.
+class _PostDetailWrapper extends StatefulWidget {
   final String postId;
   const _PostDetailWrapper({required this.postId});
+
+  @override
+  State<_PostDetailWrapper> createState() => _PostDetailWrapperState();
+}
+
+class _PostDetailWrapperState extends State<_PostDetailWrapper> {
+  /// A key to open the drawer from the navigation bar on narrow screens.
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: _scaffoldKey,
+      drawer: const CustomDrawer(showProfileArea: true),
+      body: Column(
+        children: [
+          CustomNavigationBar(scaffoldKey: _scaffoldKey),
+          Expanded(child: _PostDetailContent(postId: widget.postId)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Handles loading, error states, and data fetching for forum post details
+class _PostDetailContent extends ConsumerWidget {
+  final String postId;
+  const _PostDetailContent({required this.postId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -371,6 +402,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: const GuidesPage(),
         ),
+        routes: [
+          // Nested so that the back arrow always returns to the guides list
+          GoRoute(
+            path: ':id',
+            name: 'guide-detail',
+            pageBuilder: (_, state) => noTransitionPage(
+              key: state.pageKey,
+              child: GuideDetailPage(guideId: state.pathParameters['id']!),
+            ),
+          ),
+        ],
       ),
       // Forum routes - order matters! More specific routes must come first
       GoRoute(

@@ -200,7 +200,10 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage>
         backgroundColor: backgroundColor, // Match background
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: isDarkMode ? Colors.white : Colors.black),
-          onPressed: () => context.pop(),
+          // There is nothing to go back to when the post was opened from a
+          // direct link, the profile page or after a refresh
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/forums'),
         ),
         title: postAsync.when(
           loading: () => const SizedBox(),

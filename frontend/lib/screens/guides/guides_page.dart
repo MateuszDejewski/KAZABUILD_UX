@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/guide_model.dart';
 import 'package:frontend/models/guide_provider.dart';
-import 'package:frontend/screens/guides/guide_detail_page.dart';
+import 'package:go_router/go_router.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
@@ -470,16 +470,7 @@ class _GuideCardState extends State<_GuideCard> {
         scale: scale,
         duration: const Duration(milliseconds: 200),
         child: GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              PageRouteBuilder(
-                pageBuilder: (context, animation, secondaryAnimation) => GuideDetailPage(guide: widget.guide),
-                transitionDuration: Duration.zero,
-                reverseTransitionDuration: Duration.zero,
-              ),
-            );
-          },
+          onTap: () => context.go('/guides/${widget.guide.id}'),
           child: Card(
             elevation: _isHovered ? 8 : 2,
             shape: RoundedRectangleBorder(
