@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:frontend/utils/logger_service.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Error severity levels for categorization
 enum ErrorSeverity {
@@ -109,11 +110,11 @@ class AppError {
 class ErrorHandler {
   /// Gets appropriate error message for localhost environment
   static String _getConnectionErrorMessage() {
-    return 'Backend server is not responding. Please check if the server is running on localhost.';
+    return currentL10n.backendServerIsNotRespondingPleaseCheckIfThe;
   }
 
   static String _getTimeoutErrorMessage() {
-    return 'Backend server is taking too long to respond. Please check if the server is running and accessible.';
+    return currentL10n.backendServerIsTakingTooLongToRespondPlease;
   }
 
   /// Handles DioException (network errors) and returns an AppError.
@@ -137,9 +138,9 @@ class ErrorHandler {
           context: context,
           action: action,
           suggestions: [
-            'Verify the backend server is running',
-            'Check if the server port is correct',
-            'Try restarting the backend server',
+            currentL10n.verifyTheBackendServerIsRunning,
+            currentL10n.checkIfTheServerPortIsCorrect,
+            currentL10n.tryRestartingTheBackendServer,
           ],
         );
         break;
@@ -150,7 +151,7 @@ class ErrorHandler {
 
       case DioExceptionType.cancel:
         appError = AppError.create(
-          message: 'Request was cancelled.',
+          message: currentL10n.requestWasCancelled,
           technicalDetails: 'Request cancelled',
           severity: ErrorSeverity.info,
           category: ErrorCategory.network,
@@ -169,16 +170,16 @@ class ErrorHandler {
           context: context,
           action: action,
           suggestions: [
-            'Ensure the backend server is running',
-            'Check the API URL configuration',
-            'Verify the server is accessible',
+            currentL10n.ensureTheBackendServerIsRunning,
+            currentL10n.checkTheApiUrlConfiguration,
+            currentL10n.verifyTheServerIsAccessible,
           ],
         );
         break;
 
       case DioExceptionType.badCertificate:
         appError = AppError.create(
-          message: 'Security certificate error. Please contact support.',
+          message: currentL10n.securityCertificateErrorPleaseContactSupport,
           technicalDetails: 'SSL certificate error',
           severity: ErrorSeverity.error,
           category: ErrorCategory.network,
@@ -189,7 +190,7 @@ class ErrorHandler {
 
       default:
         appError = AppError.create(
-          message: 'An unexpected error occurred. Please try again later.',
+          message: currentL10n.anUnexpectedErrorOccurredPleaseTryAgainLater,
           technicalDetails: error.message ?? 'Unknown error',
           severity: ErrorSeverity.error,
           category: ErrorCategory.unknown,
@@ -223,7 +224,8 @@ class ErrorHandler {
     Map<String, dynamic>? validationErrors;
 
     if (responseData is Map<String, dynamic>) {
-      backendMessage = responseData['message'] as String?;
+      final message = responseData['message'] as String?;
+      backendMessage = message == null ? null : localizeMessage(message);
       errorCode = responseData['code'] as String?;
       
       // Check for validation errors
@@ -237,7 +239,7 @@ class ErrorHandler {
       // Handle specific error codes from backend
       if (errorCode == 'UNVERIFIED') {
         return AppError.create(
-          message: 'Your account is not verified. Please check your email for the verification link.',
+          message: currentL10n.yourAccountIsNotVerifiedPleaseCheckYourEmail,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: backendMessage,
@@ -246,16 +248,16 @@ class ErrorHandler {
           context: context,
           action: action,
           suggestions: [
-            'Check your email inbox',
-            'Check spam folder',
-            'Request a new verification email',
+            currentL10n.checkYourEmailInbox,
+            currentL10n.checkSpamFolder,
+            currentL10n.requestANewVerificationEmail,
           ],
         );
       }
 
       if (errorCode == 'EMAIL_EXISTS') {
         return AppError.create(
-          message: 'This email is already registered. Please use a different email or try logging in.',
+          message: currentL10n.thisEmailIsAlreadyRegisteredPleaseUseADifferent,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: backendMessage,
@@ -268,7 +270,7 @@ class ErrorHandler {
 
       if (errorCode == 'USERNAME_TAKEN') {
         return AppError.create(
-          message: 'This username is already taken. Please choose a different username.',
+          message: currentL10n.thisUsernameIsAlreadyTakenPleaseChooseADifferent,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: backendMessage,
@@ -281,7 +283,7 @@ class ErrorHandler {
 
       if (errorCode == 'INVALID_TOKEN' || errorCode == 'TOKEN_EXPIRED') {
         return AppError.create(
-          message: 'Your session has expired. Please log in again.',
+          message: currentL10n.yourSessionHasExpiredPleaseLogInAgain,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: backendMessage,
@@ -297,8 +299,8 @@ class ErrorHandler {
         final retryAfter = error.response?.headers.value('Retry-After');
         return AppError.create(
           message: retryAfter != null
-              ? 'Too many requests. Please wait $retryAfter seconds before trying again.'
-              : 'Too many requests. Please wait a moment and try again.',
+              ? currentL10n.tooManyRequestsPleaseWaitSecondsBeforeTryingAgain(retryAfter)
+              : currentL10n.tooManyRequestsPleaseWaitAMomentAndTry,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: backendMessage,
@@ -320,7 +322,7 @@ class ErrorHandler {
       } else if (firstError is String) {
         validationMessage = firstError;
       } else {
-        validationMessage = backendMessage ?? 'Validation error. Please check your input.';
+        validationMessage = backendMessage ?? currentL10n.validationErrorPleaseCheckYourInput;
       }
 
       return AppError.create(
@@ -332,7 +334,7 @@ class ErrorHandler {
         category: ErrorCategory.validation,
         context: context,
         action: action,
-        suggestions: ['Check all required fields', 'Verify input format'],
+        suggestions: [currentL10n.checkAllRequiredFields, currentL10n.verifyInputFormat],
       );
     }
 
@@ -340,7 +342,7 @@ class ErrorHandler {
     switch (statusCode) {
       case 400:
         return AppError.create(
-          message: backendMessage ?? 'Invalid request. Please check your input and try again.',
+          message: backendMessage ?? currentL10n.invalidRequestPleaseCheckYourInputAndTryAgain,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -352,7 +354,7 @@ class ErrorHandler {
 
       case 401:
         return AppError.create(
-          message: backendMessage ?? 'Invalid credentials. Please check your email/username and password.',
+          message: backendMessage ?? currentL10n.invalidCredentialsPleaseCheckYourEmailUsernameAndPassword,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -361,12 +363,12 @@ class ErrorHandler {
           isRetryable: true,
           context: context,
           action: action,
-          suggestions: ['Check your email/username', 'Verify your password', 'Try resetting your password'],
+          suggestions: [currentL10n.checkYourEmailUsername, currentL10n.verifyYourPassword, currentL10n.tryResettingYourPassword],
         );
 
       case 403:
         return AppError.create(
-          message: backendMessage ?? 'You do not have permission to perform this action.',
+          message: backendMessage ?? currentL10n.youDoNotHavePermissionToPerformThisAction,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -378,7 +380,7 @@ class ErrorHandler {
 
       case 404:
         return AppError.create(
-          message: backendMessage ?? 'The requested resource was not found.',
+          message: backendMessage ?? currentL10n.theRequestedResourceWasNotFound,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -390,7 +392,7 @@ class ErrorHandler {
 
       case 409:
         return AppError.create(
-          message: backendMessage ?? 'This information is already in use. Please try different values.',
+          message: backendMessage ?? currentL10n.thisInformationIsAlreadyInUsePleaseTryDifferent,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -404,8 +406,8 @@ class ErrorHandler {
         final retryAfter = error.response?.headers.value('Retry-After');
         return AppError.create(
           message: retryAfter != null
-              ? 'Too many requests. Please wait $retryAfter seconds before trying again.'
-              : 'Too many requests. Please wait a moment and try again.',
+              ? currentL10n.tooManyRequestsPleaseWaitSecondsBeforeTryingAgain(retryAfter)
+              : currentL10n.tooManyRequestsPleaseWaitAMomentAndTry,
           statusCode: statusCode,
           errorCode: errorCode ?? 'RATE_LIMIT',
           technicalDetails: responseData.toString(),
@@ -421,7 +423,7 @@ class ErrorHandler {
       case 503:
       case 504:
         return AppError.create(
-          message: backendMessage ?? 'Backend server error. Please check the server logs and ensure all services are running correctly.',
+          message: backendMessage ?? currentL10n.backendServerErrorPleaseCheckTheServerLogsAnd,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -431,15 +433,15 @@ class ErrorHandler {
           context: context,
           action: action,
           suggestions: [
-            'Check backend server logs',
-            'Verify database connection',
-            'Restart the backend server',
+            currentL10n.checkBackendServerLogs,
+            currentL10n.verifyDatabaseConnection,
+            currentL10n.restartTheBackendServer,
           ],
         );
 
       default:
         return AppError.create(
-          message: backendMessage ?? 'An error occurred. Please try again.',
+          message: backendMessage ?? currentL10n.anErrorOccurredPleaseTryAgain,
           statusCode: statusCode,
           errorCode: errorCode,
           technicalDetails: responseData.toString(),
@@ -472,7 +474,7 @@ class ErrorHandler {
     }
 
     final appError = AppError.create(
-      message: 'An unexpected error occurred. Please try again.',
+      message: currentL10n.anUnexpectedErrorOccurredPleaseTryAgain,
       technicalDetails: error.toString(),
       severity: ErrorSeverity.error,
       category: ErrorCategory.unknown,
@@ -514,7 +516,7 @@ class ErrorHandler {
         } else if (firstError is String) {
           validationMessage = firstError;
         } else {
-          validationMessage = 'Validation error. Please check your input.';
+          validationMessage = currentL10n.validationErrorPleaseCheckYourInput;
         }
 
         return AppError.create(
@@ -525,7 +527,7 @@ class ErrorHandler {
           category: ErrorCategory.validation,
           context: context,
           action: action,
-          suggestions: ['Check all required fields', 'Verify input format'],
+          suggestions: [currentL10n.checkAllRequiredFields, currentL10n.verifyInputFormat],
         );
       }
     }
@@ -593,8 +595,8 @@ extension ErrorDisplay on AppError {
               Text(message),
               if (suggestions.isNotEmpty) ...[
                 const SizedBox(height: 16),
-                const Text(
-                  'Suggestions:',
+                Text(
+                  currentL10n.suggestions,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -606,7 +608,7 @@ extension ErrorDisplay on AppError {
               if (technicalDetails != null) ...[
                 const SizedBox(height: 16),
                 ExpansionTile(
-                  title: const Text('Technical Details'),
+                  title: Text(currentL10n.technicalDetails),
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -628,11 +630,11 @@ extension ErrorDisplay on AppError {
                 Navigator.pop(context);
                 onRetry();
               },
-              child: const Text('Retry'),
+              child: Text(currentL10n.retry),
             ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
+            child: Text(currentL10n.ok),
           ),
         ],
       ),
@@ -671,13 +673,13 @@ extension ErrorDisplay on AppError {
   String _getErrorTitle() {
     switch (severity) {
       case ErrorSeverity.info:
-        return 'Information';
+        return currentL10n.information;
       case ErrorSeverity.warning:
-        return 'Warning';
+        return currentL10n.warning;
       case ErrorSeverity.error:
-        return 'Error';
+        return currentL10n.error;
       case ErrorSeverity.critical:
-        return 'Critical Error';
+        return currentL10n.criticalError;
     }
   }
 
@@ -685,7 +687,7 @@ extension ErrorDisplay on AppError {
   SnackBarAction? _buildSnackBarAction(BuildContext context, {VoidCallback? onRetry}) {
     if (canRetry && onRetry != null) {
       return SnackBarAction(
-        label: 'Retry',
+        label: currentL10n.retry,
         textColor: Colors.white,
         onPressed: onRetry,
       );
@@ -693,13 +695,13 @@ extension ErrorDisplay on AppError {
     
     if (technicalDetails != null) {
       return SnackBarAction(
-        label: 'Details',
+        label: currentL10n.details,
         textColor: Colors.white,
         onPressed: () {
           showDialog(
             context: context,
             builder: (context) => AlertDialog(
-              title: const Text('Error Details'),
+              title: Text(currentL10n.errorDetails),
               content: SingleChildScrollView(
                 child: SelectableText(
                   technicalDetails!,
@@ -709,7 +711,7 @@ extension ErrorDisplay on AppError {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
+                  child: Text(currentL10n.close),
                 ),
               ],
             ),

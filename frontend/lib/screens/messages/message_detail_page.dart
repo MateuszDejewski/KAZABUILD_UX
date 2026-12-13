@@ -18,6 +18,7 @@ import 'package:frontend/utils/user_image_utils.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/models/api_constants.dart';
 import '../../core/constants/app_color.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 final conversationUserProvider =
     FutureProvider.family<AppUser?, String>((ref, userId) async {
@@ -171,11 +172,11 @@ class _CachedImageWidgetState extends State<_CachedImageWidget> {
         width: widget.width,
         height: widget.height,
         color: Colors.grey.withValues(alpha: 0.2),
-        child: const Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.broken_image, color: Colors.grey),
-            Text('Failed to load', style: TextStyle(fontSize: 10))
+            Text(context.l10n.failedToLoad, style: TextStyle(fontSize: 10))
           ],
         ),
       );
@@ -344,14 +345,14 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => Container(
                     color: Colors.black,
-                    child: const Center(
+                    child: Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(Icons.broken_image, color: Colors.white, size: 48),
                           SizedBox(height: 16),
                           Text(
-                            'Failed to load image',
+                            context.l10n.failedToLoadImage,
                             style: TextStyle(color: Colors.white),
                           ),
                         ],
@@ -403,7 +404,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
     Clipboard.setData(ClipboardData(text: text));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Copied to clipboard')),
+        SnackBar(content: Text(context.l10n.copiedToClipboard)),
       );
     }
   }
@@ -413,7 +414,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
     Clipboard.setData(ClipboardData(text: url));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Image link copied to clipboard')),
+        SnackBar(content: Text(context.l10n.imageLinkCopiedToClipboard)),
       );
     }
   }
@@ -441,9 +442,9 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
           if (_selectedImages.length > 5) {
             _selectedImages.removeRange(5, _selectedImages.length);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
-                    'Maximum 5 images allowed. Only first 5 will be uploaded.'),
+                    context.l10n.maximum5ImagesAllowedOnlyFirst5WillBe),
                 backgroundColor: Colors.orange,
               ),
             );
@@ -536,7 +537,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to upload images: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToUploadImages(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
           ),
         );
@@ -664,18 +665,18 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Message'),
-        content: const Text(
-            'Are you sure you want to delete this message? This action cannot be undone.'),
+        title: Text(context.l10n.deleteMessage),
+        content: Text(
+            context.l10n.areYouSureYouWantToDeleteThisMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -736,8 +737,8 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Message deleted successfully'),
+          SnackBar(
+            content: Text(context.l10n.messageDeletedSuccessfully2),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -762,23 +763,23 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Edit Message'),
+        title: Text(context.l10n.editMessage),
         content: TextField(
           controller: controller,
           maxLines: 5,
-          decoration: const InputDecoration(
-            hintText: 'Enter message...',
+          decoration: InputDecoration(
+            hintText: context.l10n.enterMessage,
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, controller.text),
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -794,8 +795,8 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
             );
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Message updated successfully'),
+            SnackBar(
+              content: Text(context.l10n.messageUpdatedSuccessfully2),
               backgroundColor: Colors.green,
             ),
           );
@@ -849,7 +850,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                     if (currentUser == null) {
                       return Center(
                         child: Text(
-                          'Please log in to view messages',
+                          context.l10n.pleaseLogInToViewMessages,
                           style: TextStyle(
                             color: isDarkMode ? Colors.white : Colors.black87,
                           ),
@@ -961,7 +962,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                           children: [
                                             Text(
                                               otherUser?.displayName ??
-                                                  'Unknown User',
+                                                  context.l10n.unknownUser,
                                               style: TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
@@ -1025,7 +1026,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                                     ),
                                                     const SizedBox(height: 16),
                                                     Text(
-                                                      'No messages yet',
+                                                      context.l10n.noMessagesYet,
                                                       style: TextStyle(
                                                         fontSize: 18,
                                                         color: isDarkMode
@@ -1139,18 +1140,18 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                                                     context: context,
                                                                     builder: (context) =>
                                                                         AlertDialog(
-                                                                      title: const Text(
-                                                                          'Delete Message'),
-                                                                      content: const Text(
-                                                                          'Are you sure you want to delete this message?'),
+                                                                      title: Text(
+                                                                          context.l10n.deleteMessage),
+                                                                      content: Text(
+                                                                          context.l10n.areYouSureYouWantToDeleteThisMessage2),
                                                                       actions: [
                                                                         TextButton(
                                                                           onPressed: () =>
                                                                               Navigator.pop(
                                                                                   context,
                                                                                   false),
-                                                                          child: const Text(
-                                                                              'Cancel'),
+                                                                          child: Text(
+                                                                              context.l10n.cancel),
                                                                         ),
                                                                         TextButton(
                                                                           onPressed: () =>
@@ -1160,8 +1161,8 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                                                           style: TextButton.styleFrom(
                                                                               foregroundColor:
                                                                                   Colors.red),
-                                                                          child: const Text(
-                                                                              'Delete'),
+                                                                          child: Text(
+                                                                              context.l10n.delete),
                                                                         ),
                                                                       ],
                                                                     ),
@@ -1231,7 +1232,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                         Row(
                                           children: [
                                             Text(
-                                              '${_selectedImages.length} image${_selectedImages.length > 1 ? 's' : ''} selected',
+                                              context.l10n.imagesSelected(_selectedImages.length),
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 color: isDarkMode
@@ -1247,7 +1248,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                                 });
                                               },
                                               icon: const Icon(Icons.clear, size: 16),
-                                              label: const Text('Clear'),
+                                              label: Text(context.l10n.clear),
                                               style: TextButton.styleFrom(
                                                 padding: const EdgeInsets.symmetric(
                                                   horizontal: 8,
@@ -1352,7 +1353,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                               ? Colors.white.withValues(alpha: 0.7)
                                               : Colors.black87.withValues(alpha: 0.7),
                                         ),
-                                        tooltip: 'Add images',
+                                        tooltip: context.l10n.addImages,
                                       ),
                                       Expanded(
                                         child: TextField(
@@ -1364,7 +1365,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                                                 : Colors.black87,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: 'Type a message...',
+                                            hintText: context.l10n.typeAMessage,
                                             hintStyle: TextStyle(
                                               color: isDarkMode
                                                   ? Colors.white.withValues(alpha: 0.4)
@@ -1473,13 +1474,13 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
     final difference = now.difference(dateTime);
 
     if (difference.inDays == 0) {
-      return 'Today';
+      return context.l10n.today;
     } else if (difference.inDays == 1) {
-      return 'Yesterday';
+      return context.l10n.yesterday;
     } else if (difference.inDays < 7) {
       return DateFormat('EEEE').format(dateTime); // Day name
     } else {
-      return DateFormat('MMM d, yyyy').format(dateTime);
+      return DateFormat.yMMMd().format(dateTime);
     }
   }
 
@@ -1507,7 +1508,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
         children: [
           ListTile(
             leading: const Icon(Icons.edit),
-            title: const Text('Edit'),
+            title: Text(context.l10n.edit),
             onTap: () {
               Navigator.pop(context);
               _editMessage(message);
@@ -1515,7 +1516,7 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
           ),
           ListTile(
             leading: const Icon(Icons.delete, color: Colors.red),
-            title: const Text('Delete', style: TextStyle(color: Colors.red)),
+            title: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
             onTap: () {
               Navigator.pop(context);
               _deleteMessage(message.id);
@@ -1647,7 +1648,9 @@ class _MessageDetailPageState extends ConsumerState<MessageDetailPage> {
                         messageImagesAsync.valueOrNull?.isNotEmpty ?? false;
                     if (message.content != '📷 Image' || !hasImages) {
                       return Text(
-                        message.content,
+                        message.content == '📷 Image'
+                            ? context.l10n.image
+                            : message.content,
                         style: TextStyle(
                           color: isCurrentUser
                               ? Colors.black

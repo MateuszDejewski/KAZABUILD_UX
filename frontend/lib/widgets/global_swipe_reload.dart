@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'restart_widget.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Wraps the entire app and listens for a downward swipe/overscroll gesture
 /// at the top of any scrollable. Once the drag passes a threshold, it performs
@@ -120,14 +121,14 @@ class _ReloadBadge extends StatelessWidget {
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: const [
+          children: [
             SizedBox(
               width: 16,
               height: 16,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
             SizedBox(width: 8),
-            Text('Reloading...'),
+            Text(context.l10n.reloading),
           ],
         ),
       ),

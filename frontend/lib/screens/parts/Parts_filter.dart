@@ -17,7 +17,7 @@ class DynamicFilterPanel extends ConsumerWidget {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (err, stack) => Center(
         child: Text(
-          'Error loading filters',
+          context.l10n.errorLoadingFilters,
           style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
       ),
@@ -96,14 +96,14 @@ class _DynamicTextFilter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          filter.label,
+          context.l10n.label(filter.label),
           style: const TextStyle(fontWeight: FontWeight.bold),
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 8),
         TextField(
           decoration: InputDecoration(
-            hintText: 'Enter ${filter.label}...',
+            hintText: context.l10n.enter(context.l10n.label(filter.label)),
             hintStyle: TextStyle(color: Colors.grey.shade600),
             filled: true,
             fillColor: const Color(0xFF13131F),
@@ -172,11 +172,11 @@ class _DynamicSelectFilterState extends State<_DynamicSelectFilter> {
     if (widget.filter.options == null || widget.filter.options!.isEmpty) {
       return ListTile(
         title: Text(
-          widget.filter.label,
+          context.l10n.label(widget.filter.label),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: const Text(
-          'No options available',
+        subtitle: Text(
+          context.l10n.noOptionsAvailable,
           style: TextStyle(color: Colors.grey),
         ),
         dense: true,
@@ -191,13 +191,13 @@ class _DynamicSelectFilterState extends State<_DynamicSelectFilter> {
 
     return ExpansionTile(
       title: Text(
-        widget.filter.label,
+        context.l10n.label(widget.filter.label),
         style: const TextStyle(fontWeight: FontWeight.bold),
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: selectedValues.isNotEmpty
           ? Text(
-              '${selectedValues.length} selected',
+              context.l10n.selectedCount(selectedValues.length),
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.primary,
@@ -221,7 +221,7 @@ class _DynamicSelectFilterState extends State<_DynamicSelectFilter> {
                 child: TextField(
                   controller: _searchController,
                   decoration: InputDecoration(
-                    hintText: 'Search ${widget.filter.label}...',
+                    hintText: context.l10n.search(context.l10n.label(widget.filter.label)),
                     hintStyle: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                     prefixIcon: Icon(Icons.search, size: 18, color: Colors.grey.shade600),
                     filled: true,
@@ -395,7 +395,7 @@ class _DynamicRangeFilterState extends State<_DynamicRangeFilter> {
         decoration: InputDecoration(
           isDense: true,
           hintText: hint,
-          suffixText: unit.isEmpty ? null : unit,
+          suffixText: unit.isEmpty ? null : context.l10n.label(unit),
           filled: true,
           fillColor: Colors.white.withOpacity(0.05),
           border: OutlineInputBorder(
@@ -415,7 +415,7 @@ class _DynamicRangeFilterState extends State<_DynamicRangeFilter> {
 
   @override
   Widget build(BuildContext context) {
-    final unit = widget.filter.unit ?? '';
+    final unit = context.l10n.label(widget.filter.unit ?? '');
     final formatValue =
         widget.filter.formatValue ?? (val) => (val as num).toStringAsFixed(0);
 
@@ -423,7 +423,7 @@ class _DynamicRangeFilterState extends State<_DynamicRangeFilter> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          widget.filter.label,
+          context.l10n.label(widget.filter.label),
           style: const TextStyle(fontWeight: FontWeight.bold),
           softWrap: true,
         ),
@@ -479,7 +479,7 @@ class _DynamicBooleanFilter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          filter.label,
+          context.l10n.label(filter.label),
           style: const TextStyle(fontWeight: FontWeight.bold),
           overflow: TextOverflow.ellipsis,
         ),

@@ -18,6 +18,7 @@ import 'package:frontend/l10n/app_localization.dart';
 import '../../core/constants/app_color.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'dart:math' as math;
+import 'package:frontend/l10n/l10n.dart';
 
 // -----------------------------------------------------------------------------
 // PROVIDERS
@@ -135,25 +136,26 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
     super.dispose();
   }
 
-  List<String> _getCategories(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return [l10n.all, l10n.troubleshooting, l10n.buildAdvice, l10n.showOffBuild];
-  }
-
-  List<String> _getSortOptions(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return [l10n.newest, l10n.oldest];
-  }
+  // These identifiers are sent to the backend, so they stay in English;
+  // the UI translates them with `l10n.label`.
+  static const String _allCategories = 'All';
+  static const String _defaultSort = 'Newest';
+  static const List<String> _categories = [
+    _allCategories,
+    'Troubleshooting',
+    'Build Advice',
+    'Show Off Your Build',
+  ];
+  static const List<String> _sortOptions = [_defaultSort, 'Oldest'];
 
   Widget _buildPostsList(bool isDarkMode, ThemeData theme) {
-    final allText = AppLocalizations.of(context)!.all;
-    final selectedCat = _selectedCategory ?? allText;
-    final selectedSort = _selectedSortOption ?? AppLocalizations.of(context)!.newest;
+    final selectedCat = _selectedCategory ?? _allCategories;
+    final selectedSort = _selectedSortOption ?? _defaultSort;
 
     final params = ForumPostsParams(
       page: _currentPage,
       pageSize: _pageSize,
-      category: selectedCat != allText ? _selectedCategory : null,
+      category: selectedCat != _allCategories ? selectedCat : null,
       searchQuery: _searchQuery.isNotEmpty ? _searchQuery : null,
       sortOption: selectedSort,
     );
@@ -224,7 +226,7 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
                   Icon(Icons.error_outline, size: 64, color: theme.colorScheme.error),
                   const SizedBox(height: 16),
                   Text(
-                    'Error loading posts',
+                    context.l10n.errorLoadingPosts,
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
@@ -272,7 +274,7 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
             ),
             const SizedBox(width: 16),
             Text(
-              'Page $_currentPage',
+              context.l10n.page2(_currentPage),
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -294,9 +296,8 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    final allText = AppLocalizations.of(context)!.all;
-    final selectedCat = _selectedCategory ?? allText;
-    final selectedSort = _selectedSortOption ?? AppLocalizations.of(context)!.newest;
+    final selectedCat = _selectedCategory ?? _allCategories;
+    final selectedSort = _selectedSortOption ?? _defaultSort;
 
     // Use a deep dark background color matching the screenshot
     final backgroundColor = isDarkMode 
@@ -339,7 +340,7 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
                       pinned: true,
                       delegate: _WOWPremiumActionsHeader(
                         searchController: _searchController,
-                        categories: _getCategories(context),
+                        categories: _categories,
                         selectedCategory: selectedCat,
                         onCategorySelected: (category) {
                           setState(() {
@@ -349,7 +350,7 @@ class _ForumsPageState extends ConsumerState<ForumsPage> with TickerProviderStat
                             _lastSuccessfulParams = null;
                           });
                         },
-                        sortOptions: _getSortOptions(context),
+                        sortOptions: _sortOptions,
                         selectedSortOption: selectedSort,
                         onSortOptionSelected: (option) {
                           setState(() {
@@ -477,7 +478,7 @@ class _WOWPremiumPostCardState extends ConsumerState<_WOWPremiumPostCard>
                         // 3. Metadata (@user • time)
                         authorAsync.when(
                           data: (author) {
-                            final username = author?.username ?? 'User';
+                            final username = author?.username ?? context.l10n.user;
                             final handle = '@$username';
                             // Real time formatting
                             final timeStr = _formatTimeAgo(widget.post.createdAt); 
@@ -532,33 +533,33 @@ class _WOWPremiumPostCardState extends ConsumerState<_WOWPremiumPostCard>
 
     // If less than 1 minute, show "Just now"
     if (difference.inSeconds < 60) {
-      return 'Just now';
+      return context.l10n.justNow;
     }
     
     // If less than 1 hour, show minutes
     if (difference.inMinutes < 60) {
-      return '${difference.inMinutes}m ago';
+      return context.l10n.mAgo(difference.inMinutes);
     }
     
     // If less than 24 hours, show hours
     if (difference.inHours < 24) {
-      return '${difference.inHours}h ago';
+      return context.l10n.hAgo(difference.inHours);
     }
     
     // If less than 30 days, show days
     if (difference.inDays < 30) {
-      return '${difference.inDays}d ago';
+      return context.l10n.dAgo(difference.inDays);
     }
     
     // Otherwise show months
     final months = (difference.inDays / 30).floor();
     if (months < 12) {
-      return '${months}mo ago';
+      return context.l10n.moAgo(months);
     }
     
     // Show years
     final years = (months / 12).floor();
-    return '${years}y ago';
+    return context.l10n.yAgo(years);
   }
 
   /// Helper to build the specific category badge style
@@ -592,7 +593,7 @@ class _WOWPremiumPostCardState extends ConsumerState<_WOWPremiumPostCard>
         color: borderColor.withValues(alpha: 0.05),
       ),
       child: Text(
-        topic,
+        context.l10n.label(topic),
         style: TextStyle(
           color: textColor,
           fontSize: 11,
@@ -713,7 +714,7 @@ class _WOWPremiumHeader extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'COMMUNITY FORUM',
+                      context.l10n.communityForum,
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.w900,
                         color: isDarkMode ? AppColorsDark.textNeon : AppColorsLight.textNeon,
@@ -726,7 +727,7 @@ class _WOWPremiumHeader extends StatelessWidget {
                   
                   // Main Title
                   Text(
-                    'Community Hub',
+                    context.l10n.communityHub,
                     style: theme.textTheme.displayLarge?.copyWith(
                       fontWeight: FontWeight.w900,
                       fontSize: isMobile ? 32 : 42,
@@ -738,7 +739,7 @@ class _WOWPremiumHeader extends StatelessWidget {
                   SizedBox(height: isMobile ? 8 : 12),
                   
                   Text(
-                    'Connect, share, and learn from fellow PC building enthusiasts',
+                    context.l10n.connectShareAndLearnFromFellowPcBuildingEnthusiasts,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontSize: isMobile ? 14 : 16,
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -864,7 +865,7 @@ class _WOWPremiumActionsHeader extends SliverPersistentHeaderDelegate {
                 fillColor: isDarkMode 
                     ? Colors.white.withValues(alpha: 0.05)
                     : Colors.grey.withValues(alpha: 0.1),
-                hintText: 'Search for topics...',
+                hintText: context.l10n.searchForTopics,
                 hintStyle: TextStyle(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                   fontSize: 14,
@@ -906,7 +907,7 @@ class _WOWPremiumActionsHeader extends SliverPersistentHeaderDelegate {
                 return Padding(
                   padding: const EdgeInsets.only(right: 8.0),
                   child: _WOWPremiumFilterChip(
-                    label: category,
+                    label: context.l10n.label(category),
                     isSelected: isSelected,
                     onTap: () => onCategorySelected(category),
                     isDarkMode: isDarkMode,
@@ -1010,7 +1011,7 @@ class _WOWEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Try adjusting your filters',
+            context.l10n.tryAdjustingYourFilters,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
             ),

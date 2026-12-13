@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminForumsPage extends ConsumerStatefulWidget {
   const AdminForumsPage({super.key});
@@ -86,7 +87,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
             children: [
               Expanded(
                 child: Text(
-                  'Forum Moderation',
+                  context.l10n.forumModeration,
                   style: TextStyle(
                     fontSize: isMobile ? 22 : 28,
                     fontWeight: FontWeight.bold,
@@ -102,7 +103,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                   context.go('/forums/new?returnTo=/admin/forums');
                 },
                 icon: const Icon(Icons.add, size: 20),
-                label: Text(isMobile ? 'New' : 'New Post'),
+                label: Text(isMobile ? context.l10n.newText : context.l10n.newPost),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColorsDark.buttonGreen,
                   foregroundColor: Colors.white,
@@ -124,7 +125,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                     TextField(
                       controller: _searchController,
                       decoration: InputDecoration(
-                        hintText: 'Search posts...',
+                        hintText: context.l10n.searchPosts,
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: _searchController.text.isNotEmpty
                             ? IconButton(
@@ -172,7 +173,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                           items: _filters.map((filter) {
                             return DropdownMenuItem(
                               value: filter,
-                              child: Text(filter),
+                              child: Text(context.l10n.label(filter)),
                             );
                           }).toList(),
                           onChanged: (value) {
@@ -199,7 +200,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                       child: TextField(
                         controller: _searchController,
                         decoration: InputDecoration(
-                          hintText: 'Search posts by title, author, or topic...',
+                          hintText: context.l10n.searchPostsByTitleAuthorOrTopic,
                           prefixIcon: const Icon(Icons.search),
                           suffixIcon: _searchController.text.isNotEmpty
                               ? IconButton(
@@ -241,7 +242,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                         items: _filters.map((filter) {
                           return DropdownMenuItem(
                             value: filter,
-                            child: Text(filter),
+                            child: Text(context.l10n.label(filter)),
                           );
                         }).toList(),
                         onChanged: (value) {
@@ -420,7 +421,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'No forum posts found',
+                                  context.l10n.noForumPostsFound,
                                   style: TextStyle(
                                     fontSize: 18,
                                     color: isDark
@@ -457,7 +458,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                             Icon(Icons.error_outline, size: 48, color: AppColorsDark.error),
                             const SizedBox(height: 16),
                             Text(
-                              'Unable to load forum posts: ${getUserFriendlyError(error)}',
+                              context.l10n.unableToLoadForumPosts(getUserFriendlyError(error)),
                               style: TextStyle(
                                 color: isDark
                                     ? AppColorsDark.textWhite
@@ -468,7 +469,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                             const SizedBox(height: 16),
                             ElevatedButton(
                               onPressed: () => ref.invalidate(adminForumPostsProvider(queryParams)),
-                              child: const Text('Retry'),
+                              child: Text(context.l10n.retry),
                             ),
                           ],
                         ),
@@ -499,10 +500,10 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
     print('_buildStatsRow: totalPosts = $totalPosts, currentPagePosts.length = ${currentPagePosts.length}');
     
     final stats = [
-      {'label': 'Total Posts', 'value': totalPosts.toString(), 'icon': Icons.forum, 'color': AppColorsDark.buttonPurple},
-      {'label': 'Topics', 'value': uniqueTopics.toString(), 'icon': Icons.topic, 'color': AppColorsDark.buttonBlue},
-      {'label': 'Today\'s Posts', 'value': todayPosts.toString(), 'icon': Icons.today, 'color': AppColorsDark.buttonGreen},
-      {'label': 'Filtered', 'value': _selectedFilter, 'icon': Icons.filter_list, 'color': AppColorsDark.warning},
+      {'label': context.l10n.totalPosts, 'value': totalPosts.toString(), 'icon': Icons.forum, 'color': AppColorsDark.buttonPurple},
+      {'label': context.l10n.topics, 'value': uniqueTopics.toString(), 'icon': Icons.topic, 'color': AppColorsDark.buttonBlue},
+      {'label': context.l10n.todaysPosts, 'value': todayPosts.toString(), 'icon': Icons.today, 'color': AppColorsDark.buttonGreen},
+      {'label': context.l10n.filtered, 'value': context.l10n.label(_selectedFilter), 'icon': Icons.filter_list, 'color': AppColorsDark.warning},
     ];
 
     if (isMobile) {
@@ -666,34 +667,34 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
       ),
       child: Row(
         children: [
-          Expanded(flex: 3, child: _buildHeaderCell('Post Title', isDark)),
-          Expanded(flex: 2, child: _buildHeaderCell('Creator ID', isDark)),
+          Expanded(flex: 3, child: _buildHeaderCell(context.l10n.postTitle, isDark)),
+          Expanded(flex: 2, child: _buildHeaderCell(context.l10n.creatorId, isDark)),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Topic', isDark),
+              child: _buildHeaderCell(context.l10n.topic, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerRight,
-              child: _buildHeaderCell('Posted', isDark),
+              child: _buildHeaderCell(context.l10n.posted, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerRight,
-              child: _buildHeaderCell('Post ID', isDark),
+              child: _buildHeaderCell(context.l10n.postId, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.center,
-              child: _buildHeaderCell('Actions', isDark),
+              child: _buildHeaderCell(context.l10n.actions, isDark),
             ),
           ),
         ],
@@ -731,7 +732,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        post.title ?? 'Untitled Post',
+                        post.title ?? context.l10n.untitledPost,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -750,7 +751,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          post.topic ?? 'General',
+                          context.l10n.label(post.topic ?? 'GENERAL'),
                           style: const TextStyle(
                             color: AppColorsDark.buttonBlue,
                             fontSize: 11,
@@ -792,7 +793,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Creator: ${post.creatorId != null ? post.creatorId!.substring(0, 8) : 'Unknown'}',
+                    context.l10n.creator(post.creatorId != null ? post.creatorId!.substring(0, 8) : context.l10n.unknown),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -817,7 +818,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Posted: ${_formatDate(post.postedAt!)}',
+                    context.l10n.posted2(_formatDate(post.postedAt!)),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -837,21 +838,21 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                   onPressed: () {
                     context.go('/forums/${post.id}');
                   },
-                  tooltip: 'View',
+                  tooltip: context.l10n.view,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit, size: 20),
                   onPressed: () {
                     context.go('/forums/${post.id}/edit?returnTo=/admin/forums');
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, size: 20),
                   onPressed: () {
                     _showDeleteConfirmation(context, post, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -885,7 +886,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  post.title ?? 'Untitled Post',
+                  post.title ?? context.l10n.untitledPost,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: isDark
@@ -917,7 +918,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
           Expanded(
             flex: 2,
             child: Text(
-              post.creatorId != null ? post.creatorId!.substring(0, 8) : 'Unknown',
+              post.creatorId != null ? post.creatorId!.substring(0, 8) : context.l10n.unknown,
               style: TextStyle(
                 color: isDark
                     ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -941,7 +942,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                   minWidth: 80,
                 ),
                 child: Text(
-                  post.topic ?? 'General',
+                  context.l10n.label(post.topic ?? 'GENERAL'),
                   style: TextStyle(
                     color: AppColorsDark.buttonBlue,
                     fontSize: 11,
@@ -959,7 +960,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
-                post.postedAt != null ? _formatDate(post.postedAt!) : 'N/A',
+                post.postedAt != null ? _formatDate(post.postedAt!) : context.l10n.nA,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -998,7 +999,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                     onPressed: () {
                       context.go('/forums/${post.id}');
                     },
-                    tooltip: 'View',
+                    tooltip: context.l10n.view,
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit, size: 18),
@@ -1006,14 +1007,14 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                       // Navigate to forum post edit page
                       context.go('/forums/${post.id}/edit?returnTo=/admin/forums');
                     },
-                    tooltip: 'Edit',
+                    tooltip: context.l10n.edit,
                   ),
                   IconButton(
                     icon: const Icon(Icons.delete, size: 18),
                     onPressed: () {
                       _showDeleteConfirmation(context, post, isDark);
                     },
-                    tooltip: 'Delete',
+                    tooltip: context.l10n.delete,
                     color: AppColorsDark.error,
                   ),
                 ],
@@ -1030,12 +1031,12 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Post'),
-        content: Text('Are you sure you want to delete "${post.title ?? "Untitled Post"}"? This action cannot be undone.'),
+        title: Text(context.l10n.deletePost),
+        content: Text(context.l10n.areYouSureYouWantToDeleteThisAction2(post.title ?? context.l10n.untitledPost)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -1049,7 +1050,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                   ref.invalidate(adminForumPostsProvider(_cachedQueryParams ?? {}));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Post deleted successfully'),
+                      content: Text(currentL10n.postDeletedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1068,7 +1069,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -1106,8 +1107,8 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
             children: [
               Text(
                 currentPagePosts > 0
-                    ? 'Showing $start-$end posts (Page $_currentPage${hasMore ? '+' : ''})'
-                    : 'No posts',
+                    ? context.l10n.showingPostsPage(start, end, _currentPage, hasMore ? '+' : '')
+                    : context.l10n.noPosts,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1128,7 +1129,7 @@ class _AdminForumsPageState extends ConsumerState<AdminForumsPage> {
                         : null,
                   ),
                   Text(
-                    'Page $_currentPage',
+                    context.l10n.page2(_currentPage),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite

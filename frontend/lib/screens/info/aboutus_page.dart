@@ -7,6 +7,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:frontend/widgets/navigation_bar.dart' show CustomDrawer, CustomNavigationBar;
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main stateful widget for the "About Us" page.
 class AboutUsPage extends StatefulWidget {
@@ -89,7 +90,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                             _AnimatedFadeSlide(
                               controller: _controller,
                               interval: const Interval(0.1, 0.5, curve: Curves.easeOut),
-                              child: _buildSectionTitle(theme, 'Our Mission', isMobile),
+                              child: _buildSectionTitle(theme, context.l10n.ourMission, isMobile),
                             ),
                             SizedBox(height: isMobile ? 12 : 16),
 
@@ -98,7 +99,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                               controller: _controller,
                               interval: const Interval(0.2, 0.6, curve: Curves.easeOut),
                               child: Text(
-                                'At Kaza Build, our mission is to demystify the process of building a personal computer. We believe that everyone, from seasoned enthusiasts to absolute beginners, should have the power to create a machine perfectly tailored to their needs without the usual hassle. Our platform provides intuitive tools, comprehensive compatibility checks, and a vibrant community to guide you every step of the way.',
+                                context.l10n.atKazaBuildOurMissionIsToDemystifyThe,
                                 style: theme.textTheme.bodyLarge?.copyWith(
                                   height: 1.6,
                                   fontSize: isMobile ? 14 : null,
@@ -111,7 +112,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                             _AnimatedFadeSlide(
                               controller: _controller,
                               interval: const Interval(0.3, 0.7, curve: Curves.easeOut),
-                              child: _buildSectionTitle(theme, 'Meet the Team', isMobile),
+                              child: _buildSectionTitle(theme, context.l10n.meetTheTeam, isMobile),
                             ),
                             SizedBox(height: isMobile ? 0 : 24),
 
@@ -129,10 +130,10 @@ class _AboutUsPageState extends State<AboutUsPage>
                                     itemCount: 4,
                                     itemBuilder: (context, index) {
                                       final teamMembers = [
-                                        {'name': 'Artun', 'role': 'Founder', 'imageUrl': 'https://placehold.co/150x150/7c3aed/white?text=A', 'interval': const Interval(0.4, 0.8, curve: Curves.easeOut)},
-                                        {'name': 'Adrian', 'role': 'Founder', 'imageUrl': 'https://placehold.co/150x150/10b981/white?text=A', 'interval': const Interval(0.5, 0.9, curve: Curves.easeOut)},
-                                        {'name': 'Ziyad', 'role': 'Founder', 'imageUrl': 'https://placehold.co/150x150/f97316/white?text=Z', 'interval': const Interval(0.6, 1.0, curve: Curves.easeOut)},
-                                        {'name': 'Kacper', 'role': 'Founder', 'imageUrl': 'https://placehold.co/150x150/3b82f6/white?text=K', 'interval': const Interval(0.7, 1.1, curve: Curves.easeOut)},
+                                        {'name': 'Artun', 'role': context.l10n.founder, 'imageUrl': 'https://placehold.co/150x150/7c3aed/white?text=A', 'interval': const Interval(0.4, 0.8, curve: Curves.easeOut)},
+                                        {'name': 'Adrian', 'role': context.l10n.founder, 'imageUrl': 'https://placehold.co/150x150/10b981/white?text=A', 'interval': const Interval(0.5, 0.9, curve: Curves.easeOut)},
+                                        {'name': 'Ziyad', 'role': context.l10n.founder, 'imageUrl': 'https://placehold.co/150x150/f97316/white?text=Z', 'interval': const Interval(0.6, 1.0, curve: Curves.easeOut)},
+                                        {'name': 'Kacper', 'role': context.l10n.founder, 'imageUrl': 'https://placehold.co/150x150/3b82f6/white?text=K', 'interval': const Interval(0.7, 1.1, curve: Curves.easeOut)},
                                       ];
                                       final member = teamMembers[index];
                                       return _AnimatedFadeSlide(
@@ -158,7 +159,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                                             interval: const Interval(0.4, 0.8, curve: Curves.easeOut),
                                             child: _TeamMemberCard(
                                               name: 'Artun',
-                                              role: 'Founder',
+                                              role: context.l10n.founder,
                                               imageUrl: 'https://placehold.co/150x150/7c3aed/white?text=A',
                                               isMobile: false,
                                             ),
@@ -168,7 +169,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                                             interval: const Interval(0.5, 0.9, curve: Curves.easeOut),
                                             child: _TeamMemberCard(
                                               name: 'Adrian',
-                                              role: 'Founder',
+                                              role: context.l10n.founder,
                                               imageUrl: 'https://placehold.co/150x150/10b981/white?text=A',
                                               isMobile: false,
                                             ),
@@ -178,7 +179,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                                             interval: const Interval(0.6, 1.0, curve: Curves.easeOut),
                                             child: _TeamMemberCard(
                                               name: 'Ziyad',
-                                              role: 'Founder',
+                                              role: context.l10n.founder,
                                               imageUrl: 'https://placehold.co/150x150/f97316/white?text=Z',
                                               isMobile: false,
                                             ),
@@ -188,7 +189,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                                             interval: const Interval(0.7, 1.1, curve: Curves.easeOut),
                                             child: _TeamMemberCard(
                                               name: 'Kacper',
-                                              role: 'Founder',
+                                              role: context.l10n.founder,
                                               imageUrl: 'https://placehold.co/150x150/3b82f6/white?text=K',
                                               isMobile: false,
                                             ),
@@ -203,7 +204,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                             _AnimatedFadeSlide(
                               controller: _controller,
                               interval: const Interval(0.8, 1.2, curve: Curves.easeOut),
-                              child: _buildSectionTitle(theme, 'Our Story', isMobile),
+                              child: _buildSectionTitle(theme, context.l10n.ourStory, isMobile),
                             ),
                             SizedBox(height: isMobile ? 0 : 16),
 
@@ -212,7 +213,7 @@ class _AboutUsPageState extends State<AboutUsPage>
                               controller: _controller,
                               interval: const Interval(0.9, 1.3, curve: Curves.easeOut),
                               child: Text(
-                                'Kaza Build started as a passion project among a group of friends tired of the confusing and often frustrating experience of picking PC parts. We envisioned a smarter, more user-friendly platform that could prevent compatibility errors and help users find the best components for their budget. From a simple spreadsheet to a full-fledged application, our goal has remained the same: to empower builders and foster a community of creators.',
+                                context.l10n.kazaBuildStartedAsAPassionProjectAmongA,
                                 style: theme.textTheme.bodyLarge?.copyWith(
                                   height: 1.6,
                                   fontSize: isMobile ? 14 : null,
@@ -278,7 +279,7 @@ class _AboutUsPageState extends State<AboutUsPage>
             ),
             SizedBox(height: isMobile ? 6 : 8),
             Text(
-              'Building Your Dream PC, Simplified.',
+              context.l10n.buildingYourDreamPcSimplified,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontSize: isMobile ? 14 : null,
               ),

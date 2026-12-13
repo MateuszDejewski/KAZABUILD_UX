@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import 'admin_base_layout.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 class AdminFeaturedBuildsPage extends ConsumerStatefulWidget {
   const AdminFeaturedBuildsPage({super.key});
@@ -37,7 +39,7 @@ class _AdminFeaturedBuildsPageState extends ConsumerState<AdminFeaturedBuildsPag
 
     return AdminBaseLayout(
       currentRoute: '/admin/featured-builds',
-      pageTitle: 'Featured Builds (name contains "featured")',
+      pageTitle: context.l10n.featuredBuildsNameContainsFeatured,
       child: buildsAsync.when(
         data: (builds) {
           if (builds.isEmpty) {
@@ -49,15 +51,15 @@ class _AdminFeaturedBuildsPageState extends ConsumerState<AdminFeaturedBuildsPag
             itemCount: builds.length,
             itemBuilder: (context, index) {
               final build = builds[index];
-              final subtitle = build.description ?? 'No description';
+              final subtitle = build.description ?? context.l10n.noDescription;
               return Card(
                 color: isDark ? AppColorsDark.backgroundSecondary : AppColorsLight.backgroundTertiary,
                 child: ListTile(
                   leading: CircleAvatar(child: Text('${index + 1}')),
-                  title: Text(build.name ?? 'Unnamed Build'),
+                  title: Text(build.name ?? context.l10n.unnamedBuild),
                   subtitle: Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
                   trailing: Text(
-                    build.status,
+                    context.l10n.label(build.status),
                     style: TextStyle(
                       color: isDark ? AppColorsDark.textNeon : AppColorsLight.textNeon,
                       fontWeight: FontWeight.w600,
@@ -71,7 +73,7 @@ class _AdminFeaturedBuildsPageState extends ConsumerState<AdminFeaturedBuildsPag
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(
           child: Text(
-            'Failed to load featured builds: $err',
+            context.l10n.failedToLoadFeaturedBuilds(getUserFriendlyError(err)),
             style: TextStyle(
               color: isDark ? AppColorsDark.error : AppColorsLight.error,
             ),
@@ -90,7 +92,7 @@ class _AdminFeaturedBuildsPageState extends ConsumerState<AdminFeaturedBuildsPag
           const Icon(Icons.search_off, size: 72),
           const SizedBox(height: 12),
           Text(
-            'No builds with "featured" in the name',
+            context.l10n.noBuildsWithFeaturedInTheName,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,

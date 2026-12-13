@@ -32,6 +32,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:frontend/models/image_provider.dart';
 import 'package:frontend/widgets/linkable_text.dart';
 import 'dart:typed_data';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Provider to fetch user details based on their ID
 /// Uses autoDispose to prevent caching - data will be refetched each time the page is opened.
@@ -310,7 +311,7 @@ class _BuildDetailPageState extends ConsumerState<BuildDetailPage> {
               context.go('/build/${build.id}/edit');
             },
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: const Text('Edit'),
+            label: Text(context.l10n.edit),
           ),
       ];
     }
@@ -405,7 +406,7 @@ class _BuildDetailPageState extends ConsumerState<BuildDetailPage> {
                   color: theme.colorScheme.error,
                 ),
                 const SizedBox(width: 8),
-                Text('Unknown User', style: theme.textTheme.bodyMedium),
+                Text(context.l10n.unknownUser, style: theme.textTheme.bodyMedium),
               ],
             ),
             postedText: postedText,
@@ -833,7 +834,7 @@ class _ComponentsSection extends ConsumerWidget {
               context,
               theme,
               'Memory Bus Width',
-              '${component.memoryBusWidth} bit',
+              context.l10n.bitWidth(component.memoryBusWidth),
             ),
             _buildInfoRow(
               context,
@@ -851,7 +852,7 @@ class _ComponentsSection extends ConsumerWidget {
               context,
               theme,
               'Slot Width',
-              '${component.caseExpansionSlotWidth} slots',
+              context.l10n.slotCount(component.caseExpansionSlotWidth),
             ),
             _buildInfoRow(
               context,
@@ -1175,7 +1176,7 @@ class _ComponentsSection extends ConsumerWidget {
               context,
               theme,
               'Type',
-              component.isWaterCooled ? 'Water Cooled' : 'Air Cooled',
+              component.isWaterCooled ? context.l10n.waterCooled : context.l10n.airCooled,
             ),
             _buildInfoRow(
               context,
@@ -1458,7 +1459,7 @@ class _ComponentsSection extends ConsumerWidget {
                 context,
                 theme,
                 'Max Brightness',
-                '${component.maxBrightness!.toStringAsFixed(0)} nits',
+                context.l10n.nitsValue(component.maxBrightness!.toStringAsFixed(0)),
               ),
             if (component.highDynamicRangeType != null)
               _buildInfoRow(
@@ -1487,250 +1488,6 @@ class _ComponentsSection extends ConsumerWidget {
     String value, {
     bool isHighlighted = false,
   }) {
-    // Helper method to get localized label
-    String getLocalizedLabel(String label) {
-      final l10n = AppLocalizations.of(context)!;
-      // Map English labels to localization keys
-      switch (label) {
-        case 'Series':
-          return l10n.series;
-        case 'Socket':
-          return l10n.socket;
-        case 'Chipset':
-          return l10n.chipset;
-        case 'Form Factor':
-          return l10n.formFactor;
-        case 'Memory Type':
-          return l10n.memoryType;
-        case 'RAM Type':
-          return l10n.ramType;
-        case 'Capacity':
-          return l10n.capacity;
-        case 'Speed':
-          return l10n.speed;
-        case 'TDP':
-          return l10n.tdp;
-        case 'Length':
-          return l10n.length;
-        case 'Height':
-          return l10n.height;
-        case 'Base Clock':
-          return l10n.baseClock;
-        case 'Boost Clock':
-          return l10n.boostClock;
-        case 'Core Count':
-          return l10n.coreCount;
-        case 'Threads':
-          return l10n.threads;
-        case 'VRAM':
-          return l10n.vram;
-        case 'Microarchitecture':
-          return l10n.microarchitecture;
-        case 'Core Family':
-          return l10n.coreFamily;
-        case 'Total Cores':
-          return l10n.totalCores;
-        case 'P-Cores':
-          return l10n.pCores;
-        case 'E-Cores':
-          return l10n.eCores;
-        case 'L1 Cache':
-          return l10n.l1Cache;
-        case 'L2 Cache':
-          return l10n.l2Cache;
-        case 'L3 Cache':
-          return l10n.l3Cache;
-        case 'L4 Cache':
-          return l10n.l4Cache;
-        case 'Lithography':
-          return l10n.lithography;
-        case 'Packaging':
-          return l10n.packaging;
-        case 'Includes Cooler':
-          return l10n.includesCooler;
-        case 'SMT Support':
-          return l10n.smtSupport;
-        case 'ECC Support':
-          return l10n.eccSupport;
-        case 'Integrated Graphics':
-          return l10n.integratedGraphics;
-        case 'Memory Clock':
-          return l10n.memoryClock;
-        case 'Memory Bus Width':
-          return l10n.memoryBusWidth;
-        case 'Slot Width':
-          return l10n.slotWidth;
-        case 'Total Slots':
-          return l10n.totalSlots;
-        case 'Cooling Type':
-          return l10n.coolingType;
-        case 'Frame Sync':
-          return l10n.frameSync;
-        case 'RAM Slots':
-          return l10n.ramSlots;
-        case 'Max RAM':
-          return l10n.maxRam;
-        case 'CPU Fan Headers':
-          return l10n.cpuFanHeaders;
-        case 'Case Fan Headers':
-          return l10n.caseFanHeaders;
-        case 'Pump Headers':
-          return l10n.pumpHeaders;
-        case 'ARGB 5V Headers':
-          return l10n.argb5vHeaders;
-        case 'RGB 12V Headers':
-          return l10n.rgb12vHeaders;
-        case 'Audio Chipset':
-          return l10n.audioChipset;
-        case 'Max Audio Channels':
-          return l10n.maxAudioChannels;
-        case 'RAID Support':
-          return l10n.raidSupport;
-        case 'BIOS Flashback':
-          return l10n.biosFlashback;
-        case 'Clear CMOS':
-          return l10n.clearCmos;
-        case 'CAS Latency':
-          return l10n.casLatency;
-        case 'Timings':
-          return l10n.timings;
-        case 'Modules':
-          return l10n.modules;
-        case 'Module Capacity':
-          return l10n.moduleCapacity;
-        case 'ECC':
-          return l10n.ecc;
-        case 'Registered':
-          return l10n.registered;
-        case 'Heat Spreader':
-          return l10n.heatSpreader;
-        case 'RGB':
-          return l10n.rgb;
-        case 'Voltage':
-          return l10n.voltage;
-        case 'Interface':
-          return l10n.interface;
-        case 'NVMe':
-          return l10n.nvme;
-        case 'Wattage':
-          return l10n.wattage;
-        case 'Efficiency':
-          return l10n.efficiency;
-        case 'Modularity':
-          return l10n.modularity;
-        case 'Fanless':
-          return l10n.fanless;
-        case 'Radiator Size':
-          return l10n.radiatorSize;
-        case 'Fan Size':
-          return l10n.fanSize;
-        case 'Fan Quantity':
-          return l10n.fanQuantity;
-        case 'Min Fan Speed':
-          return l10n.minFanSpeed;
-        case 'Max Fan Speed':
-          return l10n.maxFanSpeed;
-        case 'Min Noise':
-          return l10n.minNoise;
-        case 'Max Noise':
-          return l10n.maxNoise;
-        case 'Fanless Operation':
-          return l10n.fanlessOperation;
-        case 'Size':
-          return l10n.size;
-        case 'Quantity':
-          return l10n.quantity;
-        case 'Min Airflow':
-          return l10n.minAirflow;
-        case 'Max Airflow':
-          return l10n.maxAirflow;
-        case 'PWM':
-          return l10n.pwm;
-        case 'LED Type':
-          return l10n.ledType;
-        case 'Connector':
-          return l10n.connector;
-        case 'Controller':
-          return l10n.controller;
-        case 'Static Pressure':
-          return l10n.staticPressure;
-        case 'Flow Direction':
-          return l10n.flowDirection;
-        case 'Power Supply Shrouded':
-          return l10n.powerSupplyShrouded;
-        case 'Included PSU':
-          return l10n.includedPsu;
-        case 'Transparent Side Panel':
-          return l10n.transparentSidePanel;
-        case 'Side Panel Type':
-          return l10n.sidePanelType;
-        case 'Max GPU Length':
-          return l10n.maxGpuLength;
-        case 'Max CPU Cooler Height':
-          return l10n.maxCpuCoolerHeight;
-        case 'Screen Size':
-          return l10n.screenSize;
-        case 'Resolution':
-          return l10n.resolution;
-        case 'Refresh Rate':
-          return l10n.refreshRate;
-        case 'Panel Type':
-          return l10n.panelType;
-        case 'Response Time':
-          return l10n.responseTime;
-        case 'Viewing Angle':
-          return l10n.viewingAngle;
-        case 'Aspect Ratio':
-          return l10n.aspectRatio;
-        case 'Max Brightness':
-          return l10n.maxBrightness;
-        case 'HDR':
-          return l10n.hdr;
-        case 'Adaptive Sync':
-          return l10n.adaptiveSync;
-        case 'SATA 6 Gb/s':
-          return l10n.sata6Gbs;
-        case 'SATA 3 Gb/s':
-          return l10n.sata3Gbs;
-        case 'U.2 Ports':
-          return l10n.u2Ports;
-        case 'Wi-Fi':
-          return l10n.wifi;
-        case '3.5" Bays':
-          return l10n.internal35BayAmount;
-        case '2.5" Bays':
-          return l10n.internal25BayAmount;
-        case '5.25" Bays':
-          return l10n.external525BayAmount;
-        case '3.5" External Bays':
-          return l10n.external35BayAmount;
-        case 'Water Cooled':
-          return l10n.waterCooled;
-        case 'Air Cooled':
-          return l10n.airCooled;
-        case 'Type':
-          return l10n.type;
-        case 'Price':
-          return l10n.price;
-        case 'Release Date':
-          return l10n.releaseDate;
-        case 'Manufacturer':
-          return l10n.manufacturer;
-        case 'Vendors':
-          return l10n.vendors;
-        case 'Base Clock (P-Core)':
-          return '${l10n.baseClock} (${l10n.pCores})';
-        case 'Boost Clock (P-Core)':
-          return '${l10n.boostClock} (${l10n.pCores})';
-        case 'Base Clock (E-Core)':
-          return '${l10n.baseClock} (${l10n.eCores})';
-        case 'Boost Clock (E-Core)':
-          return '${l10n.boostClock} (${l10n.eCores})';
-        default:
-          return label; // Return original if not found
-      }
-    }
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -1739,7 +1496,7 @@ class _ComponentsSection extends ConsumerWidget {
           SizedBox(
             width: 100,
             child: Text(
-              '${getLocalizedLabel(label)}:',
+              '${context.l10n.label(label)}:',
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -2174,7 +1931,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
     if (mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Copied to clipboard')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.copiedToClipboard)));
     }
   }
 
@@ -2183,7 +1940,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
     Clipboard.setData(ClipboardData(text: url));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Image link copied to clipboard')),
+        SnackBar(content: Text(context.l10n.imageLinkCopiedToClipboard)),
       );
     }
   }
@@ -2207,9 +1964,9 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
           if (_selectedImages.length > 5) {
             _selectedImages.removeRange(5, _selectedImages.length);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
+              SnackBar(
                 content: Text(
-                  'Maximum 5 images allowed. Only first 5 will be uploaded.',
+                  context.l10n.maximum5ImagesAllowedOnlyFirst5WillBe,
                 ),
                 backgroundColor: Colors.orange,
               ),
@@ -2220,7 +1977,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Failed to pick images: ${getUserFriendlyError(e)}'),
+          content: Text(currentL10n.failedToPickImages(getUserFriendlyError(e))),
           backgroundColor: Colors.red,
         ),
       );
@@ -2271,7 +2028,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  'Comment posted but images failed: ${getUserFriendlyError(e)}',
+                  context.l10n.commentPostedButImagesFailed(getUserFriendlyError(e)),
                 ),
                 backgroundColor: Colors.orange,
                 duration: const Duration(seconds: 3),
@@ -2295,7 +2052,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to post comment: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToPostComment(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
           ),
         );
@@ -2425,7 +2182,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
                         decoration: InputDecoration(
                           hintText: AppLocalizations.of(context)!.writeComment,
                           helperText:
-                              'Share your thoughts about this build. You can also attach up to 5 images. Press Enter to submit.',
+                              context.l10n.shareYourThoughtsAboutThisBuildYouCanAlso,
                           helperMaxLines: 2,
                           border: const OutlineInputBorder(),
                         ),
@@ -2436,7 +2193,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
                       IconButton(
                         icon: const Icon(Icons.add_photo_alternate),
                         onPressed: _pickImages,
-                        tooltip: 'Add images',
+                        tooltip: context.l10n.addImages,
                       ),
                     const SizedBox(width: 4),
                     ElevatedButton(
@@ -2703,7 +2460,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
                                       minHeight: 28,
                                     ),
                                     iconSize: 16,
-                                    tooltip: 'Copy',
+                                    tooltip: context.l10n.copy,
                                     onPressed:
                                         c.text.trim().isEmpty ||
                                             c.text == '[Image]'
@@ -2747,8 +2504,8 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
                                       ),
                                       label: Text(
                                         _replyingToCommentId == c.id
-                                            ? 'Cancel'
-                                            : 'Reply',
+                                            ? context.l10n.cancel
+                                            : context.l10n.reply,
                                       ),
                                       style: TextButton.styleFrom(
                                         padding: const EdgeInsets.symmetric(
@@ -2855,7 +2612,7 @@ class _CommentsSectionState extends ConsumerState<_CommentsSection> {
                                                                     .white,
                                                               ),
                                                               tooltip:
-                                                                  'Copy image link',
+                                                                  context.l10n.copyImageLink,
                                                               onPressed: () =>
                                                                   _copyImageUrlToClipboard(
                                                                     imageUrl,

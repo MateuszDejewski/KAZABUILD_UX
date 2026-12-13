@@ -27,6 +27,8 @@ import 'package:frontend/screens/home/homepage.dart';
 import 'package:frontend/screens/explore_build/build_detail_page.dart';
 import 'package:frontend/screens/explore_build/edit_build_page.dart';
 import 'package:frontend/screens/explore_build/explore_builds_page.dart';
+import 'package:frontend/screens/guides/guide_detail_page.dart';
+import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/screens/guides/guides_page.dart';
 import 'package:frontend/screens/forum/forums_page.dart';
 import 'package:frontend/screens/forum/post_detail_page.dart';
@@ -61,6 +63,7 @@ import 'package:frontend/screens/admin/admin_settings_page.dart';
 import 'package:frontend/screens/admin/admin_component_compatibility_test_page.dart';
 import 'package:frontend/screens/admin/admin_notifications_page.dart';
 import 'package:frontend/screens/admin/admin_quiz_page.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 // ──────────────────────── Auth State Listener ─────────────────────────────
 class AuthStateListener extends ChangeNotifier {
@@ -142,10 +145,39 @@ Page<T> noTransitionPage<T extends Object?>({
 }
 
 // ─────────────────────── Post Detail Wrapper ─────────────────────
-/// Wrapper widget that handles loading, error states, and data fetching for forum post details
-class _PostDetailWrapper extends ConsumerWidget {
+/// Places the shared navigation bar above the forum post details, so that it
+/// stays visible while the post is loading and when it fails to load.
+class _PostDetailWrapper extends StatefulWidget {
   final String postId;
   const _PostDetailWrapper({required this.postId});
+
+  @override
+  State<_PostDetailWrapper> createState() => _PostDetailWrapperState();
+}
+
+class _PostDetailWrapperState extends State<_PostDetailWrapper> {
+  /// A key to open the drawer from the navigation bar on narrow screens.
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: _scaffoldKey,
+      drawer: const CustomDrawer(showProfileArea: true),
+      body: Column(
+        children: [
+          CustomNavigationBar(scaffoldKey: _scaffoldKey),
+          Expanded(child: _PostDetailContent(postId: widget.postId)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Handles loading, error states, and data fetching for forum post details
+class _PostDetailContent extends ConsumerWidget {
+  final String postId;
+  const _PostDetailContent({required this.postId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -156,10 +188,10 @@ class _PostDetailWrapper extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('Invalid post ID'),
+              Text(context.l10n.invalidPostId),
               ElevatedButton(
                 onPressed: () => context.go('/forums'),
-                child: const Text('Back to Forums'),
+                child: Text(context.l10n.backToForums),
               ),
             ],
           ),
@@ -179,10 +211,10 @@ class _PostDetailWrapper extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Post not found'),
+                  Text(context.l10n.postNotFound),
                   ElevatedButton(
                     onPressed: () => context.go('/forums'),
-                    child: const Text('Back to Forums'),
+                    child: Text(context.l10n.backToForums),
                   ),
                 ],
               ),
@@ -206,8 +238,8 @@ class _PostDetailWrapper extends ConsumerWidget {
               children: [
                 const Icon(Icons.error_outline, size: 64, color: Colors.red),
                 const SizedBox(height: 16),
-                const Text(
-                  'Error loading post',
+                Text(
+                  context.l10n.errorLoadingPost,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -222,12 +254,12 @@ class _PostDetailWrapper extends ConsumerWidget {
                     // Retry loading
                     ref.invalidate(postDetailProvider(postId));
                   },
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
                 const SizedBox(height: 8),
                 ElevatedButton(
                   onPressed: () => context.go('/forums'),
-                  child: const Text('Back to Forums'),
+                  child: Text(context.l10n.backToForums),
                 ),
               ],
             ),
@@ -246,6 +278,22 @@ final routerProvider = Provider<GoRouter>((ref) {
   final emailRedirect = _handleEmailLinkRedirect();
 
   return GoRouter(
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: Text(context.l10n.pageNotFound)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(state.uri.toString()),
+            const SizedBox(height: 16),
+            TextButton(
+              onPressed: () => context.go('/home'),
+              child: Text(context.l10n.home),
+            ),
+          ],
+        ),
+      ),
+    ),
     initialLocation: emailRedirect ?? '/home',
     refreshListenable: listener,
     debugLogDiagnostics: true,
@@ -354,6 +402,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: const GuidesPage(),
         ),
+        routes: [
+          // Nested so that the back arrow always returns to the guides list
+          GoRoute(
+            path: ':id',
+            name: 'guide-detail',
+            pageBuilder: (_, state) => noTransitionPage(
+              key: state.pageKey,
+              child: GuideDetailPage(guideId: state.pathParameters['id']!),
+            ),
+          ),
+        ],
       ),
       // Forum routes - order matters! More specific routes must come first
       GoRoute(
@@ -642,7 +701,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/users',
-            pageTitle: 'User Management',
+            pageTitle: currentL10n.userManagement,
             child: const AdminUsersPage(),
           ),
         ),
@@ -654,7 +713,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/builds',
-            pageTitle: 'Build Management',
+            pageTitle: currentL10n.buildManagement,
             child: const AdminBuildsPage(),
           ),
         ),
@@ -674,7 +733,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/forums',
-            pageTitle: 'Forum Moderation',
+            pageTitle: currentL10n.forumModeration,
             child: const AdminForumsPage(),
           ),
         ),
@@ -686,7 +745,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/parts',
-            pageTitle: 'Parts Management',
+            pageTitle: currentL10n.partsManagement,
             child: const AdminPartsPage(),
           ),
         ),
@@ -698,7 +757,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/guides',
-            pageTitle: 'Guides Management',
+            pageTitle: currentL10n.guidesManagement,
             child: const AdminGuidesPage(),
           ),
         ),
@@ -710,7 +769,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/quiz',
-            pageTitle: 'Quiz Management',
+            pageTitle: currentL10n.quizManagement,
             child: const AdminQuizPage(),
           ),
         ),
@@ -722,7 +781,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/tags',
-            pageTitle: 'Tags Management',
+            pageTitle: currentL10n.tagsManagement,
             child: const AdminTagsPage(),
           ),
         ),
@@ -742,7 +801,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/settings',
-            pageTitle: 'Admin Settings',
+            pageTitle: currentL10n.adminSettings,
             child: const AdminSettingsPage(),
           ),
         ),
@@ -754,7 +813,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/notifications',
-            pageTitle: 'Send Notifications',
+            pageTitle: currentL10n.sendNotifications,
             child: const AdminNotificationsPage(),
           ),
         ),

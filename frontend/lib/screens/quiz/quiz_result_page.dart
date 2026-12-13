@@ -15,7 +15,9 @@ import 'package:frontend/screens/builder/build_now_page.dart'
     show buildProvider;
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 import 'package:frontend/screens/quiz/quiz_page.dart';
+import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/utils/quiz_localization_helper.dart';
 
 class QuizResultsPage extends ConsumerWidget {
@@ -252,8 +254,8 @@ class _BuildGrid extends StatelessWidget {
 
       if (components.isEmpty) {
         messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Unable to load components for this build.'),
+          SnackBar(
+            content: Text(currentL10n.unableToLoadComponentsForThisBuild),
           ),
         );
         return;
@@ -269,7 +271,11 @@ class _BuildGrid extends StatelessWidget {
       }
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Failed to open build: $e')),
+        SnackBar(
+          content: Text(
+            currentL10n.failedToOpenBuild(getUserFriendlyError(e)),
+          ),
+        ),
       );
     } finally {
       if (dialogShown && Navigator.of(context, rootNavigator: true).canPop()) {
@@ -782,7 +788,7 @@ class _ResultsError extends StatelessWidget {
           const Icon(Icons.error_outline, size: 56),
           const SizedBox(height: 16),
           Text(
-            '${l10n.quizResultsLoadError}\n${error.toString()}',
+            '${l10n.quizResultsLoadError}\n${getUserFriendlyError(error)}',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),

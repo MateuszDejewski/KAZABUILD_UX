@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminUsersPage extends ConsumerStatefulWidget {
   const AdminUsersPage({super.key});
@@ -75,7 +76,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'User Management',
+                      context.l10n.userManagement,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -90,7 +91,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'User Management',
+                      context.l10n.userManagement,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -106,8 +107,8 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: isMobile
-                  ? 'Search users...'
-                  : 'Search users by name, email, or ID...',
+                  ? context.l10n.searchUsers
+                  : context.l10n.searchUsersByNameEmailOrId,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
@@ -227,7 +228,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'No users found',
+                            context.l10n.noUsersFound,
                             style: TextStyle(
                               fontSize: 18,
                               color: isDark
@@ -274,7 +275,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Unable to load users. Please try again.',
+                        context.l10n.unableToLoadUsersPleaseTryAgain,
                         style: TextStyle(
                           color: isDark
                               ? AppColorsDark.textWhite
@@ -286,7 +287,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                       ElevatedButton(
                         onPressed: () =>
                             ref.invalidate(adminUsersProvider(queryParams)),
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.retry),
                       ),
                     ],
                   ),
@@ -321,25 +322,25 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
 
         final stats = [
           {
-            'label': 'Total Users',
+            'label': context.l10n.totalUsers,
             'value': totalUsers.toString(),
             'icon': Icons.people,
             'color': AppColorsDark.buttonBlue,
           },
           {
-            'label': 'Active Users',
+            'label': context.l10n.activeUsers,
             'value': activeUsers.toString(),
             'icon': Icons.check_circle,
             'color': AppColorsDark.buttonGreen,
           },
           {
-            'label': 'Banned Users',
+            'label': context.l10n.bannedUsers,
             'value': bannedUsers.toString(),
             'icon': Icons.block,
             'color': AppColorsDark.error,
           },
           {
-            'label': 'New This Month',
+            'label': context.l10n.newThisMonth,
             'value': newThisMonth.toString(),
             'icon': Icons.person_add,
             'color': AppColorsDark.buttonPurple,
@@ -350,25 +351,25 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
       },
       loading: () => _buildStatsContent(isDark, [
         {
-          'label': 'Total Users',
+          'label': context.l10n.totalUsers,
           'value': '...',
           'icon': Icons.people,
           'color': AppColorsDark.buttonBlue,
         },
         {
-          'label': 'Active Users',
+          'label': context.l10n.activeUsers,
           'value': '...',
           'icon': Icons.check_circle,
           'color': AppColorsDark.buttonGreen,
         },
         {
-          'label': 'Banned Users',
+          'label': context.l10n.bannedUsers,
           'value': '...',
           'icon': Icons.block,
           'color': AppColorsDark.error,
         },
         {
-          'label': 'New This Month',
+          'label': context.l10n.newThisMonth,
           'value': '...',
           'icon': Icons.person_add,
           'color': AppColorsDark.buttonPurple,
@@ -376,25 +377,25 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
       ], isMobile),
       error: (_, __) => _buildStatsContent(isDark, [
         {
-          'label': 'Total Users',
+          'label': context.l10n.totalUsers,
           'value': '0',
           'icon': Icons.people,
           'color': AppColorsDark.buttonBlue,
         },
         {
-          'label': 'Active Users',
+          'label': context.l10n.activeUsers,
           'value': '0',
           'icon': Icons.check_circle,
           'color': AppColorsDark.buttonGreen,
         },
         {
-          'label': 'Banned Users',
+          'label': context.l10n.bannedUsers,
           'value': '0',
           'icon': Icons.block,
           'color': AppColorsDark.error,
         },
         {
-          'label': 'New This Month',
+          'label': context.l10n.newThisMonth,
           'value': '0',
           'icon': Icons.person_add,
           'color': AppColorsDark.buttonPurple,
@@ -570,35 +571,35 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
       ),
       child: Row(
         children: [
-          Expanded(flex: 2, child: _buildHeaderCell('User', isDark)),
-          Expanded(flex: 2, child: _buildHeaderCell('Email', isDark)),
+          Expanded(flex: 2, child: _buildHeaderCell(context.l10n.user, isDark)),
+          Expanded(flex: 2, child: _buildHeaderCell(context.l10n.email, isDark)),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Status', isDark),
+              child: _buildHeaderCell(context.l10n.status, isDark),
             ),
           ),
-          Expanded(flex: 1, child: _buildHeaderCell('Joined', isDark)),
+          Expanded(flex: 1, child: _buildHeaderCell(context.l10n.joined, isDark)),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Builds', isDark),
-            ),
-          ),
-          Expanded(
-            flex: 1,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Posts', isDark),
+              child: _buildHeaderCell(context.l10n.builds, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Actions', isDark),
+              child: _buildHeaderCell(context.l10n.posts, isDark),
+            ),
+          ),
+          Expanded(
+            flex: 1,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: _buildHeaderCell(context.l10n.actions, isDark),
             ),
           ),
         ],
@@ -627,7 +628,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
         : Colors.grey;
 
     final displayName = user.displayName ?? user.login;
-    final email = user.email ?? 'N/A';
+    final email = user.email ?? context.l10n.nA;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -710,7 +711,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 ),
                 constraints: const BoxConstraints(maxWidth: 200, minWidth: 80),
                 child: Text(
-                  user.status,
+                  context.l10n.label(user.status),
                   style: TextStyle(
                     color: statusColor,
                     fontSize: 11,
@@ -728,7 +729,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
             child: Text(
               user.registeredAt != null
                   ? _formatDate(user.registeredAt!)
-                  : 'N/A',
+                  : context.l10n.nA,
               style: TextStyle(
                 color: isDark
                     ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -772,7 +773,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     // Navigate to user's profile page
                     context.go('/profile/${user.id}');
                   },
-                  tooltip: 'View',
+                  tooltip: context.l10n.view,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit, size: 18),
@@ -780,7 +781,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     // Navigate directly to settings page for editing user
                     context.go('/settings?userId=${user.id}');
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 if (user.status == 'Banned')
                   IconButton(
@@ -788,7 +789,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     onPressed: () {
                       _showUnbanConfirmation(context, user, isDark);
                     },
-                    tooltip: 'Unban',
+                    tooltip: context.l10n.unban,
                     color: AppColorsDark.buttonGreen,
                   )
                 else
@@ -797,7 +798,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     onPressed: () {
                       _showBanDialog(context, user, isDark);
                     },
-                    tooltip: 'Ban',
+                    tooltip: context.l10n.ban,
                     color: AppColorsDark.error,
                   ),
                 IconButton(
@@ -805,7 +806,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   onPressed: () {
                     _showDeleteConfirmation(context, user, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -824,13 +825,13 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text('Ban User'),
+          title: Text(context.l10n.banUser),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Ban ${user.displayName ?? user.login}?'),
+                Text(context.l10n.banLogin(user.displayName ?? user.login)),
                 const SizedBox(height: 16),
                 Row(
                   children: [
@@ -845,7 +846,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                         });
                       },
                     ),
-                    const Text('Permanent ban'),
+                    Text(context.l10n.permanentBan),
                   ],
                 ),
                 if (!isPermanent) ...[
@@ -881,8 +882,8 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     icon: const Icon(Icons.calendar_today),
                     label: Text(
                       selectedDate == null
-                          ? 'Select ban expiry date'
-                          : 'Expires: ${_formatDateTime(selectedDate!)}',
+                          ? context.l10n.selectBanExpiryDate
+                          : context.l10n.expires(_formatDateTime(selectedDate!)),
                     ),
                   ),
                 ],
@@ -892,7 +893,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             TextButton(
               onPressed: () async {
@@ -910,7 +911,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     );
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('User banned successfully'),
+                        content: Text(currentL10n.userBannedSuccessfully),
                         backgroundColor: AppColorsDark.buttonGreen,
                       ),
                     );
@@ -927,7 +928,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 }
               },
               style: TextButton.styleFrom(foregroundColor: AppColorsDark.error),
-              child: const Text('Ban'),
+              child: Text(context.l10n.ban),
             ),
           ],
         ),
@@ -943,14 +944,14 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Unban User'),
+        title: Text(context.l10n.unbanUser),
         content: Text(
-          'Are you sure you want to unban ${user.displayName ?? user.login}?',
+          context.l10n.areYouSureYouWantToUnban(user.displayName ?? user.login),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -963,7 +964,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   ref.invalidate(adminUsersProvider(_cachedQueryParams ?? {}));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('User unbanned successfully'),
+                      content: Text(currentL10n.userUnbannedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -982,7 +983,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.buttonGreen,
             ),
-            child: const Text('Unban'),
+            child: Text(context.l10n.unban),
           ),
         ],
       ),
@@ -997,14 +998,14 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete User'),
+        title: Text(context.l10n.deleteUser),
         content: Text(
-          'Are you sure you want to delete ${user.displayName ?? user.login}? This action cannot be undone.',
+          context.l10n.areYouSureYouWantToDeleteThisAction3(user.displayName ?? user.login),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -1018,7 +1019,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   ref.invalidate(adminUsersProvider(_cachedQueryParams ?? {}));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('User deleted successfully'),
+                      content: Text(currentL10n.userDeletedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1035,7 +1036,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
               }
             },
             style: TextButton.styleFrom(foregroundColor: AppColorsDark.error),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -1050,7 +1051,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
         : Colors.grey;
 
     final displayName = user.displayName ?? user.login;
-    final email = user.email ?? 'N/A';
+    final email = user.email ?? context.l10n.nA;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1112,7 +1113,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    user.status,
+                    context.l10n.label(user.status),
                     style: TextStyle(
                       color: statusColor,
                       fontSize: 11,
@@ -1160,7 +1161,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Joined: ${_formatDate(user.registeredAt!)}',
+                    context.l10n.joined2(_formatDate(user.registeredAt!)),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1183,7 +1184,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Builds: ${user.buildsCount}',
+                  context.l10n.builds2(user.buildsCount),
                   style: TextStyle(
                     color: isDark
                         ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1201,7 +1202,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Posts: ${user.postsCount}',
+                  context.l10n.posts2(user.postsCount),
                   style: TextStyle(
                     color: isDark
                         ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1220,14 +1221,14 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   onPressed: () {
                     context.go('/profile/${user.id}');
                   },
-                  tooltip: 'View',
+                  tooltip: context.l10n.view,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit, size: 20),
                   onPressed: () {
                     context.go('/settings?userId=${user.id}');
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 if (user.status == 'Banned')
                   IconButton(
@@ -1235,7 +1236,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     onPressed: () {
                       _showUnbanConfirmation(context, user, isDark);
                     },
-                    tooltip: 'Unban',
+                    tooltip: context.l10n.unban,
                     color: AppColorsDark.buttonGreen,
                   )
                 else
@@ -1244,7 +1245,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                     onPressed: () {
                       _showBanDialog(context, user, isDark);
                     },
-                    tooltip: 'Ban',
+                    tooltip: context.l10n.ban,
                     color: AppColorsDark.error,
                   ),
                 IconButton(
@@ -1252,7 +1253,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                   onPressed: () {
                     _showDeleteConfirmation(context, user, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -1300,8 +1301,8 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
             children: [
               Text(
                 currentPageUsers > 0
-                    ? 'Showing $start-$end users (Page $_currentPage${hasMore ? '+' : ''})'
-                    : 'No users',
+                    ? context.l10n.showingUsersPage(start, end, _currentPage, hasMore ? '+' : '')
+                    : context.l10n.noUsers,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1323,7 +1324,7 @@ class _AdminUsersPageState extends ConsumerState<AdminUsersPage> {
                         : null,
                   ),
                   Text(
-                    'Page $_currentPage',
+                    context.l10n.page2(_currentPage),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite

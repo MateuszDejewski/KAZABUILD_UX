@@ -3,12 +3,13 @@
 /// These validators ensure that user input meets the requirements
 /// defined in the backend DTOs before submission.
 library;
+import 'package:frontend/l10n/l10n.dart';
 
 class Validators {
   /// Validates email format.
   static String? email(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Email is required';
+      return currentL10n.emailIsRequired;
     }
 
     final emailRegex = RegExp(
@@ -16,7 +17,7 @@ class Validators {
     );
 
     if (!emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email address';
+      return currentL10n.pleaseEnterAValidEmailAddress;
     }
 
     return null;
@@ -25,15 +26,15 @@ class Validators {
   /// Validates username/login (min 8 chars, max 50 chars).
   static String? username(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Username is required';
+      return currentL10n.usernameIsRequired;
     }
 
     if (value.length < 8) {
-      return 'Username must be at least 8 characters long';
+      return currentL10n.usernameMustBeAtLeast8CharactersLong;
     }
 
     if (value.length > 50) {
-      return 'Username cannot be longer than 50 characters';
+      return currentL10n.usernameCannotBeLongerThan50Characters;
     }
 
     return null;
@@ -42,15 +43,15 @@ class Validators {
   /// Validates display name (min 8 chars, max 50 chars).
   static String? displayName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Display name is required';
+      return currentL10n.displayNameIsRequired;
     }
 
     if (value.length < 8) {
-      return 'Display name must be at least 8 characters long';
+      return currentL10n.displayNameMustBeAtLeast8CharactersLong;
     }
 
     if (value.length > 50) {
-      return 'Display name cannot be longer than 50 characters';
+      return currentL10n.displayNameCannotBeLongerThan50Characters;
     }
 
     return null;
@@ -59,11 +60,11 @@ class Validators {
   /// Validates password (min 8 chars).
   static String? password(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return currentL10n.passwordIsRequired;
     }
 
     if (value.length < 8) {
-      return 'Password must be at least 8 characters long';
+      return currentL10n.passwordMustBeAtLeast8CharactersLong;
     }
 
     return null;
@@ -78,7 +79,7 @@ class Validators {
     final phoneRegex = RegExp(r'^\+?[\d\s\-\(\)]+$');
 
     if (!phoneRegex.hasMatch(value)) {
-      return 'Please enter a valid phone number';
+      return currentL10n.pleaseEnterAValidPhoneNumber;
     }
 
     return null;
@@ -91,7 +92,7 @@ class Validators {
     }
 
     if (value.length > 1000) {
-      return 'Description cannot be longer than 1000 characters';
+      return currentL10n.descriptionCannotBeLongerThan1000Characters;
     }
 
     return null;
@@ -100,7 +101,7 @@ class Validators {
   /// Validates that a field is not empty.
   static String? required(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {
-      return '$fieldName is required';
+      return currentL10n.isRequired(fieldName);
     }
     return null;
   }
@@ -112,7 +113,7 @@ class Validators {
     }
 
     if (value.length < min) {
-      return '$fieldName must be at least $min characters long';
+      return currentL10n.mustBeAtLeastCharactersLong(fieldName, min);
     }
 
     return null;
@@ -125,7 +126,7 @@ class Validators {
     }
 
     if (value.length > max) {
-      return '$fieldName cannot be longer than $max characters';
+      return currentL10n.cannotBeLongerThanCharacters(fieldName, max);
     }
 
     return null;
@@ -134,11 +135,11 @@ class Validators {
   /// Validates password confirmation match.
   static String? confirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
-      return 'Please confirm your password';
+      return currentL10n.pleaseConfirmYourPassword;
     }
 
     if (value != password) {
-      return 'Passwords do not match';
+      return currentL10n.passwordsDoNotMatch;
     }
 
     return null;

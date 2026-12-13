@@ -6,6 +6,7 @@ import 'package:universal_html/html.dart' as html;
 
 import 'dart:async';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A widget that automatically confirms user registration.
 ///
@@ -243,7 +244,7 @@ class _ConfirmRegisterPageState
       debugPrint('❌ No token found! Widget token: ${widget.token}, Saved token: $_savedToken');
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Invalid confirmation link. Token is missing. Please use the complete link from your email that includes the token.';
+        _errorMessage = currentL10n.missingConfirmationToken;
       });
       return;
     }
@@ -345,7 +346,7 @@ class _ConfirmRegisterPageState
                   const CircularProgressIndicator(),
                   const SizedBox(height: 24),
                   Text(
-                    'Confirming your registration...',
+                    context.l10n.confirmingYourRegistration,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge,
                   ),
@@ -358,7 +359,7 @@ class _ConfirmRegisterPageState
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Registration Confirmed!',
+                    context.l10n.registrationConfirmed,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
@@ -366,7 +367,7 @@ class _ConfirmRegisterPageState
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Your account has been successfully confirmed! Redirecting to login...',
+                    context.l10n.yourAccountHasBeenSuccessfullyConfirmedRedirectingToLogin,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge,
                   ),
@@ -381,7 +382,7 @@ class _ConfirmRegisterPageState
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Registration Failed',
+                    context.l10n.registrationFailed,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
@@ -389,7 +390,7 @@ class _ConfirmRegisterPageState
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _errorMessage ?? 'An error occurred while confirming your registration. Please try again or contact support.',
+                    _errorMessage ?? context.l10n.anErrorOccurredWhileConfirmingYourRegistrationPleaseTry,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge,
                   ),
@@ -402,8 +403,8 @@ class _ConfirmRegisterPageState
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text(
-                      'Try Again',
+                    child: Text(
+                      context.l10n.tryAgain,
                       style: TextStyle(fontSize: 16),
                     ),
                   ),

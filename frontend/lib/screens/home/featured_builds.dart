@@ -15,6 +15,7 @@ import '../../models/component_models.dart';
 import '../../models/build_provider.dart';
 import '../../l10n/app_localization.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Provider to fetch featured builds by querying names containing "featured"
 final featuredBuildsProvider = FutureProvider.autoDispose<List<Build>>((
@@ -681,7 +682,7 @@ class _BuildCardState extends State<_BuildCard>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Specification:',
+                                context.l10n.specification,
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
@@ -713,8 +714,8 @@ class _BuildCardState extends State<_BuildCard>
                         Center(
                           child: Text(
                             totalPrice > 0
-                                ? 'Price: ${totalPrice.toStringAsFixed(0)} Pin'
-                                : 'Price: N/A',
+                                ? context.l10n.pricePin(totalPrice.toStringAsFixed(0))
+                                : context.l10n.priceNA,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
@@ -766,7 +767,7 @@ class _BuildCardState extends State<_BuildCard>
                                     vertical: 14,
                                   ),
                                   child: Text(
-                                    'Show more',
+                                    context.l10n.showMore,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w700,

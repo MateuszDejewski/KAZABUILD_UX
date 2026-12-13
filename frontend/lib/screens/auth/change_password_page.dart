@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The change password page widget.
 /// 
@@ -57,7 +58,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
               children: [
                 const Icon(Icons.check_circle, color: Colors.white),
                 const SizedBox(width: 8),
-                const Expanded(child: Text('Password changed successfully!')),
+                Expanded(child: Text(context.l10n.passwordChangedSuccessfully)),
               ],
             ),
             backgroundColor: Colors.green,
@@ -110,7 +111,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
     return Scaffold(
       backgroundColor: theme.colorScheme.background,
       appBar: AppBar(
-        title: const Text('Change Password'),
+        title: Text(context.l10n.changePassword),
         backgroundColor: theme.colorScheme.surface,
         foregroundColor: theme.colorScheme.onSurface,
         elevation: 0,
@@ -118,8 +119,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
       body: userAsync.when(
         data: (user) {
           if (user == null) {
-            return const Center(
-              child: Text('Please sign in to change your password'),
+            return Center(
+              child: Text(context.l10n.pleaseSignInToChangeYourPassword),
             );
           }
 
@@ -135,7 +136,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                     children: <Widget>[
                       // Header
                       Text(
-                        'Change Your Password',
+                        context.l10n.changeYourPassword,
                         style: theme.textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -143,7 +144,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Enter your current password and choose a new one',
+                        context.l10n.enterYourCurrentPasswordAndChooseANewOne,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                         ),
@@ -156,8 +157,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         controller: _oldPasswordController,
                         obscureText: _obscureOldPassword,
                         decoration: InputDecoration(
-                          labelText: 'Current Password',
-                          hintText: 'Enter your current password',
+                          labelText: context.l10n.currentPassword,
+                          hintText: context.l10n.enterYourCurrentPassword,
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             icon: Icon(
@@ -175,10 +176,10 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your current password';
+                            return context.l10n.pleaseEnterYourCurrentPassword;
                           }
                           if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
+                            return context.l10n.passwordMustBeAtLeast8Characters;
                           }
                           return null;
                         },
@@ -190,8 +191,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         controller: _newPasswordController,
                         obscureText: _obscureNewPassword,
                         decoration: InputDecoration(
-                          labelText: 'New Password',
-                          hintText: 'Enter your new password',
+                          labelText: context.l10n.newPassword,
+                          hintText: context.l10n.enterYourNewPassword,
                           prefixIcon: const Icon(Icons.lock),
                           suffixIcon: IconButton(
                             icon: Icon(
@@ -209,13 +210,13 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter a new password';
+                            return context.l10n.pleaseEnterANewPassword;
                           }
                           if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
+                            return context.l10n.passwordMustBeAtLeast8Characters;
                           }
                           if (value == _oldPasswordController.text) {
-                            return 'New password must be different from current password';
+                            return context.l10n.newPasswordMustBeDifferentFromCurrentPassword;
                           }
                           return null;
                         },
@@ -227,8 +228,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         controller: _confirmPasswordController,
                         obscureText: _obscureConfirmPassword,
                         decoration: InputDecoration(
-                          labelText: 'Confirm New Password',
-                          hintText: 'Confirm your new password',
+                          labelText: context.l10n.confirmNewPassword,
+                          hintText: context.l10n.confirmYourNewPassword,
                           prefixIcon: const Icon(Icons.lock),
                           suffixIcon: IconButton(
                             icon: Icon(
@@ -246,10 +247,10 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please confirm your new password';
+                            return context.l10n.pleaseConfirmYourNewPassword;
                           }
                           if (value != _newPasswordController.text) {
-                            return 'Passwords do not match';
+                            return context.l10n.passwordsDoNotMatch;
                           }
                           return null;
                         },
@@ -276,8 +277,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                                   valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                                 ),
                               )
-                            : const Text(
-                                'Change Password',
+                            : Text(
+                                context.l10n.changePassword,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -300,14 +301,14 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              'Password Requirements:',
+                              context.l10n.passwordRequirements,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '• At least 8 characters long\n• Must be different from current password\n• Use a combination of letters, numbers, and symbols for better security',
+                              context.l10n.atLeast8CharactersLongMustBeDifferentFrom,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                               ),
@@ -330,19 +331,19 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
               const Icon(Icons.error_outline, size: 64, color: Colors.red),
               const SizedBox(height: 16),
               Text(
-                'Error loading user data',
+                context.l10n.errorLoadingUserData,
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
               Text(
-                'Unable to load user data. Please try again.',
+                context.l10n.unableToLoadUserDataPleaseTryAgain,
                 style: theme.textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => ref.invalidate(authProvider),
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),

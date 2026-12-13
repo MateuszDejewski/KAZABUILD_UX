@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/component_compatibility_provider.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 class AdminComponentCompatibilityTestPage extends ConsumerStatefulWidget {
   const AdminComponentCompatibilityTestPage({super.key});
@@ -46,7 +48,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testCreateCompatibility() async {
     if (_componentIdController.text.isEmpty || _compatibleComponentIdController.text.isEmpty) {
-      _showStatus('Please enter both Component IDs', Colors.red);
+      _showStatus(context.l10n.pleaseEnterBothComponentIDs, Colors.red);
       return;
     }
 
@@ -57,11 +59,11 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
         componentId: _componentIdController.text.trim(),
         compatibleComponentId: _compatibleComponentIdController.text.trim(),
       );
-      _showStatus('✅ Created successfully! ID: $id', Colors.green);
+      _showStatus(currentL10n.createdSuccessfullyId(id), Colors.green);
       _componentIdController.clear();
       _compatibleComponentIdController.clear();
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -69,7 +71,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testGetCompatibility() async {
     if (_compatibilityIdController.text.isEmpty) {
-      _showStatus('Please enter Compatibility ID', Colors.red);
+      _showStatus(context.l10n.pleaseEnterCompatibilityId, Colors.red);
       return;
     }
 
@@ -77,11 +79,11 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
     try {
       final compatibility = await ref.read(componentCompatibilityProvider(_compatibilityIdController.text.trim()).future);
       _showStatus(
-        '✅ Found: Component ${compatibility.componentId} ↔ ${compatibility.compatibleComponentId}',
+        currentL10n.foundComponent(compatibility.componentId, compatibility.compatibleComponentId),
         Colors.green,
       );
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -95,9 +97,9 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
         if (_searchQueryController.text.isNotEmpty) 'query': _searchQueryController.text.trim(),
       }).future);
       
-      _showStatus('✅ Found ${compatibilities.length} compatibilities', Colors.green);
+      _showStatus(currentL10n.foundCompatibilities(compatibilities.length), Colors.green);
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -105,16 +107,16 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testGetByComponentId() async {
     if (_componentIdController.text.isEmpty) {
-      _showStatus('Please enter Component ID', Colors.red);
+      _showStatus(context.l10n.pleaseEnterComponentId, Colors.red);
       return;
     }
 
     setState(() => _isLoading = true);
     try {
       final compatibleIds = await ref.read(compatibleComponentIdsProvider(_componentIdController.text.trim()).future);
-      _showStatus('✅ Found ${compatibleIds.length} compatible components', Colors.green);
+      _showStatus(currentL10n.foundCompatibleComponents(compatibleIds.length), Colors.green);
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -122,7 +124,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testCheckCompatibility() async {
     if (_componentIdController.text.isEmpty || _compatibleComponentIdController.text.isEmpty) {
-      _showStatus('Please enter both Component IDs', Colors.red);
+      _showStatus(context.l10n.pleaseEnterBothComponentIDs, Colors.red);
       return;
     }
 
@@ -134,11 +136,11 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
       }).future);
       
       _showStatus(
-        isCompatible ? '✅ Components ARE compatible' : '❌ Components are NOT compatible',
+        isCompatible ? currentL10n.componentsAreCompatible : currentL10n.componentsAreNotCompatible,
         isCompatible ? Colors.green : Colors.orange,
       );
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -146,7 +148,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testUpdateCompatibility() async {
     if (_compatibilityIdController.text.isEmpty) {
-      _showStatus('Please enter Compatibility ID', Colors.red);
+      _showStatus(context.l10n.pleaseEnterCompatibilityId, Colors.red);
       return;
     }
 
@@ -157,10 +159,10 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
         _compatibilityIdController.text.trim(),
         note: _noteController.text.trim().isEmpty ? null : _noteController.text.trim(),
       );
-      _showStatus('✅ Updated successfully!', Colors.green);
+      _showStatus(currentL10n.updatedSuccessfully, Colors.green);
       _noteController.clear();
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -168,7 +170,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
 
   Future<void> _testDeleteCompatibility() async {
     if (_compatibilityIdController.text.isEmpty) {
-      _showStatus('Please enter Compatibility ID', Colors.red);
+      _showStatus(context.l10n.pleaseEnterCompatibilityId, Colors.red);
       return;
     }
 
@@ -176,10 +178,10 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
     try {
       final service = ref.read(componentCompatibilityServiceProvider);
       await service.deleteComponentCompatibility(_compatibilityIdController.text.trim());
-      _showStatus('✅ Deleted successfully!', Colors.green);
+      _showStatus(currentL10n.deletedSuccessfully, Colors.green);
       _compatibilityIdController.clear();
     } catch (e) {
-      _showStatus('❌ Error: $e', Colors.red);
+      _showStatus(currentL10n.error2(getUserFriendlyError(e)), Colors.red);
     } finally {
       setState(() => _isLoading = false);
     }
@@ -200,14 +202,14 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Component Compatibility API Test',
+                    context.l10n.componentCompatibilityApiTest,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Test all ComponentCompatibility API endpoints',
+                    context.l10n.testAllComponentCompatibilityApiEndpoints,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.grey,
                     ),
@@ -241,27 +243,27 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // CREATE Section
                   _buildSection(
                     theme,
-                    '1. CREATE Compatibility (Admin Only)',
+                    context.l10n.step1CreateCompatibilityAdminOnly,
                     [
                       TextField(
                         controller: _componentIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Component ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.componentId,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _compatibleComponentIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Compatible Component ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.compatibleComponentId,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testCreateCompatibility,
-                        child: const Text('Create Compatibility'),
+                        child: Text(context.l10n.createCompatibility),
                       ),
                     ],
                   ),
@@ -271,19 +273,19 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // GET Single Section
                   _buildSection(
                     theme,
-                    '2. GET Single Compatibility',
+                    context.l10n.step2GetSingleCompatibility,
                     [
                       TextField(
                         controller: _compatibilityIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Compatibility ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.compatibilityId,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testGetCompatibility,
-                        child: const Text('Get Compatibility'),
+                        child: Text(context.l10n.getCompatibility),
                       ),
                     ],
                   ),
@@ -293,19 +295,19 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // GET All Section
                   _buildSection(
                     theme,
-                    '3. GET All Compatibilities',
+                    context.l10n.step3GetAllCompatibilities,
                     [
                       TextField(
                         controller: _searchQueryController,
-                        decoration: const InputDecoration(
-                          labelText: 'Search Query (Optional)',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.searchQueryOptional,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testGetAllCompatibilities,
-                        child: const Text('Get All Compatibilities'),
+                        child: Text(context.l10n.getAllCompatibilities),
                       ),
                     ],
                   ),
@@ -315,19 +317,19 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // GET Compatible Components Section
                   _buildSection(
                     theme,
-                    '4. GET Compatible Components for Component',
+                    context.l10n.step4GetCompatibleComponentsForComponent,
                     [
                       TextField(
                         controller: _componentIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Component ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.componentId,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testGetByComponentId,
-                        child: const Text('Get Compatible Components'),
+                        child: Text(context.l10n.getCompatibleComponents),
                       ),
                     ],
                   ),
@@ -337,27 +339,27 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // CHECK Compatibility Section
                   _buildSection(
                     theme,
-                    '5. CHECK if Components are Compatible',
+                    context.l10n.step5CheckIfComponentsAreCompatible,
                     [
                       TextField(
                         controller: _componentIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Component ID 1',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.componentId1,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _compatibleComponentIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Component ID 2',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.componentId2,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testCheckCompatibility,
-                        child: const Text('Check Compatibility'),
+                        child: Text(context.l10n.checkCompatibility),
                       ),
                     ],
                   ),
@@ -367,20 +369,20 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // UPDATE Section
                   _buildSection(
                     theme,
-                    '6. UPDATE Compatibility Note (Admin Only)',
+                    context.l10n.step6UpdateCompatibilityNoteAdminOnly,
                     [
                       TextField(
                         controller: _compatibilityIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Compatibility ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.compatibilityId,
                           border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
                       TextField(
                         controller: _noteController,
-                        decoration: const InputDecoration(
-                          labelText: 'Note (Optional)',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.noteOptional,
                           border: OutlineInputBorder(),
                         ),
                         maxLines: 3,
@@ -388,7 +390,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _testUpdateCompatibility,
-                        child: const Text('Update Compatibility'),
+                        child: Text(context.l10n.updateCompatibility),
                       ),
                     ],
                   ),
@@ -398,12 +400,12 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                   // DELETE Section
                   _buildSection(
                     theme,
-                    '7. DELETE Compatibility (Admin Only)',
+                    context.l10n.step7DeleteCompatibilityAdminOnly,
                     [
                       TextField(
                         controller: _compatibilityIdController,
-                        decoration: const InputDecoration(
-                          labelText: 'Compatibility ID',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.compatibilityId,
                           border: OutlineInputBorder(),
                         ),
                       ),
@@ -414,7 +416,7 @@ class _AdminComponentCompatibilityTestPageState extends ConsumerState<AdminCompo
                           backgroundColor: Colors.red,
                           foregroundColor: Colors.white,
                         ),
-                        child: const Text('Delete Compatibility'),
+                        child: Text(context.l10n.deleteCompatibility),
                       ),
                     ],
                   ),

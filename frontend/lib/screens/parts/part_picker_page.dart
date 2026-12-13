@@ -32,6 +32,7 @@ import 'package:frontend/screens/builder/build_now_page.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 part 'Parts_filter.dart';
 
@@ -170,7 +171,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
         Map<String, dynamic>.from(ref.read(activeFiltersProvider(widget.componentType)));
     
     // Remove client-side only filters
-    activeFilters.remove('Compatibility');
+    activeFilters.remove(context.l10n.compatibilitySection);
 
     final query = _searchController.text.trim();
     if (query.isNotEmpty) {
@@ -360,7 +361,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                         rows: allKeys.map((key) {
                           return DataRow(
                             cells: [
-                              DataCell(Text(key)),
+                              DataCell(Text(context.l10n.label(key))),
                               ...List.generate(components.length, (index) {
                                 String value;
                                 switch (key) {
@@ -374,13 +375,11 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                                     final price = components[index].lowestPrice;
                                     value = price != null
                                         ? 'zł${price.toStringAsFixed(2)}'
-                                        : 'N/A';
+                                        : context.l10n.nA;
                                     break;
                                   case 'Type':
-                                    value = components[index]
-                                        .type
-                                        .name
-                                        .toUpperCase();
+                                    value = context.l10n
+                                        .label(components[index].type.name);
                                     break;
                                   default:
                                     value = specsList[index][key] ?? '-';
@@ -419,8 +418,8 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                                         ),
                                       ),
                                       icon: const Icon(Icons.add, size: 18),
-                                      label: const Text(
-                                        'Add',
+                                      label: Text(
+                                        context.l10n.add,
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold),
                                       ),
@@ -498,7 +497,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
       case ComponentType.psu:
         final psu = component as PowerSupplyComponent;
         specs['Wattage'] = '${psu.powerOutput.toStringAsFixed(0)}W';
-        specs['Efficiency'] = psu.efficiencyRating ?? 'N/A';
+        specs['Efficiency'] = psu.efficiencyRating ?? context.l10n.nA;
         specs['Modularity'] = psu.modularityType;
         break;
       case ComponentType.pcCase:
@@ -509,7 +508,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
         break;
       case ComponentType.cooler:
         final cooler = component as CoolerComponent;
-        specs['Type'] = cooler.isWaterCooled ? 'Water' : 'Air';
+        specs['Type'] = cooler.isWaterCooled ? context.l10n.water : context.l10n.air;
         specs['Height'] = '${cooler.height.toStringAsFixed(0)} mm';
         specs['Fan Qty'] = cooler.fanQuantity.toString();
         break;
@@ -663,7 +662,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                                   if (mounted) {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
-                                        content: Text('Component not found'),
+                                        content: Text(currentL10n.componentNotFound),
                                         backgroundColor: Colors.red,
                                       ),
                                     );
@@ -749,7 +748,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'Failed to load components',
+                                  context.l10n.failedToLoadComponents,
                                   style:
                                       Theme.of(context).textTheme.titleMedium,
                                 ),
@@ -762,7 +761,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                                 const SizedBox(height: 16),
                                 FilledButton(
                                   onPressed: () => pagingNotifier.refresh(),
-                                  child: const Text('Retry'),
+                                  child: Text(context.l10n.retry),
                                 ),
                               ],
                             ),
@@ -926,15 +925,15 @@ class _BuildSummary extends StatelessWidget {
       child: Column(
         // Each piece of information is displayed in a `_SummaryRow`.
         children: [
-          _SummaryRow(label: 'Parts:', value: '$partCount/12'),
+          _SummaryRow(label: context.l10n.parts4, value: '$partCount/12'),
           const SizedBox(height: 8),
           _SummaryRow(
-            label: 'Total Price:',
+            label: context.l10n.totalPrice2,
             value: 'zł${totalPrice.toStringAsFixed(2)}',
             valueColor: const Color(0xFF00E5FF),
           ),
           const SizedBox(height: 8),
-          _SummaryRow(label: 'Est. Wattage:', value: '${estimatedWattage}W'),
+          _SummaryRow(label: context.l10n.estWattage, value: '${estimatedWattage}W'),
         ],
       ),
     );
@@ -1056,7 +1055,7 @@ class _ProductList extends ConsumerWidget {
                         child: Center(
                           child: isLoading
                               ? const SizedBox.shrink()
-                              : const Text("No products match your criteria."),
+                              : Text(context.l10n.noProductsMatchYourCriteria),
                         ),
                       ),
                     ],
@@ -1322,9 +1321,9 @@ class _DataSourceWatermark extends StatelessWidget {
           const SizedBox(width: 6),
           Flexible(
             child: Text(
-              'Component data is sourced from buildcores open db '
-              '(e.g., component schema at '
-              'https://github.com/buildcores/buildcores-open-db/).',
+              context.l10n.componentDataSource(
+                'https://github.com/buildcores/buildcores-open-db/',
+              ),
               style: textStyle,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -1339,21 +1338,19 @@ class _DataSourceWatermark extends StatelessWidget {
 /// The top bar of the product list, containing a title, search bar, and action buttons.
 class _TopBar extends StatelessWidget {
   String _searchHint(BuildContext context) {
-    if (componentType == ComponentType.cpu) {
-      return AppLocalizations.of(context)!.searchProcessors;
-    }
-    const names = {
-      ComponentType.gpu: 'graphics cards',
-      ComponentType.motherboard: 'motherboards',
-      ComponentType.ram: 'memory',
-      ComponentType.storage: 'storage',
-      ComponentType.psu: 'power supplies',
-      ComponentType.cooler: 'coolers',
-      ComponentType.caseFan: 'case fans',
-      ComponentType.pcCase: 'cases',
-      ComponentType.monitor: 'monitors',
+    final l10n = context.l10n;
+    return switch (componentType) {
+      ComponentType.cpu => l10n.searchProcessors,
+      ComponentType.gpu => l10n.searchGraphicsCards,
+      ComponentType.motherboard => l10n.searchMotherboards,
+      ComponentType.ram => l10n.searchMemory,
+      ComponentType.storage => l10n.searchStorage,
+      ComponentType.psu => l10n.searchPowerSupplies,
+      ComponentType.cooler => l10n.searchCoolers,
+      ComponentType.caseFan => l10n.searchCaseFans,
+      ComponentType.pcCase => l10n.searchCases,
+      ComponentType.monitor => l10n.searchMonitors,
     };
-    return 'Search ${names[componentType] ?? 'parts'}...';
   }
 
   final TextEditingController searchController;
@@ -1609,7 +1606,7 @@ class _ProductListHeader extends StatelessWidget {
         children: [
           ...List.generate(headers.length, (index) {
             final header = Text(
-              headers[index],
+              context.l10n.label(headers[index]),
               style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
               textAlign:
                   headers[index] == 'Price' ? TextAlign.end : TextAlign.start,
@@ -1723,8 +1720,8 @@ abstract class _ProductRow extends ConsumerWidget {
                 isSelectedForCompare ? Icons.check : Icons.compare_arrows,
                 size: 18,
               ),
-              label: const Text(
-                'Compare',
+              label: Text(
+                context.l10n.compare,
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
@@ -1757,7 +1754,7 @@ abstract class _ProductRow extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             ),
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Add', style: TextStyle(fontWeight: FontWeight.bold)),
+            label: Text(context.l10n.add, style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ),
       ],
@@ -2080,7 +2077,7 @@ class _PsuProductRow extends _ProductRow {
     return [
       buildNameCell(context, ref, flex: 7),
       buildTextCell('${p.powerOutput.toInt()}W', flex: 2),
-      buildTextCell(p.efficiencyRating ?? 'N/A', flex: 3),
+      buildTextCell(p.efficiencyRating ?? context.l10n.nA, flex: 3),
       buildTextCell(p.modularityType, flex: 3),
       buildPriceCell(context, ref, flex: 2),
     ];
@@ -2179,16 +2176,16 @@ class _CoolerProductRow extends _ProductRow {
     final p = product as CoolerComponent;
     return [
       buildNameCell(context, ref, flex: 6),
-      buildTextCell(p.isWaterCooled ? 'Water' : 'Air', flex: 2),
+      buildTextCell(p.isWaterCooled ? context.l10n.water : context.l10n.air, flex: 2),
       buildTextCell('${p.height.toStringAsFixed(0)}mm', flex: 1),
       buildTextCell(
         p.radiatorSize != null
             ? '${p.radiatorSize!.toStringAsFixed(0)}mm'
-            : 'N/A',
+            : context.l10n.nA,
         flex: 1,
       ),
       buildTextCell(
-        p.fanSize != null ? '${p.fanSize!.toStringAsFixed(0)}mm' : 'N/A',
+        p.fanSize != null ? '${p.fanSize!.toStringAsFixed(0)}mm' : context.l10n.nA,
         flex: 1,
       ),
       buildTextCell('${p.fanQuantity}', flex: 1),
@@ -2233,8 +2230,8 @@ class _CaseFanProductRow extends _ProductRow {
             : '${p.minNoiseLevel.toStringAsFixed(1)} dBA',
         flex: 1,
       ),
-      buildTextCell(p.pulseWidthModulation ? 'Yes' : 'No', flex: 1),
-      buildTextCell(p.ledType ?? 'None', flex: 1),
+      buildTextCell(p.pulseWidthModulation ? context.l10n.yes : context.l10n.no, flex: 1),
+      buildTextCell(p.ledType ?? context.l10n.none, flex: 1),
       buildPriceCell(context, ref, flex: 2),
     ];
   }
@@ -2484,7 +2481,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title,
+          currentL10n.label(title),
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
             color: theme.colorScheme.primary,
@@ -2500,7 +2497,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
                 SizedBox(
                   width: 180,
                   child: Text(
-                    entry.key,
+                    currentL10n.label(entry.key),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.grey.shade600,
                     ),
@@ -2538,15 +2535,15 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       if (cpu.efficiencyAmount != null)
         MapEntry('Efficiency Cores', cpu.efficiencyAmount.toString()),
       MapEntry('Total Threads', cpu.threadsAmount.toString()),
-      MapEntry('Includes Cooler', cpu.includesCooler ? 'Yes' : 'No'),
+      MapEntry('Includes Cooler', cpu.includesCooler ? currentL10n.yes : currentL10n.no),
       MapEntry('Lithography', cpu.lithography),
       MapEntry(
         'SMT Support',
-        cpu.supportsSimultaneousMultithreading ? 'Yes' : 'No',
+        cpu.supportsSimultaneousMultithreading ? currentL10n.yes : currentL10n.no,
       ),
       MapEntry('Memory Type', cpu.memoryType),
       MapEntry('Packaging', cpu.packagingType),
-      MapEntry('ECC Support', cpu.supportsECC ? 'Yes' : 'No'),
+      MapEntry('ECC Support', cpu.supportsECC ? currentL10n.yes : currentL10n.no),
       MapEntry('TDP', '${cpu.thermalDesignPower.toStringAsFixed(0)}W'),
       MapEntry('Integrated Graphics', cpu.graphics),
     ]);
@@ -2604,11 +2601,11 @@ class _ComponentSpecsDialog extends ConsumerWidget {
         'Memory Clock',
         '${gpu.effectiveMemoryClockSpeed.toStringAsFixed(0)} MHz',
       ),
-      MapEntry('Memory Bus Width', '${gpu.memoryBusWidth} bits'),
+      MapEntry('Memory Bus Width', currentL10n.bitWidth(gpu.memoryBusWidth)),
       MapEntry('Frame Sync', gpu.frameSync),
       MapEntry('Length', '${gpu.length.toStringAsFixed(0)} mm'),
       MapEntry('TDP', '${gpu.thermalDesignPower.toStringAsFixed(0)}W'),
-      MapEntry('Slot Width', '${gpu.caseExpansionSlotWidth} slots'),
+      MapEntry('Slot Width', currentL10n.slotCount(gpu.caseExpansionSlotWidth)),
       MapEntry('Total Slots', gpu.totalSlotAmount.toString()),
       MapEntry('Cooling Type', gpu.coolingType),
       if (gpu.release != null)
@@ -2675,17 +2672,17 @@ class _ComponentSpecsDialog extends ConsumerWidget {
         MapEntry('Thunderbolt Headers', mb.thunderboltHeaderAmount.toString()),
       if (mb.comPortHeaderAmount != null)
         MapEntry('COM Port Headers', mb.comPortHeaderAmount.toString()),
-      MapEntry('Power Button Header', mb.hasPowerButtonHeader ? 'Yes' : 'No'),
-      MapEntry('Reset Button Header', mb.hasResetButtonHeader ? 'Yes' : 'No'),
-      MapEntry('Power LED Header', mb.hasPowerLEDHeader ? 'Yes' : 'No'),
-      MapEntry('HDD LED Header', mb.hasHDDLEDHeader ? 'Yes' : 'No'),
+      MapEntry('Power Button Header', mb.hasPowerButtonHeader ? currentL10n.yes : currentL10n.no),
+      MapEntry('Reset Button Header', mb.hasResetButtonHeader ? currentL10n.yes : currentL10n.no),
+      MapEntry('Power LED Header', mb.hasPowerLEDHeader ? currentL10n.yes : currentL10n.no),
+      MapEntry('HDD LED Header', mb.hasHDDLEDHeader ? currentL10n.yes : currentL10n.no),
     ]);
 
     final featuresSpecs = <MapEntry<String, String>>[
-      MapEntry('ECC Support', mb.hasECCSupport ? 'Yes' : 'No'),
-      MapEntry('RAID Support', mb.hasRAIDSupport ? 'Yes' : 'No'),
-      MapEntry('BIOS Flashback', mb.hasFlashback ? 'Yes' : 'No'),
-      MapEntry('Clear CMOS', mb.hasCMOS ? 'Yes' : 'No'),
+      MapEntry('ECC Support', mb.hasECCSupport ? currentL10n.yes : currentL10n.no),
+      MapEntry('RAID Support', mb.hasRAIDSupport ? currentL10n.yes : currentL10n.no),
+      MapEntry('BIOS Flashback', mb.hasFlashback ? currentL10n.yes : currentL10n.no),
+      MapEntry('Clear CMOS', mb.hasCMOS ? currentL10n.yes : currentL10n.no),
       if (mb.release != null)
         MapEntry('Release Date', mb.release!.toString().split(' ')[0]),
       if (component.lowestPrice != null)
@@ -2724,8 +2721,8 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       ),
       MapEntry('ECC', ram.ecc.toString()),
       MapEntry('Registered Type', ram.registeredType),
-      MapEntry('Heat Spreader', ram.haveHeatSpreader ? 'Yes' : 'No'),
-      MapEntry('RGB', ram.haveRGB ? 'Yes' : 'No'),
+      MapEntry('Heat Spreader', ram.haveHeatSpreader ? currentL10n.yes : currentL10n.no),
+      MapEntry('RGB', ram.haveRGB ? currentL10n.yes : currentL10n.no),
       MapEntry('Height', '${ram.height.toStringAsFixed(0)} mm'),
       MapEntry('Voltage', '${ram.voltage.toStringAsFixed(2)}V'),
       if (ram.release != null)
@@ -2751,7 +2748,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       MapEntry('Type', storage.driveType),
       MapEntry('Form Factor', storage.formFactor),
       MapEntry('Interface', storage.interface),
-      MapEntry('NVMe', storage.hasNVMe ? 'Yes' : 'No'),
+      MapEntry('NVMe', storage.hasNVMe ? currentL10n.yes : currentL10n.no),
       if (storage.release != null)
         MapEntry('Release Date', storage.release!.toString().split(' ')[0]),
       if (component.lowestPrice != null)
@@ -2776,7 +2773,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
         MapEntry('Efficiency Rating', psu.efficiencyRating!),
       MapEntry('Modularity', psu.modularityType),
       MapEntry('Length', '${psu.length.toStringAsFixed(0)} mm'),
-      MapEntry('Fanless Mode', psu.isFanless ? 'Yes' : 'No'),
+      MapEntry('Fanless Mode', psu.isFanless ? currentL10n.yes : currentL10n.no),
       if (psu.release != null)
         MapEntry('Release Date', psu.release!.toString().split(' ')[0]),
       if (component.lowestPrice != null)
@@ -2800,7 +2797,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       MapEntry('Form Factor', case_.formFactor),
       MapEntry(
         'Power Supply Shrouded',
-        case_.powerSupplyShrouded ? 'Yes' : 'No',
+        case_.powerSupplyShrouded ? currentL10n.yes : currentL10n.no,
       ),
       if (case_.powerSupplyAmount != null)
         MapEntry(
@@ -2809,13 +2806,13 @@ class _ComponentSpecsDialog extends ConsumerWidget {
         ),
       MapEntry(
         'Transparent Side Panel',
-        case_.hasTransparentSidePanel ? 'Yes' : 'No',
+        case_.hasTransparentSidePanel ? currentL10n.yes : currentL10n.no,
       ),
       if (case_.sidePanelType != null)
         MapEntry('Side Panel Type', case_.sidePanelType!),
       MapEntry(
         'Rear Connecting MB Support',
-        case_.supportsRearConnectingMotherboard ? 'Yes' : 'No',
+        case_.supportsRearConnectingMotherboard ? currentL10n.yes : currentL10n.no,
       ),
     ]);
 
@@ -2862,7 +2859,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
     final specs = <MapEntry<String, String>>[];
 
     specs.addAll([
-      MapEntry('Type', cooler.isWaterCooled ? 'Water Cooled' : 'Air Cooled'),
+      MapEntry('Type', cooler.isWaterCooled ? currentL10n.waterCooled : currentL10n.airCooled),
       MapEntry('Height', '${cooler.height.toStringAsFixed(0)} mm'),
       if (cooler.radiatorSize != null)
         MapEntry(
@@ -2892,7 +2889,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
           'Max Noise',
           '${cooler.maxNoiseLevel!.toStringAsFixed(1)} dBA',
         ),
-      MapEntry('Fanless Operation', cooler.canOperateFanless ? 'Yes' : 'No'),
+      MapEntry('Fanless Operation', cooler.canOperateFanless ? currentL10n.yes : currentL10n.no),
       if (cooler.release != null)
         MapEntry('Release Date', cooler.release!.toString().split(' ')[0]),
       if (component.lowestPrice != null)
@@ -2919,9 +2916,9 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       MapEntry('Min Noise', '${fan.minNoiseLevel.toStringAsFixed(1)} dBA'),
       if (fan.maxNoiseLevel != null)
         MapEntry('Max Noise', '${fan.maxNoiseLevel!.toStringAsFixed(1)} dBA'),
-      MapEntry('PWM', fan.pulseWidthModulation ? 'Yes' : 'No'),
-      MapEntry('LED Type', fan.ledType ?? 'None'),
-      MapEntry('Connector Type', fan.connectorType ?? 'N/A'),
+      MapEntry('PWM', fan.pulseWidthModulation ? currentL10n.yes : currentL10n.no),
+      MapEntry('LED Type', fan.ledType ?? currentL10n.none),
+      MapEntry('Connector Type', fan.connectorType ?? currentL10n.nA),
       MapEntry('Controller Type', fan.controllerType),
       MapEntry(
         'Static Pressure',
@@ -2958,7 +2955,7 @@ class _ComponentSpecsDialog extends ConsumerWidget {
       if (monitor.maxBrightness != null)
         MapEntry(
           'Max Brightness',
-          '${monitor.maxBrightness!.toStringAsFixed(0)} nits',
+          currentL10n.nitsValue(monitor.maxBrightness!.toStringAsFixed(0)),
         ),
       if (monitor.highDynamicRangeType != null)
         MapEntry('HDR', monitor.highDynamicRangeType!),
@@ -3014,16 +3011,16 @@ class _ComponentSpecsDialog extends ConsumerWidget {
 // Helper for display name
 String _getComponentTypeDisplay(ComponentType type) {
   switch (type) {
-    case ComponentType.cpu: return 'Desktop Processor';
-    case ComponentType.gpu: return 'Graphics Card';
-    case ComponentType.motherboard: return 'Motherboard';
-    case ComponentType.ram: return 'Memory';
-    case ComponentType.storage: return 'Storage';
-    case ComponentType.psu: return 'Power Supply';
-    case ComponentType.pcCase: return 'Case';
-    case ComponentType.cooler: return 'CPU Cooler';
-    case ComponentType.caseFan: return 'Case Fan';
-    case ComponentType.monitor: return 'Monitor';
+    case ComponentType.cpu: return currentL10n.desktopProcessor;
+    case ComponentType.gpu: return currentL10n.graphicsCard;
+    case ComponentType.motherboard: return currentL10n.motherboard;
+    case ComponentType.ram: return currentL10n.memory;
+    case ComponentType.storage: return currentL10n.storage;
+    case ComponentType.psu: return currentL10n.powerSupply;
+    case ComponentType.pcCase: return currentL10n.pcCase;
+    case ComponentType.cooler: return currentL10n.cpuCooler;
+    case ComponentType.caseFan: return currentL10n.caseFan;
+    case ComponentType.monitor: return currentL10n.monitor;
   }
 }
 
@@ -3070,7 +3067,7 @@ Map<String, String> buildComparisonMetrics(BaseComponent component) {
     case ComponentType.psu:
       final psu = component as PowerSupplyComponent;
       specs['Wattage'] = '${psu.powerOutput.toStringAsFixed(0)}W';
-      specs['Efficiency'] = psu.efficiencyRating ?? 'N/A';
+      specs['Efficiency'] = psu.efficiencyRating ?? currentL10n.nA;
       specs['Modularity'] = psu.modularityType;
       break;
     case ComponentType.pcCase:
@@ -3081,7 +3078,7 @@ Map<String, String> buildComparisonMetrics(BaseComponent component) {
       break;
     case ComponentType.cooler:
       final cooler = component as CoolerComponent;
-      specs['Type'] = cooler.isWaterCooled ? 'Water' : 'Air';
+      specs['Type'] = cooler.isWaterCooled ? currentL10n.water : currentL10n.air;
       specs['Height'] = '${cooler.height.toStringAsFixed(0)} mm';
       specs['Fan Qty'] = cooler.fanQuantity.toString();
       break;
@@ -3262,7 +3259,7 @@ class _MobileProductCard extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                       ),
                       icon: const Icon(Icons.add, size: 18),
-                      label: const Text('Add', style: TextStyle(fontWeight: FontWeight.bold)),
+                      label: Text(context.l10n.add, style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -3298,7 +3295,7 @@ class _MobileProductCard extends ConsumerWidget {
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                  Text(label, style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                  Text(currentL10n.label(label), style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                   const SizedBox(height: 2),
                   Text(value, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
@@ -3312,7 +3309,7 @@ class _MobileProductCard extends ConsumerWidget {
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                  Text('Rating', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                  Text(currentL10n.rating, style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
                   const SizedBox(height: 2),
                   _RatingStars(rating: rating),
               ],

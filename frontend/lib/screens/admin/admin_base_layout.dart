@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/auth_provider.dart';
 import '../../utils/user_image_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminBaseLayout extends ConsumerStatefulWidget {
   final Widget child;
@@ -37,21 +38,21 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
     final isAdmin = user?.userRole.isAdministrator ?? false;
 
     final items = [
-      NavigationItem(icon: Icons.dashboard, label: 'Dashboard', route: '/admin'),
-      NavigationItem(icon: Icons.people, label: 'Users', route: '/admin/users'),
+      NavigationItem(icon: Icons.dashboard, label: currentL10n.dashboard, route: '/admin'),
+      NavigationItem(icon: Icons.people, label: currentL10n.users, route: '/admin/users'),
       NavigationItem(
         icon: Icons.computer,
-        label: 'Builds',
+        label: currentL10n.builds,
         route: '/admin/builds',
       ),
       NavigationItem(
         icon: Icons.star,
-        label: 'Featured Builds',
+        label: currentL10n.featuredBuilds,
         route: '/admin/featured-builds',
       ),
-      NavigationItem(icon: Icons.forum, label: 'Forums', route: '/admin/forums'),
-      NavigationItem(icon: Icons.book, label: 'Guides', route: '/admin/guides'),
-      NavigationItem(icon: Icons.quiz, label: 'Quiz', route: '/admin/quiz'),
+      NavigationItem(icon: Icons.forum, label: currentL10n.forums, route: '/admin/forums'),
+      NavigationItem(icon: Icons.book, label: currentL10n.guides, route: '/admin/guides'),
+      NavigationItem(icon: Icons.quiz, label: currentL10n.quiz, route: '/admin/quiz'),
     ];
 
     // Admin-only items
@@ -59,18 +60,18 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
       items.addAll([
         NavigationItem(
           icon: Icons.shopping_cart,
-          label: 'Parts',
+          label: currentL10n.parts,
           route: '/admin/parts',
         ),
-        NavigationItem(icon: Icons.label, label: 'Tags', route: '/admin/tags'),
+        NavigationItem(icon: Icons.label, label: currentL10n.tags2, route: '/admin/tags'),
         NavigationItem(
           icon: Icons.notifications,
-          label: 'Notifications',
+          label: currentL10n.notifications,
           route: '/admin/notifications',
         ),
         NavigationItem(
           icon: Icons.settings,
-          label: 'Settings',
+          label: currentL10n.settings,
           route: '/admin/settings',
         ),
       ]);
@@ -182,7 +183,7 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
               context.go('/home');
             },
             icon: const Icon(Icons.logout, size: 18),
-            label: const Text('Back to Site'),
+            label: Text(context.l10n.backToSite),
             style: ElevatedButton.styleFrom(
               backgroundColor: isDark
                   ? AppColorsDark.buttonBlue
@@ -290,7 +291,7 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
                       context.go('/home');
                     },
                     icon: const Icon(Icons.logout),
-                    tooltip: 'Back to Site',
+                    tooltip: context.l10n.backToSite,
                   )
                 : SizedBox(
                     width: double.infinity,
@@ -299,7 +300,7 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
                         context.go('/home');
                       },
                       icon: const Icon(Icons.logout, size: 18),
-                      label: const Text('Back to Site'),
+                      label: Text(context.l10n.backToSite),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: isDark
                             ? AppColorsDark.buttonBlue
@@ -451,8 +452,8 @@ class _AdminBaseLayoutState extends ConsumerState<AdminBaseLayout> {
     final user = authState.valueOrNull;
 
     if (user == null) {
-      return const Text(
-        'Admin',
+      return Text(
+        context.l10n.admin,
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       );
     }

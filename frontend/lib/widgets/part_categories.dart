@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:frontend/models/build_provider.dart';
 import 'package:frontend/models/explore_build_model.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the part categories section.
 class PartCategoriesSection extends ConsumerWidget {
@@ -29,8 +30,8 @@ class PartCategoriesSection extends ConsumerWidget {
     return buildsAsync.when(
       data: (builds) {
         if (builds.isEmpty) {
-          return const SizedBox(
-              height: 424, child: Center(child: Text("No builds to display.")));
+          return SizedBox(
+              height: 424, child: Center(child: Text(context.l10n.noBuildsToDisplay)));
         }
 
         // Sort builds by average rating in descending order and take the top 5.
@@ -163,7 +164,7 @@ class _LargePartCard extends StatelessWidget {
       build: buildData,
       // Reduce height on mobile so it doesn't take up the whole screen
       height: isMobile ? 340 : 424, 
-      badgeText: "FEATURED",
+      badgeText: context.l10n.featured,
       isLarge: true,
     );
   }
@@ -181,7 +182,7 @@ class _SmallPartCard extends StatelessWidget {
       build: buildData,
       // Slightly shorter on mobile for density
       height: isMobile ? 180 : 200, 
-      badgeText: "POPULAR",
+      badgeText: context.l10n.popular2,
       isLarge: false,
     );
   }
@@ -384,7 +385,7 @@ class _ModernPartCardState extends State<_ModernPartCard> with SingleTickerProvi
                           child: Row(
                             children: [
                               Text(
-                                "View Build",
+                                context.l10n.viewBuild,
                                 style: TextStyle(
                                   color: theme.colorScheme.primary,
                                   fontWeight: FontWeight.w600,

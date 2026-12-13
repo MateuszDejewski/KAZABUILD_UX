@@ -15,6 +15,7 @@ import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:flutter/foundation.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A page that allows editing a build's details.
 class EditBuildPage extends ConsumerStatefulWidget {
@@ -82,7 +83,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Unauthorized',
+                            context.l10n.unauthorized,
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: theme.colorScheme.error,
                             ),
@@ -90,14 +91,14 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                           const SizedBox(height: 8),
                           Text(
                             isAdmin || isModerator
-                                ? 'Unable to load build information.'
-                                : 'You can only edit your own builds.',
+                                ? context.l10n.unableToLoadBuildInformation
+                                : context.l10n.youCanOnlyEditYourOwnBuilds,
                             style: theme.textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 24),
                           ElevatedButton(
                             onPressed: () => context.go('/build/${widget.buildId}'),
-                            child: const Text('Go Back'),
+                            child: Text(context.l10n.goBack),
                           ),
                         ],
                       ),
@@ -131,7 +132,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'Edit Build',
+                                context.l10n.editBuild,
                                 style: theme.textTheme.headlineMedium?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -143,8 +144,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                           TextField(
                             controller: _nameController,
                             decoration: InputDecoration(
-                              labelText: 'Build Name',
-                              hintText: 'Enter build name',
+                              labelText: context.l10n.buildName,
+                              hintText: context.l10n.enterBuildName2,
                               border: const OutlineInputBorder(),
                               prefixIcon: const Icon(Icons.title),
                             ),
@@ -155,8 +156,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                           TextField(
                             controller: _descriptionController,
                             decoration: InputDecoration(
-                              labelText: 'Description',
-                              hintText: 'Enter description',
+                              labelText: context.l10n.description2,
+                              hintText: context.l10n.enterDescription,
                               border: const OutlineInputBorder(),
                               prefixIcon: const Icon(Icons.description),
                               alignLabelWithHint: true,
@@ -169,18 +170,18 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                           DropdownButtonFormField<String>(
                             value: _selectedStatus,
                             decoration: InputDecoration(
-                              labelText: 'Status',
+                              labelText: context.l10n.status,
                               border: const OutlineInputBorder(),
                               prefixIcon: const Icon(Icons.info_outline),
                             ),
-                            items: const [
+                            items: [
                               DropdownMenuItem(
                                 value: 'DRAFT',
-                                child: Text('Draft'),
+                                child: Text(context.l10n.draft),
                               ),
                               DropdownMenuItem(
                                 value: 'PUBLISHED',
-                                child: Text('Published'),
+                                child: Text(context.l10n.statusPublished),
                               ),
                             ],
                             onChanged: (value) {
@@ -201,7 +202,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                                 onPressed: _isSaving
                                     ? null
                                     : () => context.go('/build/${widget.buildId}'),
-                                child: const Text('Cancel'),
+                                child: Text(context.l10n.cancel),
                               ),
                               const SizedBox(width: 16),
                               ElevatedButton.icon(
@@ -213,7 +214,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                                         child: CircularProgressIndicator(strokeWidth: 2),
                                       )
                                     : const Icon(Icons.save),
-                                label: const Text('Save'),
+                                label: Text(context.l10n.save),
                               ),
                             ],
                           ),
@@ -237,7 +238,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Error loading build',
+                        context.l10n.errorLoadingBuild,
                         style: theme.textTheme.headlineSmall?.copyWith(
                           color: theme.colorScheme.error,
                         ),
@@ -251,7 +252,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                       const SizedBox(height: 24),
                       ElevatedButton(
                         onPressed: () => context.go('/build/${widget.buildId}'),
-                        child: const Text('Go Back'),
+                        child: Text(context.l10n.goBack),
                       ),
                     ],
                   ),
@@ -268,7 +269,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
     if (_nameController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Build name is required'),
+          content: Text(context.l10n.buildNameIsRequired),
         ),
       );
       return;
@@ -277,7 +278,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
     if (_nameController.text.trim().length < 3) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Build name must be at least 3 characters'),
+          content: Text(context.l10n.buildNameMustBeAtLeast3Characters),
         ),
       );
       return;
@@ -321,8 +322,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Successfully saved'),
+          SnackBar(
+            content: Text(currentL10n.successfullySaved),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
@@ -337,7 +338,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to update build: ${getUserFriendlyError(e)}'),
+            content: Text(currentL10n.failedToUpdateBuild(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
           ),
         );
@@ -379,7 +380,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Components',
+              context.l10n.components,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -387,7 +388,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
             ElevatedButton.icon(
               onPressed: () => _showAddComponentDialog(context, ref, theme, build),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add Component'),
+              label: Text(context.l10n.addComponent),
             ),
           ],
         ),
@@ -404,7 +405,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
             ),
             child: Center(
               child: Text(
-                'No components added yet. Click "Add Component" to add components to your build.',
+                context.l10n.noComponentsAddedYetClickAddComponentToAdd,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
@@ -484,7 +485,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
             onPressed: buildComponentId != null
                 ? () => _removeComponent(context, ref, buildComponentId)
                 : null,
-            tooltip: 'Remove component',
+            tooltip: context.l10n.removeComponent,
           ),
         ],
       ),
@@ -521,7 +522,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
     final componentType = await showDialog<ComponentType>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Select Component Type'),
+        title: Text(context.l10n.selectComponentType),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -550,8 +551,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
               if (selected.id.isEmpty) {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Selected component has no ID. Try another.'),
+                    SnackBar(
+                      content: Text(context.l10n.selectedComponentHasNoIdTryAnother),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -569,8 +570,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Component added successfully'),
+                    SnackBar(
+                      content: Text(currentL10n.componentAddedSuccessfully),
                       backgroundColor: Colors.green,
                     ),
                   );
@@ -579,7 +580,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Failed to add component: ${getUserFriendlyError(e)}'),
+                      content: Text(currentL10n.failedToAddComponent(getUserFriendlyError(e))),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -625,17 +626,17 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove Component'),
-        content: const Text('Are you sure you want to remove this component from the build?'),
+        title: Text(context.l10n.removeComponent2),
+        content: Text(context.l10n.areYouSureYouWantToRemoveThisComponent),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Remove'),
+            child: Text(context.l10n.remove),
           ),
         ],
       ),
@@ -652,8 +653,8 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Component removed successfully'),
+            SnackBar(
+              content: Text(currentL10n.componentRemovedSuccessfully),
               backgroundColor: Colors.green,
             ),
           );
@@ -662,7 +663,7 @@ class _EditBuildPageState extends ConsumerState<EditBuildPage> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to remove component: ${getUserFriendlyError(e)}'),
+              content: Text(currentL10n.failedToRemoveComponent(getUserFriendlyError(e))),
               backgroundColor: Colors.red,
             ),
           );

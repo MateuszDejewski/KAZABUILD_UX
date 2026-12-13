@@ -13,6 +13,7 @@ import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the notifications page.
 class NotificationsPage extends ConsumerStatefulWidget {
@@ -67,8 +68,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         if (user == null) {
           return Scaffold(
             key: _scaffoldKey,
-            body: const Center(
-              child: Text('Please log in to view your notifications.'),
+            body: Center(
+              child: Text(context.l10n.pleaseLogInToViewYourNotifications),
             ),
           );
         }
@@ -187,7 +188,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Error loading notifications: $error',
+                          context.l10n.errorLoadingNotifications(getUserFriendlyError(error)),
                           style: TextStyle(color: theme.colorScheme.error),
                           textAlign: TextAlign.center,
                         ),
@@ -196,7 +197,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                           onPressed: () {
                             ref.invalidate(notificationsProvider(notificationsParams));
                           },
-                          child: const Text('Retry'),
+                          child: Text(context.l10n.retry),
                         ),
                       ],
                     ),
@@ -244,8 +245,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
             const SizedBox(height: 16),
             Text(
               _searchQuery.isEmpty
-                  ? 'No notifications yet'
-                  : 'No notifications match your search',
+                  ? context.l10n.noNotificationsYet
+                  : context.l10n.noNotificationsMatchYourSearch,
               style: theme.textTheme.titleLarge?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
               ),
@@ -273,7 +274,9 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
 
   Widget _buildNotificationCard(BuildContext context, AppNotification notification) {
     final theme = Theme.of(context);
-    final dateFormat = DateFormat('MMM d, y • h:mm a');
+    final sentAt =
+        '${DateFormat.yMMMd().format(notification.sentAt)} • '
+        '${DateFormat.jm().format(notification.sentAt)}';
     
     // Helper function to strip HTML tags and decode HTML entities
     String stripHtmlTags(String html) {
@@ -405,7 +408,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          dateFormat.format(notification.sentAt),
+                          sentAt,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                           ),
@@ -435,7 +438,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                               }
                             }
                           },
-                          tooltip: notification.isRead ? 'Mark as unread' : 'Mark as read',
+                          tooltip: notification.isRead ? context.l10n.markAsUnread : context.l10n.markAsRead,
                         ),
                         // Delete button
                         IconButton(
@@ -444,16 +447,16 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                             final confirmed = await showDialog<bool>(
                               context: context,
                               builder: (context) => AlertDialog(
-                                title: const Text('Delete Notification'),
-                                content: const Text('Are you sure you want to delete this notification?'),
+                                title: Text(context.l10n.deleteNotification),
+                                content: Text(context.l10n.areYouSureYouWantToDeleteThisNotification),
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(context, false),
-                                    child: const Text('Cancel'),
+                                    child: Text(context.l10n.cancel),
                                   ),
                                   TextButton(
                                     onPressed: () => Navigator.pop(context, true),
-                                    child: const Text('Delete'),
+                                    child: Text(context.l10n.delete),
                                   ),
                                 ],
                               ),
@@ -467,7 +470,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                                 ref.invalidate(unreadNotificationsCountProvider);
                                 if (mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text('Notification deleted')),
+                                    SnackBar(content: Text(currentL10n.notificationDeleted)),
                                   );
                                 }
                               } catch (e) {
@@ -479,7 +482,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                               }
                             }
                           },
-                          tooltip: 'Delete',
+                          tooltip: context.l10n.delete,
                         ),
                       ],
                     ),
@@ -522,13 +525,13 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
   String _getNotificationTypeLabel(NotificationType type) {
     switch (type) {
       case NotificationType.reminder:
-        return 'Reminder';
+        return context.l10n.reminder;
       case NotificationType.offer:
-        return 'Offer';
+        return context.l10n.offer;
       case NotificationType.admin:
-        return 'Admin';
+        return context.l10n.admin;
       case NotificationType.none:
-        return 'Info';
+        return context.l10n.info;
     }
   }
 }

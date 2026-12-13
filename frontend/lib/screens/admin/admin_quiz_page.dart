@@ -9,6 +9,9 @@ import '../../models/admin_provider.dart';
 import '../../l10n/app_localization.dart';
 import '../../utils/quiz_localization_helper.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
+
 class AdminQuizPage extends ConsumerStatefulWidget {
   const AdminQuizPage({super.key});
 
@@ -33,9 +36,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
       decoration: BoxDecoration(
         color: isDark
             ? const Color(0xFF211A38)
-            : Theme.of(
-                context,
-              ).colorScheme.primaryContainer.withValues(alpha: 0.45),
+            : Theme.of(context).colorScheme.primaryContainer
+                  .withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
@@ -53,9 +55,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           Expanded(
             child: Text(
               l10n.adminQuizKeyNotice,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(height: 1.4),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(height: 1.4),
             ),
           ),
         ],
@@ -99,6 +100,20 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                     child: _buildKeyNoticeBanner(context, isDark),
                   ),
                   SizedBox(height: isMobile ? 12 : 16),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isMobile ? 16 : 24,
+                      ),
+                      child: _buildQuestionList(
+                        questions,
+                        answersByQuestion,
+                        isDark,
+                        isMobile,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: isMobile ? 16 : 24),
                 ],
               ),
               if (_isProcessing)
@@ -117,13 +132,13 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               const Icon(Icons.error_outline, size: 48),
               const SizedBox(height: 16),
               Text(
-                'Failed to load quiz data\n$error',
+                context.l10n.failedToLoadQuizData(getUserFriendlyError(error)),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () => ref.invalidate(adminQuizDataProvider),
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -165,7 +180,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Quiz Management',
+                  context.l10n.quizManagement,
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -182,7 +197,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                         ? null
                         : () => _showQuestionDialog(allAnswers: allAnswers),
                     icon: const Icon(Icons.add, size: 18),
-                    label: const Text('Add Question'),
+                    label: Text(context.l10n.addQuestion),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: isDark
                           ? AppColorsDark.buttonGreen
@@ -201,7 +216,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Quiz Management',
+                  context.l10n.quizManagement,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -215,7 +230,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       ? null
                       : () => _showQuestionDialog(allAnswers: allAnswers),
                   icon: const Icon(Icons.add),
-                  label: const Text('Add Question'),
+                  label: Text(context.l10n.addQuestion),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isDark
                         ? AppColorsDark.buttonGreen
@@ -242,7 +257,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               : AppColorsLight.backgroundTertiary,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: const Center(child: Text('No quiz questions found.')),
+        child: Center(child: Text(context.l10n.noQuizQuestionsFound)),
       );
     }
 
@@ -316,7 +331,11 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Chip(label: Text('${answers.length} answers')),
+                          Chip(
+                            label: Text(
+                              context.l10n.answerCount(answers.length),
+                            ),
+                          ),
                           if (question.parentAnswerId != null)
                             Padding(
                               padding: const EdgeInsets.only(left: 8),
@@ -325,7 +344,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                                   Icons.subdirectory_arrow_right,
                                   size: 16,
                                 ),
-                                label: const Text('Follow-up question'),
+                                label: Text(context.l10n.followUpQuestion),
                               ),
                             ),
                         ],
@@ -336,7 +355,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 Wrap(
                   children: [
                     IconButton(
-                      tooltip: 'Edit question',
+                      tooltip: context.l10n.editQuestion,
                       icon: const Icon(Icons.edit),
                       onPressed: _isProcessing
                           ? null
@@ -346,7 +365,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                             ),
                     ),
                     IconButton(
-                      tooltip: 'Delete question',
+                      tooltip: context.l10n.deleteQuestion,
                       icon: const Icon(Icons.delete_outline),
                       onPressed: _isProcessing
                           ? null
@@ -396,7 +415,11 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: Text(existing == null ? 'Add Question' : 'Edit Question'),
+              title: Text(
+                existing == null
+                    ? context.l10n.addQuestion
+                    : context.l10n.editQuestion2,
+              ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -404,20 +427,20 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                     controller: controller,
                     maxLines: 3,
                     decoration: InputDecoration(
-                      labelText: 'Question',
+                      labelText: context.l10n.question,
                       errorText: error,
                     ),
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String?>(
                     value: selectedParent,
-                    decoration: const InputDecoration(
-                      labelText: 'Follow-up answer (optional)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.followUpAnswerOptional,
                     ),
                     items: [
-                      const DropdownMenuItem<String?>(
+                      DropdownMenuItem<String?>(
                         value: null,
-                        child: Text('No parent (primary question)'),
+                        child: Text(context.l10n.noParentPrimaryQuestion),
                       ),
                       ...allAnswers.map(
                         (answer) => DropdownMenuItem<String?>(
@@ -435,12 +458,14 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 FilledButton(
                   onPressed: () {
                     if (controller.text.trim().isEmpty) {
-                      setState(() => error = 'Question text is required');
+                      setState(
+                        () => error = context.l10n.questionTextIsRequired,
+                      );
                       return;
                     }
                     Navigator.of(context).pop(
@@ -450,7 +475,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       ),
                     );
                   },
-                  child: const Text('Save'),
+                  child: Text(context.l10n.save),
                 ),
               ],
             );
@@ -469,18 +494,18 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           question: result.question,
           parentAnswerId: result.parentAnswerId,
         );
-        _showSnack('Question created');
+        _showSnack(currentL10n.questionCreated);
       } else {
         await adminService.updateQuizQuestion(
           existing.id,
           question: result.question,
           parentAnswerId: result.parentAnswerId,
         );
-        _showSnack('Question updated');
+        _showSnack(currentL10n.questionUpdated);
       }
       await _loadData();
     } catch (e) {
-      _showSnack('Operation failed: $e');
+      _showSnack(currentL10n.operationFailed(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -499,31 +524,34 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: Text(existing == null ? 'Add Answer' : 'Edit Answer'),
+              title: Text(
+                existing == null
+                    ? context.l10n.addAnswer
+                    : context.l10n.editAnswer,
+              ),
               content: TextField(
                 controller: controller,
                 decoration: InputDecoration(
-                  labelText: 'Answer',
+                  labelText: context.l10n.answer,
                   errorText: error,
                 ),
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 FilledButton(
                   onPressed: () {
                     final trimmed = controller.text.trim();
                     if (trimmed.isEmpty) {
-                      setState(() => error = 'Answer cannot be empty');
+                      setState(() => error = context.l10n.answerCannotBeEmpty);
                       return;
                     }
-                    Navigator.of(
-                      context,
-                    ).pop(_AnswerFormResult(answer: trimmed));
+                    Navigator.of(context)
+                        .pop(_AnswerFormResult(answer: trimmed));
                   },
-                  child: const Text('Save'),
+                  child: Text(context.l10n.save),
                 ),
               ],
             );
@@ -542,21 +570,21 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           questionId: question.id,
           answer: result.answer,
         );
-        _showSnack('Answer created');
+        _showSnack(currentL10n.answerCreated);
       } else {
         final target = await _ensureAnswerWithId(existing);
         if (target == null) {
-          _showSnack('Could not edit answer. Please refresh and try again.');
+          _showSnack(currentL10n.couldNotEditAnswerPleaseRefreshAndTryAgain);
           return;
         }
         await adminService.updateQuizAnswer(target.id, answer: result.answer);
-        _showSnack('Answer updated');
+        _showSnack(currentL10n.answerUpdated);
       }
       await _loadData();
     } on DioException catch (error) {
       _showSnack(_extractServerMessage(error));
     } catch (e) {
-      _showSnack('Operation failed: $e');
+      _showSnack(currentL10n.operationFailed(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -566,21 +594,21 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete question'),
-        content: const Text(
-          'Deleting this question will also remove its answers. Continue?',
+        title: Text(context.l10n.deleteQuestion),
+        content: Text(
+          context.l10n.deletingThisQuestionWillAlsoRemoveItsAnswersContinue,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -592,10 +620,10 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     _setProcessing(true);
     try {
       await adminService.deleteQuizQuestion(question.id);
-      _showSnack('Question deleted');
+      _showSnack(currentL10n.questionDeleted);
       await _loadData();
     } catch (e) {
-      _showSnack('Failed to delete question: $e');
+      _showSnack(currentL10n.failedToDeleteQuestion(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -605,19 +633,19 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete answer'),
-        content: const Text('Are you sure you want to delete this answer?'),
+        title: Text(context.l10n.deleteAnswer),
+        content: Text(context.l10n.areYouSureYouWantToDeleteThisAnswer),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -627,7 +655,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
 
     final target = await _ensureAnswerWithId(answer);
     if (target == null) {
-      _showSnack('Could not find this answer. Please refresh and try again.');
+      _showSnack(currentL10n.couldNotFindThisAnswerPleaseRefreshAndTry);
       return;
     }
 
@@ -635,10 +663,10 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     _setProcessing(true);
     try {
       await adminService.deleteQuizAnswer(target.id);
-      _showSnack('Answer deleted');
+      _showSnack(currentL10n.answerDeleted);
       await _loadData();
     } catch (e) {
-      _showSnack('Failed to delete answer: $e');
+      _showSnack(currentL10n.failedToDeleteAnswer(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -653,9 +681,8 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
 
   void _showSnack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _syncLocalData(AdminQuizData data) {
@@ -678,7 +705,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
       });
       _cleanupAnswerControllers(data.questions);
     } catch (e) {
-      _showSnack('Failed to refresh quiz data: $e');
+      _showSnack(context.l10n.failedToRefreshQuizData(getUserFriendlyError(e)));
     }
   }
 
@@ -733,10 +760,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
   }) {
     if (answers.isEmpty) {
       return Text(
-        'No answers defined for this question yet.',
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: Theme.of(context).colorScheme.outline,
-        ),
+        context.l10n.noAnswersDefinedForThisQuestionYet,
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: Theme.of(context).colorScheme.outline),
       );
     }
 
@@ -753,8 +779,9 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           answer.answer,
         );
         final isCoreAnswer = QuizLocalizationHelper.isCoreKey(answer.answer);
-        final createdText =
-            'Created ${answer.createdAt?.toLocal().toString().split(".").first ?? "--"}';
+        final createdText = context.l10n.created2(
+          answer.createdAt?.toLocal().toString().split(".").first ?? "--",
+        );
 
         return ListTile(
           contentPadding: EdgeInsets.zero,
@@ -772,16 +799,15 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 isCoreAnswer
                     ? '${l10n.adminQuizKeyLabel(answer.answer)} • $createdText'
                     : createdText,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.outline),
               ),
             ],
           ),
           trailing: Wrap(
             children: [
               IconButton(
-                tooltip: 'Edit answer',
+                tooltip: context.l10n.editAnswer2,
                 icon: const Icon(Icons.edit),
                 onPressed: _isProcessing
                     ? null
@@ -791,7 +817,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                       ),
               ),
               IconButton(
-                tooltip: 'Delete answer',
+                tooltip: context.l10n.deleteAnswer,
                 icon: const Icon(Icons.delete_outline),
                 onPressed: _isProcessing
                     ? null
@@ -813,7 +839,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quick add answers',
+          context.l10n.quickAddAnswers,
           style: Theme.of(context).textTheme.titleSmall,
         ),
         const SizedBox(height: 8),
@@ -825,7 +851,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 maxLength: 128,
                 decoration: InputDecoration(
                   counterText: '',
-                  hintText: 'Enter answer',
+                  hintText: context.l10n.enterAnswer,
                   errorText: _answerErrors[question.id],
                   filled: true,
                   fillColor: isDark
@@ -844,7 +870,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                   ? null
                   : () => _submitInlineAnswer(question, controller),
               icon: const Icon(Icons.send),
-              label: const Text('Add'),
+              label: Text(context.l10n.add),
             ),
           ],
         ),
@@ -855,7 +881,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
                 ? null
                 : () => _showBulkAddDialog(question),
             icon: const Icon(Icons.playlist_add),
-            label: const Text('Bulk add answers'),
+            label: Text(context.l10n.bulkAddAnswers),
           ),
         ),
       ],
@@ -869,7 +895,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
     final value = controller.text.trim();
     if (value.isEmpty) {
       setState(() {
-        _answerErrors[question.id] = 'Answer cannot be empty.';
+        _answerErrors[question.id] = context.l10n.answerCannotBeEmpty2;
       });
       return;
     }
@@ -886,12 +912,12 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         answer: value,
       );
       controller.clear();
-      _showSnack('Answer added');
+      _showSnack(currentL10n.answerAdded);
       await _loadData();
     } on DioException catch (error) {
       _showSnack(_extractServerMessage(error));
     } catch (e) {
-      _showSnack('Failed to add answer: $e');
+      _showSnack(currentL10n.failedToAddAnswer(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -907,18 +933,19 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text('Bulk add answers'),
+              title: Text(context.l10n.bulkAddAnswers),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Enter one answer per line.'),
+                  Text(context.l10n.enterOneAnswerPerLine),
                   const SizedBox(height: 12),
                   TextField(
                     controller: controller,
                     maxLines: 6,
                     decoration: InputDecoration(
-                      hintText:
-                          'Example:\nGaming on ultra\nStreaming setup\nVideo editing workhorse',
+                      hintText: context
+                          .l10n
+                          .exampleGamingOnUltraStreamingSetupVideoEditingWorkhorse,
                       errorText: errorText,
                     ),
                   ),
@@ -927,7 +954,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 FilledButton.icon(
                   onPressed: () {
@@ -939,14 +966,15 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
 
                     if (entries.isEmpty) {
                       setState(
-                        () => errorText = 'Please enter at least one answer.',
+                        () => errorText =
+                            context.l10n.pleaseEnterAtLeastOneAnswer,
                       );
                       return;
                     }
                     Navigator.of(context).pop(true);
                   },
                   icon: const Icon(Icons.playlist_add_check),
-                  label: const Text('Add All'),
+                  label: Text(context.l10n.addAll),
                 ),
               ],
             );
@@ -972,12 +1000,12 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
           answer: answer,
         );
       }
-      _showSnack('${entries.length} answers added');
+      _showSnack(currentL10n.answersAdded(entries.length));
       await _loadData();
     } on DioException catch (error) {
       _showSnack(_extractServerMessage(error));
     } catch (e) {
-      _showSnack('Failed to add answers: $e');
+      _showSnack(currentL10n.failedToAddAnswers(getUserFriendlyError(e)));
     } finally {
       _setProcessing(false);
     }
@@ -1000,7 +1028,7 @@ class _AdminQuizPageState extends ConsumerState<AdminQuizPage> {
         }
       }
     }
-    return error.message ?? 'Unknown server error';
+    return error.message ?? context.l10n.unknownServerError;
   }
 }
 

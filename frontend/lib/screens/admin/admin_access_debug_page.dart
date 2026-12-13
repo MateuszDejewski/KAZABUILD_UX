@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminAccessDebugPage extends ConsumerWidget {
   const AdminAccessDebugPage({super.key});
@@ -16,7 +17,7 @@ class AdminAccessDebugPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Admin Access Debug'),
+        title: Text(context.l10n.adminAccessDebug),
       ),
       body: authState.when(
         data: (user) {
@@ -28,12 +29,12 @@ class AdminAccessDebugPage extends ConsumerWidget {
                   const Icon(Icons.error_outline, size: 64, color: Colors.red),
                   const SizedBox(height: 16),
                   Text(
-                    'No user logged in',
+                    context.l10n.noUserLoggedIn,
                     style: theme.textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Please log in first',
+                    context.l10n.pleaseLogInFirst,
                     style: theme.textTheme.bodyMedium,
                   ),
                 ],
@@ -55,17 +56,17 @@ class AdminAccessDebugPage extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'User Information',
+                          context.l10n.userInformation,
                           style: theme.textTheme.titleLarge,
                         ),
                         const SizedBox(height: 16),
-                        _buildInfoRow('Username', user.username),
-                        _buildInfoRow('Display Name', user.displayName),
-                        _buildInfoRow('Email', user.email),
-                        _buildInfoRow('User Role', user.userRole.name),
-                        _buildInfoRow('Role Value', user.userRole.value.toString()),
-                        _buildInfoRow('Is Administrator', isAdmin.toString()),
-                        _buildInfoRow('Raw JSON Role', 'Check console logs'),
+                        _buildInfoRow(context.l10n.username, user.username),
+                        _buildInfoRow(context.l10n.displayName, user.displayName),
+                        _buildInfoRow(context.l10n.email, user.email),
+                        _buildInfoRow(context.l10n.userRole, user.userRole.name),
+                        _buildInfoRow(context.l10n.roleValue, user.userRole.value.toString()),
+                        _buildInfoRow(context.l10n.isAdministrator, isAdmin.toString()),
+                        _buildInfoRow(context.l10n.rawJsonRole, context.l10n.checkConsoleLogs),
                       ],
                     ),
                   ),
@@ -86,7 +87,7 @@ class AdminAccessDebugPage extends ConsumerWidget {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              isAdmin ? 'Admin Access: GRANTED' : 'Admin Access: DENIED',
+                              isAdmin ? context.l10n.adminAccessGranted : context.l10n.adminAccessDenied,
                               style: theme.textTheme.titleLarge?.copyWith(
                                 color: isAdmin ? Colors.green : Colors.red,
                                 fontWeight: FontWeight.bold,
@@ -97,8 +98,8 @@ class AdminAccessDebugPage extends ConsumerWidget {
                         const SizedBox(height: 8),
                           Text(
                             isAdmin
-                                ? 'You have administrator privileges and can access the admin panel.'
-                                : 'You do not have administrator privileges. Required roles: ADMINISTRATOR (6), OWNER (7), or SYSTEM (8). Your role: ${user.userRole.name} (${user.userRole.value}).',
+                                ? context.l10n.youHaveAdministratorPrivilegesAndCanAccessTheAdmin
+                                : context.l10n.youDoNotHaveAdministratorPrivilegesRequiredRolesAdministrator(user.userRole.name, user.userRole.value),
                             style: theme.textTheme.bodyMedium,
                           ),
                           if (!isAdmin) ...[
@@ -111,16 +112,16 @@ class AdminAccessDebugPage extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Troubleshooting:',
+                                      context.l10n.troubleshooting2,
                                       style: theme.textTheme.titleSmall?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
-                                    const Text('1. Check browser console (F12) for detailed logs'),
-                                    const Text('2. Verify your role in the database is ADMINISTRATOR, OWNER, or SYSTEM'),
-                                    const Text('3. Try logging out and logging back in'),
-                                    const Text('4. Check that backend is returning UserRole correctly'),
+                                    Text(context.l10n.step1CheckBrowserConsoleF12ForDetailedLogs),
+                                    Text(context.l10n.step2VerifyYourRoleInTheDatabaseIs),
+                                    Text(context.l10n.step3TryLoggingOutAndLoggingBackIn),
+                                    Text(context.l10n.step4CheckThatBackendIsReturningUserRoleCorrectly),
                                   ],
                                 ),
                               ),
@@ -139,19 +140,19 @@ class AdminAccessDebugPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Required Roles',
+                            context.l10n.requiredRoles,
                             style: theme.textTheme.titleMedium,
                           ),
                           const SizedBox(height: 8),
-                          const Text('• ADMINISTRATOR (value: 6)'),
-                          const Text('• OWNER (value: 7)'),
+                          Text(context.l10n.administratorValue6),
+                          Text(context.l10n.ownerValue7),
                           const SizedBox(height: 16),
                           Text(
-                            'Your Current Role',
+                            context.l10n.yourCurrentRole,
                             style: theme.textTheme.titleMedium,
                           ),
                           const SizedBox(height: 8),
-                          Text('• ${user.userRole.name.toUpperCase()} (value: ${user.userRole.value})'),
+                          Text(context.l10n.value(user.userRole.name.toUpperCase(), user.userRole.value)),
                         ],
                       ),
                     ),
@@ -168,7 +169,7 @@ class AdminAccessDebugPage extends ConsumerWidget {
               const Icon(Icons.error_outline, size: 64, color: Colors.red),
               const SizedBox(height: 16),
               Text(
-                'Error loading user data',
+                context.l10n.errorLoadingUserData,
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
