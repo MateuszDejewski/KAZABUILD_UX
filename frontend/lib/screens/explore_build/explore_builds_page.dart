@@ -17,6 +17,7 @@ import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/utils/user_image_utils.dart';
 import 'package:intl/intl.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the "Explore Builds" screen.
 class ExploreBuildsPage extends ConsumerStatefulWidget {
@@ -596,7 +597,7 @@ class _FilterPanel extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Date Range',
+                context.l10n.dateRange,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -607,7 +608,7 @@ class _FilterPanel extends ConsumerWidget {
                 runSpacing: 8,
                 children: [
                   _DateRangeChip(
-                    label: 'Last 7 Days',
+                    label: context.l10n.last7Days,
                     value: '7days',
                     selected: selectedDateRange == '7days',
                     onSelected: (selected) {
@@ -615,7 +616,7 @@ class _FilterPanel extends ConsumerWidget {
                     },
                   ),
                   _DateRangeChip(
-                    label: 'Last 30 Days',
+                    label: context.l10n.last30Days,
                     value: '30days',
                     selected: selectedDateRange == '30days',
                     onSelected: (selected) {
@@ -623,7 +624,7 @@ class _FilterPanel extends ConsumerWidget {
                     },
                   ),
                   _DateRangeChip(
-                    label: 'Last 3 Months',
+                    label: context.l10n.last3Months,
                     value: '3months',
                     selected: selectedDateRange == '3months',
                     onSelected: (selected) {
@@ -635,7 +636,7 @@ class _FilterPanel extends ConsumerWidget {
               const SizedBox(height: 16),
               if (authors.isNotEmpty) ...[
                 Text(
-                  'Author',
+                  context.l10n.author,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -694,7 +695,7 @@ class _FilterPanel extends ConsumerWidget {
                   children: allStatuses.map((status) {
                     final isSelected = selectedStatuses.contains(status);
                     return FilterChip(
-                      label: Text(status),
+                      label: Text(context.l10n.label(status)),
                       selected: isSelected,
                       onSelected: (selected) {
                         final newStatuses = Set<String>.from(selectedStatuses);
@@ -842,7 +843,7 @@ class _BuildsGridWithPaginationState extends ConsumerState<_BuildsGridWithPagina
           ),
           const SizedBox(height: 8),
           Text(
-            'Showing ${widget.builds.length} build${widget.builds.length != 1 ? 's' : ''}',
+            context.l10n.showingBuilds(widget.builds.length),
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
@@ -1041,32 +1042,32 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
   String _formatDate(DateTime date) {
     final now = DateTime.now();
     final difference = now.difference(date);
-    if (difference.inDays == 0) return 'Today';
-    if (difference.inDays == 1) return 'Yesterday';
-    if (difference.inDays < 7) return '${difference.inDays} days ago';
+    if (difference.inDays == 0) return context.l10n.today;
+    if (difference.inDays == 1) return context.l10n.yesterday;
+    if (difference.inDays < 7) return context.l10n.daysAgo(difference.inDays);
     if (difference.inDays < 30) {
       final weeks = (difference.inDays / 7).floor();
-      return weeks == 1 ? '1 week ago' : '$weeks weeks ago';
+      return context.l10n.weeksAgo(weeks);
     }
     if (difference.inDays < 365) {
       final months = (difference.inDays / 30).floor();
-      return months == 1 ? '1 month ago' : '$months months ago';
+      return context.l10n.monthsAgo(months);
     }
-    return DateFormat('MMM yyyy').format(date);
+    return DateFormat.yMMM().format(date);
   }
 
   String _getComponentTypeShortName(ComponentType type) {
     switch (type) {
-      case ComponentType.cpu: return 'CPU';
-      case ComponentType.gpu: return 'GPU';
-      case ComponentType.motherboard: return 'MB';
-      case ComponentType.ram: return 'RAM';
-      case ComponentType.storage: return 'SSD';
-      case ComponentType.psu: return 'PSU';
-      case ComponentType.cooler: return 'Cooler';
-      case ComponentType.caseFan: return 'Fan';
-      case ComponentType.pcCase: return 'Case';
-      case ComponentType.monitor: return 'Monitor';
+      case ComponentType.cpu: return context.l10n.cpu;
+      case ComponentType.gpu: return context.l10n.gpu;
+      case ComponentType.motherboard: return context.l10n.mb;
+      case ComponentType.ram: return context.l10n.ram;
+      case ComponentType.storage: return context.l10n.ssd;
+      case ComponentType.psu: return context.l10n.psu;
+      case ComponentType.cooler: return context.l10n.cooler;
+      case ComponentType.caseFan: return context.l10n.fan;
+      case ComponentType.pcCase: return context.l10n.pcCase;
+      case ComponentType.monitor: return context.l10n.monitor;
     }
   }
 
@@ -1170,7 +1171,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                     // Components Section
                     if (_components.isNotEmpty || _isLoadingComponents)
                       Text(
-                        'Components',
+                        context.l10n.components,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
@@ -1192,7 +1193,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    'Loading components...', 
+                                    context.l10n.loadingComponents, 
                                     style: theme.textTheme.bodySmall
                                   ),
                                 ],
@@ -1200,7 +1201,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                             )
                           : _components.isEmpty
                               ? Text(
-                                  'No components',
+                                  context.l10n.noComponents,
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     fontSize: 11,
                                     color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -1251,7 +1252,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
-                                                _showAllComponents ? 'Show less' : '+ ${_components.length - 5} more',
+                                                _showAllComponents ? context.l10n.showLess : context.l10n.moreCount(_components.length - 5),
                                                 style: theme.textTheme.labelSmall?.copyWith(
                                                   color: theme.colorScheme.primary,
                                                   fontWeight: FontWeight.bold,
@@ -1294,7 +1295,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            widget.buildData.status,
+                            context.l10n.label(widget.buildData.status),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.primary,
                               fontWeight: FontWeight.w600,

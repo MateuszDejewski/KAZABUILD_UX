@@ -1,6 +1,6 @@
 /// This file defines the state management for the application's locale (language).
 ///
-/// It uses Riverpod to allow users to switch between English, Polish, and Turkish.
+/// It uses Riverpod to allow users to switch between English and Polish.
 /// The selected locale is persisted to SharedPreferences and made available globally
 /// so that the entire UI can react to language changes.
 library;
@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localization.dart';
+import '../l10n/l10n.dart';
 
 /// A `StateNotifier` that manages the application's current [Locale].
 class LocaleNotifier extends StateNotifier<Locale> {
@@ -17,6 +18,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
 
   /// Initializes the notifier with a locale from SharedPreferences or default.
   LocaleNotifier() : super(_defaultLocale) {
+    setCurrentLocale(_defaultLocale);
     // Load locale asynchronously, but don't block initialization
     _loadLocale();
   }
@@ -32,6 +34,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
         final locale = Locale(localeCode);
         // Verify that the locale is supported
         if (AppLocalizations.supportedLocales.any((l) => l.languageCode == locale.languageCode)) {
+          setCurrentLocale(locale);
           state = locale;
         }
       }
@@ -54,6 +57,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_localeKey, languageCode);
+      setCurrentLocale(locale);
       state = locale;
     } catch (e) {
       debugPrint('Error saving locale: $e');

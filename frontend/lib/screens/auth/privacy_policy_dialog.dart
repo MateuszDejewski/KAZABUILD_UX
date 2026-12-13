@@ -7,6 +7,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A modal dialog that presents a concise overview of the application's
 /// privacy policy and terms.
@@ -27,32 +28,32 @@ class PrivacyPolicyDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
 
       /// The main title of the dialog.
-      title: const Text('Privacy and Terms'),
+      title: Text(context.l10n.privacyAndTerms),
 
       /// The body of the dialog, containing the policy text.
       /// Wrapped in a [SingleChildScrollView] to prevent overflow on smaller screens.
-      content: const SingleChildScrollView(
+      content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Section explaining the purpose of data collection.
             Text(
-              'To provide you with the best experience, we use your data to:',
+              context.l10n.toProvideYouWithTheBestExperienceWeUse,
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 8),
 
             /// A bulleted list outlining specific uses of user data.
-            Text('• Save your PC builds and personal preferences.'),
-            Text('• Personalize content and suggestions.'),
-            Text('• Ensure the security of our platform.'),
+            Text(context.l10n.saveYourPcBuildsAndPersonalPreferences),
+            Text(context.l10n.personalizeContentAndSuggestions),
+            Text(context.l10n.ensureTheSecurityOfOurPlatform),
             SizedBox(height: 16),
 
             /// A paragraph explaining the use of cookies and requesting user consent.
             /// It also mentions that a full policy is available elsewhere.
             Text(
-              'We also use cookies and similar technologies to help us understand how you use our service. By clicking "Accept", you agree to our use of this data as described in our full Privacy Policy.',
+              context.l10n.weAlsoUseCookiesAndSimilarTechnologiesToHelp,
             ),
           ],
         ),
@@ -62,7 +63,7 @@ class PrivacyPolicyDialog extends StatelessWidget {
       actions: <Widget>[
         /// A button for the user to reject the terms.
         TextButton(
-          child: const Text('Reject'),
+          child: Text(context.l10n.reject),
           onPressed: () {
             // Closes the dialog and returns `false`.
             Navigator.of(context).pop(false);
@@ -71,7 +72,7 @@ class PrivacyPolicyDialog extends StatelessWidget {
 
         /// A primary button for the user to accept the terms.
         ElevatedButton(
-          child: const Text('Accept'),
+          child: Text(context.l10n.accept),
           onPressed: () {
             // Closes the dialog and returns `true`.
             Navigator.of(context).pop(true);

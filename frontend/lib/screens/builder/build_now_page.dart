@@ -29,6 +29,7 @@ import 'package:go_router/go_router.dart';
 import 'package:frontend/services/cookie_storage_service.dart';
 import 'package:frontend/models/component_provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:frontend/l10n/l10n.dart';
 
 /// Manages the state of the PC build, which is a list of component slots.
 ///
@@ -915,8 +916,8 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                       },
                     ),
                     const SizedBox(height: 24),
-                    const Text(
-                      'Build Image (Optional)',
+                    Text(
+                      context.l10n.buildImageOptional,
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
@@ -943,7 +944,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                               }
                             },
                             icon: const Icon(Icons.image),
-                            label: const Text('Select Image'),
+                            label: Text(context.l10n.selectImage),
                           );
                         }
                         return Column(
@@ -1004,7 +1005,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                 });
                               },
                               icon: const Icon(Icons.delete),
-                              label: const Text('Remove Image'),
+                              label: Text(context.l10n.removeImage),
                             ),
                           ],
                         );
@@ -1235,18 +1236,18 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                     shouldClear = await showDialog<bool>(
                                       context: context,
                                       builder: (context) => AlertDialog(
-                                        title: const Text(
-                                          'Clear All Components',
+                                        title: Text(
+                                          context.l10n.clearAllComponents,
                                         ),
-                                        content: const Text(
-                                          'Are you sure you want to remove all selected components from your build?',
+                                        content: Text(
+                                          context.l10n.areYouSureYouWantToRemoveAllSelected,
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed: () => Navigator.of(
                                               context,
                                             ).pop(false),
-                                            child: const Text('Cancel'),
+                                            child: Text(context.l10n.cancel),
                                           ),
                                           TextButton(
                                             onPressed: () =>
@@ -1256,7 +1257,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                                 context,
                                               ).colorScheme.error,
                                             ),
-                                            child: const Text('Clear All'),
+                                            child: Text(context.l10n.clearAll),
                                           ),
                                         ],
                                       ),
@@ -1267,7 +1268,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                           .read(buildProvider.notifier)
                                           .clearBuild();
                                       _showSnackBar(
-                                        message: 'All components cleared',
+                                        message: currentL10n.allComponentsCleared,
                                         backgroundColor: Colors.green,
                                       );
                                     }
@@ -1278,7 +1279,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                     color: theme.colorScheme.error,
                                   ),
                                   label: Text(
-                                    'Clear All',
+                                    context.l10n.clearAll,
                                     style: TextStyle(
                                       color: theme.colorScheme.error,
                                       fontWeight: FontWeight.w600,
@@ -1312,7 +1313,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                 if (selected.id.isEmpty) {
                                   _showSnackBar(
                                     message:
-                                        'Selected component has no ID. Try another.',
+                                        currentL10n.selectedComponentHasNoIdTryAnother,
                                     backgroundColor: Colors.red,
                                   );
                                   return;
@@ -1480,8 +1481,8 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                       },
                     ),
                     const SizedBox(height: 24),
-                    const Text(
-                      'Build Image (Optional)',
+                    Text(
+                      context.l10n.buildImageOptional,
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
@@ -1508,7 +1509,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                               }
                             },
                             icon: const Icon(Icons.image),
-                            label: const Text('Select Image'),
+                            label: Text(context.l10n.selectImage),
                           );
                         }
                         return Column(
@@ -1569,7 +1570,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
                                 });
                               },
                               icon: const Icon(Icons.delete),
-                              label: const Text('Remove Image'),
+                              label: Text(context.l10n.removeImage),
                             ),
                           ],
                         );
@@ -1582,7 +1583,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
               ElevatedButton(
                 onPressed: () {
@@ -1734,7 +1735,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
       } catch (e) {
         debugPrint('_showPostBuildDialog: Error publishing build: $e');
         _showSnackBar(
-          message: 'Failed to publish build: ${e.toString()}',
+          message: currentL10n.failedToPublishBuild(getUserFriendlyError(e)),
           backgroundColor: Colors.red,
           duration: const Duration(seconds: 5),
         );
@@ -1764,7 +1765,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
 
       // Show error message to user
       _showSnackBar(
-        message: 'Failed to publish build: ${e.toString()}',
+        message: context.l10n.failedToPublishBuild(getUserFriendlyError(e)),
         backgroundColor: Colors.red,
         duration: const Duration(seconds: 5),
       );
@@ -1782,7 +1783,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
     if (user == null) {
       debugPrint('User not logged in');
       _showSnackBar(
-        message: 'Please log in to publish your build.',
+        message: context.l10n.pleaseLogInToPublishYourBuild,
         backgroundColor: Colors.orange,
       );
       return;
@@ -1795,7 +1796,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
       debugPrint('Build is empty');
       _showSnackBar(
         message:
-            'Please add at least one component to your build before posting.',
+            context.l10n.pleaseAddAtLeastOneComponentToYourBuild,
         backgroundColor: Colors.orange,
       );
       return;
@@ -1810,7 +1811,7 @@ class _BuildNowPageState extends ConsumerState<BuildNowPage> {
     // Show success message if build was published successfully
     if (result != null) {
       _showSnackBar(
-        message: 'Build successfully published',
+        message: currentL10n.buildSuccessfullyPublished,
         backgroundColor: Colors.green,
       );
     }
@@ -1849,13 +1850,13 @@ class _TopBar extends StatelessWidget {
   /// Generates a Reddit-compatible markdown table of the current build.
   String _generateRedditMarkup() {
     final buffer = StringBuffer();
-    buffer.writeln('**Component** | **Product** | **Price**');
+    buffer.writeln(currentL10n.componentProductPrice);
     buffer.writeln(':----|:----|:----');
     for (final component in components) {
       if (component.selectedProduct != null) {
         final product = component.selectedProduct!;
         buffer.writeln(
-          '**${component.name}** | ${product.name} | \$${product.lowestPrice?.toStringAsFixed(2) ?? '-'}',
+          '**${currentL10n.label(component.name)}** | ${product.name} | \$${product.lowestPrice?.toStringAsFixed(2) ?? '-'}',
         );
       }
     }
@@ -1948,7 +1949,7 @@ class _TopBar extends StatelessWidget {
                                   } else {
                                     // Fallback: try to use the link as-is
                                     onShowSnackBar(
-                                      message: 'Invalid build link',
+                                      message: context.l10n.invalidBuildLink,
                                     );
                                   }
                                 }
@@ -1958,7 +1959,7 @@ class _TopBar extends StatelessWidget {
                                 ? SystemMouseCursors.click
                                 : SystemMouseCursors.basic,
                             child: Text(
-                              buildLink ?? 'Save build to generate link',
+                              buildLink ?? context.l10n.saveBuildToGenerateLink,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: buildLink != null
@@ -1997,7 +1998,7 @@ class _TopBar extends StatelessWidget {
                                   Clipboard.setData(
                                     ClipboardData(text: buildLink!),
                                   );
-                                  onShowSnackBar(message: 'Build link copied!');
+                                  onShowSnackBar(message: context.l10n.buildLinkCopied);
                                 }
                               : null, // Disable if no link
                           child: Padding(
@@ -2022,7 +2023,7 @@ class _TopBar extends StatelessWidget {
                 const SizedBox(width: 32),
                 // Markup Section
                 Text(
-                  'Markup:',
+                  context.l10n.markup,
                   style: TextStyle(
                     color: Colors.grey.shade500,
                     fontSize: 13,
@@ -2032,20 +2033,20 @@ class _TopBar extends StatelessWidget {
                 const SizedBox(width: 12),
                 _MarkupButton(
                   icon: Icons.code,
-                  tooltip: 'Reddit Markup',
+                  tooltip: context.l10n.redditMarkup,
                   onTap: () {
                     Clipboard.setData(
                       ClipboardData(text: _generateRedditMarkup()),
                     );
-                    onShowSnackBar(message: 'Reddit markup copied!');
+                    onShowSnackBar(message: context.l10n.redditMarkupCopied);
                   },
                 ),
                 const SizedBox(width: 8),
                 _MarkupButton(
                   icon: Icons.description_outlined,
-                  tooltip: 'Text Markup',
+                  tooltip: context.l10n.textMarkup,
                   onTap: () {
-                    onShowSnackBar(message: 'Text format copied!');
+                    onShowSnackBar(message: context.l10n.textFormatCopied);
                   },
                 ),
                 const Spacer(),
@@ -2054,7 +2055,7 @@ class _TopBar extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onNew,
                   icon: const Icon(Icons.add_rounded, size: 20),
-                  label: const Text('New Build'),
+                  label: Text(context.l10n.newBuild),
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.white,
                     textStyle: const TextStyle(fontWeight: FontWeight.bold),
@@ -2084,7 +2085,7 @@ class _TopBar extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Est: ${estimatedWattage}W',
+                        context.l10n.estW(estimatedWattage),
                         style: const TextStyle(
                           color: AppColorsDark.buttonGreen,
                           fontWeight: FontWeight.w800,
@@ -2125,7 +2126,7 @@ class _TopBar extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        'Est: ${estimatedWattage}W',
+                        context.l10n.estW(estimatedWattage),
                         style: const TextStyle(
                           color: AppColorsDark.buttonGreen,
                           fontWeight: FontWeight.bold,
@@ -2138,7 +2139,7 @@ class _TopBar extends StatelessWidget {
                 TextButton.icon(
                   onPressed: onNew,
                   icon: const Icon(Icons.add, size: 18),
-                  label: const Text('New Build'),
+                  label: Text(context.l10n.newBuild),
                   style: TextButton.styleFrom(foregroundColor: Colors.white),
                 ),
               ],
@@ -2272,7 +2273,7 @@ class _PriceAndSaveBar extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'TOTAL PRICE',
+                      context.l10n.totalPrice,
                       style: TextStyle(
                         color: Colors.grey.shade500,
                         fontSize: 11,
@@ -2328,7 +2329,7 @@ class _PriceAndSaveBar extends ConsumerWidget {
                             letterSpacing: 0.5,
                           ),
                         ),
-                        child: const Text('Save List'),
+                        child: Text(context.l10n.saveList),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -2352,10 +2353,10 @@ class _PriceAndSaveBar extends ConsumerWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
+                          children: [
                             Icon(Icons.share_rounded, size: 18),
                             SizedBox(width: 6),
-                            Text('Share'),
+                            Text(context.l10n.share),
                           ],
                         ),
                       ),
@@ -2370,7 +2371,7 @@ class _PriceAndSaveBar extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'TOTAL PRICE',
+                      context.l10n.totalPrice,
                       style: TextStyle(
                         color: Colors.grey.shade500,
                         fontSize: 11,
@@ -2428,7 +2429,7 @@ class _PriceAndSaveBar extends ConsumerWidget {
                       letterSpacing: 0.5,
                     ),
                   ),
-                  child: const Text('Save List'),
+                  child: Text(context.l10n.saveList),
                 ),
                 const SizedBox(width: 12),
                 // Share to Explore Button (PUBLISHED)
@@ -2454,10 +2455,10 @@ class _PriceAndSaveBar extends ConsumerWidget {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
+                    children: [
                       Icon(Icons.share_rounded, size: 18),
                       SizedBox(width: 8),
-                      Text('Share to Explore'),
+                      Text(context.l10n.shareToExplore),
                     ],
                   ),
                 ),
@@ -2543,7 +2544,7 @@ class _ComponentTable extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              component.name,
+                              context.l10n.label(component.name),
                               style: TextStyle(
                                 color: isDark
                                     ? Colors.grey.shade300
@@ -2604,13 +2605,13 @@ class _ComponentTable extends StatelessWidget {
                             IconButton(
                               icon: const Icon(Icons.edit_outlined, size: 20),
                               color: Colors.grey.shade500,
-                              tooltip: 'Change',
+                              tooltip: context.l10n.change,
                               onPressed: () => onAdd(index),
                             ),
                             IconButton(
                               icon: const Icon(Icons.close_rounded, size: 20),
                               color: Colors.grey.shade500,
-                              tooltip: 'Remove',
+                              tooltip: context.l10n.remove,
                               onPressed: () => onRemove(index),
                             ),
                           ],
@@ -2658,7 +2659,7 @@ class _ComponentTable extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Add ${component.name}',
+                                  context.l10n.addName(context.l10n.label(component.name)),
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
@@ -2689,7 +2690,7 @@ class _ComponentTable extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: Text(
-                  'COMPONENT',
+                  context.l10n.component,
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontSize: 11,
@@ -2701,7 +2702,7 @@ class _ComponentTable extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: Text(
-                  'SELECTION',
+                  context.l10n.selection,
                   style: TextStyle(
                     color: Colors.grey.shade600,
                     fontSize: 11,
@@ -2713,7 +2714,7 @@ class _ComponentTable extends StatelessWidget {
               SizedBox(
                 width: 100,
                 child: Text(
-                  'PRICE',
+                  context.l10n.price2,
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Colors.grey.shade600,
@@ -2777,7 +2778,7 @@ class _ComponentTable extends StatelessWidget {
                       ),
                       const SizedBox(width: 16),
                       Text(
-                        component.name,
+                        context.l10n.label(component.name),
                         style: TextStyle(
                           color: isDark
                               ? Colors.grey.shade300
@@ -2864,7 +2865,7 @@ class _ComponentTable extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Add ${component.name}',
+                                  context.l10n.addName(context.l10n.label(component.name)),
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
@@ -2905,13 +2906,13 @@ class _ComponentTable extends StatelessWidget {
                         IconButton(
                           icon: const Icon(Icons.edit_outlined, size: 20),
                           color: Colors.grey.shade500,
-                          tooltip: 'Change',
+                          tooltip: context.l10n.change,
                           onPressed: () => onAdd(index),
                         ),
                         IconButton(
                           icon: const Icon(Icons.close_rounded, size: 20),
                           color: Colors.grey.shade500,
-                          tooltip: 'Remove',
+                          tooltip: context.l10n.remove,
                           onPressed: () => onRemove(index),
                         ),
                       ],
@@ -2928,7 +2929,7 @@ class _ComponentTable extends StatelessWidget {
 
   String _getShortSpec(BaseComponent product) {
     if (product is CPUComponent) {
-      return '${product.coreTotal} Cores • ${product.socketType}';
+      return currentL10n.cores(product.coreTotal, product.socketType);
     } else if (product is GPUComponent) {
       return '${product.videoMemoryAmount}GB • ${product.chipset}';
     } else if (product is MemoryComponent) {

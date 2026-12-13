@@ -7,6 +7,7 @@ import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class FeedbackPage extends ConsumerStatefulWidget {
   const FeedbackPage({super.key});
@@ -158,7 +159,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                 const Icon(Icons.feedback_outlined, size: 40, color: Colors.white70),
                 const SizedBox(height: 12),
                 Text(
-                  'We Value Your Feedback',
+                  context.l10n.weValueYourFeedback,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -168,14 +169,14 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Help us improve Kaza Build by sharing your thoughts.',
+                  context.l10n.helpUsImproveKazaBuildBySharingYourThoughts,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
                 ),
                 const SizedBox(height: 24),
 
                
-                Text('What kind of feedback is this?', 
+                Text(context.l10n.whatKindOfFeedbackIsThis, 
                   style: TextStyle(color: Colors.white.withOpacity(0.8), fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
                 Row(
@@ -197,7 +198,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                           ),
                         ),
                         child: Text(
-                          category,
+                          context.l10n.label(category),
                           style: TextStyle(
                             color: isSelected ? Colors.white : Colors.white70,
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -214,10 +215,10 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                   children: [
                     Expanded(
                       child: _buildGlassTextField(
-                        label: 'Name',
+                        label: context.l10n.name,
                         icon: Icons.person_outline,
                         controller: _nameController,
-                        helperText: 'Enter your full name or username',
+                        helperText: context.l10n.enterYourFullNameOrUsername,
                         focusNode: _nameFocusNode,
                         nextFocusNode: _emailFocusNode,
                       ),
@@ -225,11 +226,11 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildGlassTextField(
-                        label: 'Email',
+                        label: context.l10n.email,
                         icon: Icons.email_outlined,
                         controller: _emailController,
-                        validator: (v) => (v != null && !v.contains('@')) ? 'Invalid email' : null,
-                        helperText: 'We\'ll use this to respond to your feedback',
+                        validator: (v) => (v != null && !v.contains('@')) ? context.l10n.invalidEmail : null,
+                        helperText: context.l10n.wellUseThisToRespondToYourFeedback,
                         focusNode: _emailFocusNode,
                         nextFocusNode: _subjectFocusNode,
                       ),
@@ -238,20 +239,20 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                 ),
                 const SizedBox(height: 16),
                 _buildGlassTextField(
-                  label: 'Subject',
+                  label: context.l10n.subject,
                   icon: Icons.title,
                   controller: _subjectController,
-                  helperText: 'Brief summary of your feedback (e.g., "Bug Report", "Feature Request")',
+                  helperText: context.l10n.briefSummaryOfYourFeedbackEGBugReport,
                   focusNode: _subjectFocusNode,
                   nextFocusNode: _messageFocusNode,
                 ),
                 const SizedBox(height: 16),
                 _buildGlassTextField(
-                  label: 'Message',
+                  label: context.l10n.message,
                   icon: Icons.message_outlined,
                   controller: _messageController,
                   maxLines: 4,
-                  helperText: 'Provide detailed information about your feedback, suggestions, or issues',
+                  helperText: context.l10n.provideDetailedInformationAboutYourFeedbackSuggestionsOrIssues,
                   focusNode: _messageFocusNode,
                   textInputAction: TextInputAction.done,
                 ),
@@ -261,7 +262,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
                 Center(
                   child: Column(
                     children: [
-                      Text('Rate your experience', 
+                      Text(context.l10n.rateYourExperience, 
                         style: TextStyle(color: Colors.white.withOpacity(0.8), fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
                       Row(
@@ -335,7 +336,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
           borderSide: BorderSide(color: Colors.white.withOpacity(0.4)),
         ),
       ),
-      validator: validator ?? (val) => (val == null || val.isEmpty) ? 'Required' : null,
+      validator: validator ?? (val) => (val == null || val.isEmpty) ? context.l10n.requiredText : null,
     );
   }
 
@@ -351,7 +352,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
 
     if (_rating == 0) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Please give a rating!'), backgroundColor: Colors.orange),
+        SnackBar(content: Text(context.l10n.pleaseGiveARating), backgroundColor: Colors.orange),
       );
       return;
     }
@@ -359,7 +360,7 @@ class _FeedbackPageState extends ConsumerState<FeedbackPage>
     final user = ref.read(authProvider).valueOrNull;
     if (user == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Please login first.'), backgroundColor: Colors.red),
+        SnackBar(content: Text(context.l10n.pleaseLoginFirst), backgroundColor: Colors.red),
       );
       return;
     }
@@ -428,8 +429,8 @@ ${_messageController.text.trim()}
                     size: 64,
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    'Successfully Sent',
+                  Text(
+                    context.l10n.successfullySent,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 24,
@@ -437,8 +438,8 @@ ${_messageController.text.trim()}
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Your feedback has been successfully sent.\nThank you!',
+                  Text(
+                    context.l10n.yourFeedbackHasBeenSuccessfullySentThankYou,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white70,
@@ -470,8 +471,8 @@ ${_messageController.text.trim()}
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  child: const Text(
-                    'OK',
+                  child: Text(
+                    context.l10n.ok,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -554,8 +555,8 @@ class _SubmitButtonState extends State<_SubmitButton> {
               ? const SizedBox(
                   height: 24, width: 24,
                   child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-              : const Text(
-                  'SUBMIT FEEDBACK',
+              : Text(
+                  context.l10n.submitFeedback,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,

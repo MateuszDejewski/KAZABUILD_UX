@@ -23,6 +23,7 @@ import 'package:frontend/core/constants/app_color.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/utils/validators.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the login page.
 /// It's a `ConsumerStatefulWidget` to interact with Riverpod providers for state management.
@@ -277,7 +278,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
                 const SizedBox(height: 40),
                 Text(
-                  'Welcome Back!',
+                  context.l10n.welcomeBack,
                   style: TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
@@ -289,7 +290,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Build your dream PC with our comprehensive platform.\nJoin thousands of PC enthusiasts and share your builds.',
+                  context.l10n.buildYourDreamPcWithOurComprehensivePlatformJoin,
                   style: TextStyle(
                     fontSize: 18,
                     color: isDark
@@ -302,22 +303,22 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 // Feature highlights
                 _buildFeatureItem(
                   Icons.speed,
-                  'Lightning Fast',
-                  'Quick access to all your builds',
+                  context.l10n.lightningFast,
+                  context.l10n.quickAccessToAllYourBuilds,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.people,
-                  'Community Driven',
-                  'Connect with PC building enthusiasts',
+                  context.l10n.communityDriven,
+                  context.l10n.connectWithPcBuildingEnthusiasts,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.security,
-                  'Secure & Private',
-                  'Your data is safe with us',
+                  context.l10n.securePrivate,
+                  context.l10n.yourDataIsSafeWithUs,
                   isDark,
                 ),
               ],
@@ -430,7 +431,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             Column(
               children: [
                 Text(
-                  'Welcome Back',
+                  context.l10n.welcomeBack2,
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,
@@ -465,7 +466,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             // Form fields
             CustomTextField(
               controller: _emailController,
-              label: 'Username or Email',
+              label: context.l10n.usernameOrEmail,
               icon: Icons.person_outline,
               keyboardType: TextInputType.emailAddress,
               focusNode: _emailFocusNode,
@@ -477,7 +478,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               autovalidateMode: AutovalidateMode.disabled,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Username or Email is required';
+                  return context.l10n.usernameOrEmailIsRequired;
                 }
                 // Check if it looks like an email (contains @)
                 if (value.contains('@')) {
@@ -494,7 +495,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
             CustomTextField(
               controller: _passwordController,
-              label: 'Password',
+              label: context.l10n.password,
               icon: Icons.lock_outline,
               isPassword: true,
               focusNode: _passwordFocusNode,
@@ -513,7 +514,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               autovalidateMode: AutovalidateMode.disabled,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Password is required';
+                  return context.l10n.passwordIsRequired;
                 }
                 // Backend requires password but doesn't specify min length for login
                 // Just check it's not empty
@@ -551,7 +552,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                     ),
                     Text(
-                      'Remember me',
+                      context.l10n.rememberMe,
                       style: TextStyle(
                         color: isDark
                             ? AppColorsDark.textWhite.withValues(alpha: 0.8)
@@ -563,7 +564,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 TextButton(
                   onPressed: () => GoRouter.of(context).go('/forgot-password'),
                   child: Text(
-                    'Forgot password?',
+                    context.l10n.forgotPassword2,
                     style: TextStyle(
                       color: AppColorsDark.buttonBlue,
                       fontWeight: FontWeight.w600,

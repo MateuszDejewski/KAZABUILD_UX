@@ -18,6 +18,7 @@ import 'package:frontend/models/admin_provider.dart';
 import 'package:frontend/utils/error_utils.dart';
 import '../../core/constants/app_color.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the messages page.
 class MessagesPage extends ConsumerStatefulWidget {
@@ -98,7 +99,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                               const Icon(Icons.lock_outline, size: 64, color: Colors.grey),
                               const SizedBox(height: 16),
                               Text(
-                                'Please log in to view messages',
+                                context.l10n.pleaseLogInToViewMessages,
                                 style: TextStyle(
                                   fontSize: 18,
                                   color: isDarkMode ? Colors.white.withValues(alpha: 0.7) : Colors.black87.withValues(alpha: 0.7),
@@ -107,7 +108,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                               const SizedBox(height: 24),
                               ElevatedButton(
                                 onPressed: () => context.go('/login'),
-                                child: const Text('Go to Login'),
+                                child: Text(context.l10n.goToLogin),
                               ),
                             ],
                           ),
@@ -328,7 +329,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                               _showNewMessageDialog(context, ref, user.uid);
                                             },
                                             icon: const Icon(Icons.add, size: 20),
-                                            label: const Text('New'),
+                                            label: Text(context.l10n.newText),
                                             style: FilledButton.styleFrom(
                                               backgroundColor: isDarkMode 
                                                   ? AppColorsDark.buttonGreen
@@ -355,7 +356,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                             color: isDarkMode ? Colors.white : Colors.black87,
                                           ),
                                           decoration: InputDecoration(
-                                            hintText: 'Search messages...',
+                                            hintText: context.l10n.searchMessages,
                                             hintStyle: TextStyle(
                                               color: isDarkMode 
                                                   ? Colors.white.withValues(alpha: 0.4)
@@ -430,7 +431,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                           _showNewMessageDialog(context, ref, user.uid);
                                         },
                                         icon: const Icon(Icons.add, size: 20),
-                                        label: const Text('New Message'),
+                                        label: Text(context.l10n.newMessage),
                                         style: FilledButton.styleFrom(
                                           backgroundColor: isDarkMode 
                                               ? AppColorsDark.buttonGreen
@@ -474,7 +475,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          'No messages yet',
+                                          context.l10n.noMessagesYet,
                                           style: TextStyle(
                                             fontSize: 18,
                                             color: isDarkMode 
@@ -484,7 +485,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                         ),
                                         const SizedBox(height: 8),
                                         Text(
-                                          'Start a conversation by messaging another user',
+                                          context.l10n.startAConversationByMessagingAnotherUser,
                                           style: TextStyle(
                                             fontSize: 14,
                                             color: isDarkMode 
@@ -495,7 +496,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                         const SizedBox(height: 24),
                                         FilledButton.icon(
                                           icon: const Icon(Icons.add, size: 20),
-                                          label: const Text('New Message'),
+                                          label: Text(context.l10n.newMessage),
                                           onPressed: () {
                                             _showNewMessageDialog(context, ref, user.uid);
                                           },
@@ -595,7 +596,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                                             children: [
                                                               Expanded(
                                                                 child: Text(
-                                                                  displayUser?.displayName ?? 'Unknown User',
+                                                                  displayUser?.displayName ?? context.l10n.unknownUser,
                                                                   style: TextStyle(
                                                                     fontWeight: conversation.unreadCount > 0
                                                                         ? FontWeight.bold
@@ -632,7 +633,11 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                                           ),
                                                           const SizedBox(height: 6),
                                                           Text(
-                                                            lastMessage?.content ?? 'No messages',
+                                                            lastMessage == null
+                                                                ? context.l10n.noMessages
+                                                                : lastMessage.content == '📷 Image'
+                                                                    ? context.l10n.image
+                                                                    : lastMessage.content,
                                                             maxLines: 2,
                                                             overflow: TextOverflow.ellipsis,
                                                             style: TextStyle(
@@ -681,11 +686,11 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                                 : Colors.grey.withValues(alpha: 0.2),
                                           ),
                                         ),
-                                        child: const Row(
+                                        child: Row(
                                           children: [
                                             CircularProgressIndicator(),
                                             SizedBox(width: 16),
-                                            Text('Loading user...'),
+                                            Text(context.l10n.loadingUser),
                                           ],
                                         ),
                                       ),
@@ -745,7 +750,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                   const Icon(Icons.error_outline, size: 64, color: Colors.red),
                                   const SizedBox(height: 16),
                                   Text(
-                                    'Error loading received messages',
+                                    context.l10n.errorLoadingReceivedMessages,
                                     style: TextStyle(
                                       fontSize: 18,
                                       color: isDarkMode ? Colors.white : Colors.black87,
@@ -780,7 +785,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
-                                    child: const Text('Retry'),
+                                    child: Text(context.l10n.retry),
                                   ),
                                 ],
                               ),
@@ -816,7 +821,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                               const Icon(Icons.error_outline, size: 64, color: Colors.red),
                               const SizedBox(height: 16),
                               Text(
-                                'Error loading sent messages',
+                                context.l10n.errorLoadingSentMessages,
                                 style: TextStyle(
                                   fontSize: 18,
                                   color: isDarkMode ? Colors.white : Colors.black87,
@@ -851,7 +856,7 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
-                                child: const Text('Retry'),
+                                child: Text(context.l10n.retry),
                               ),
                             ],
                           ),
@@ -897,17 +902,17 @@ class _MessagesPageState extends ConsumerState<MessagesPage> {
     if (difference.inDays == 0) {
       if (difference.inHours == 0) {
         if (difference.inMinutes == 0) {
-          return 'Just now';
+          return context.l10n.justNow;
         }
-        return '${difference.inMinutes}m ago';
+        return context.l10n.mAgo(difference.inMinutes);
       }
-      return '${difference.inHours}h ago';
+      return context.l10n.hAgo(difference.inHours);
     } else if (difference.inDays == 1) {
-      return 'Yesterday';
+      return context.l10n.yesterday;
     } else if (difference.inDays < 7) {
-      return '${difference.inDays}d ago';
+      return context.l10n.dAgo(difference.inDays);
     } else {
-      return DateFormat('MMM d').format(dateTime);
+      return DateFormat.MMMd().format(dateTime);
     }
   }
 }
@@ -1061,7 +1066,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
     }
 
     return AlertDialog(
-      title: const Text('New Message'),
+      title: Text(context.l10n.newMessage),
       content: SizedBox(
         width: 400,
         height: 500,
@@ -1070,7 +1075,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
             TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search users...',
+                hintText: context.l10n.searchUsers,
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -1095,7 +1100,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                           Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
                           const SizedBox(height: 16),
                           Text(
-                            'Error loading users',
+                            context.l10n.errorLoadingUsers,
                             style: theme.textTheme.titleMedium,
                           ),
                           const SizedBox(height: 8),
@@ -1109,7 +1114,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                             onPressed: () {
                               setState(() {}); // Retry
                             },
-                            child: const Text('Retry'),
+                            child: Text(context.l10n.retry),
                           ),
                         ],
                       ),
@@ -1119,7 +1124,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                   if (!snapshot.hasData || snapshot.data!.statusCode != 200) {
                     return Center(
                       child: Text(
-                        'No users found',
+                        context.l10n.noUsersFound,
                         style: theme.textTheme.bodyLarge,
                       ),
                     );
@@ -1174,8 +1179,8 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                     return Center(
                       child: Text(
                         _debouncedSearchQuery.isEmpty
-                            ? 'No users found'
-                            : 'No users match your search',
+                            ? context.l10n.noUsersFound
+                            : context.l10n.noUsersMatchYourSearch,
                         style: theme.textTheme.bodyLarge,
                       ),
                     );
@@ -1224,10 +1229,12 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                                 onPressed: _currentPage > 1
                                     ? () => _goToPage(_currentPage - 1)
                                     : null,
-                                tooltip: 'Previous page',
+                                tooltip: context.l10n.previousPage,
                               ),
                               Text(
-                                'Page $_currentPage${_totalPages != null ? ' of $_totalPages' : ''}',
+                                _totalPages != null
+                                    ? context.l10n.pageOf(_currentPage, _totalPages!)
+                                    : context.l10n.page2(_currentPage),
                                 style: theme.textTheme.bodyMedium,
                               ),
                               IconButton(
@@ -1236,7 +1243,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
                                           (_totalPages != null && _currentPage < _totalPages!)
                                     ? () => _goToPage(_currentPage + 1)
                                     : null,
-                                tooltip: 'Next page',
+                                tooltip: context.l10n.nextPage,
                               ),
                             ],
                           ),
@@ -1254,7 +1261,7 @@ class _UserSelectionDialogState extends ConsumerState<_UserSelectionDialog> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
       ],
     );

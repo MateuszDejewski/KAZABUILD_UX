@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/models/guide_model.dart';
 import 'package:frontend/widgets/linkable_text.dart';
 import 'package:intl/intl.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A page that displays the detailed content of a [Guide].
 class GuideDetailPage extends StatelessWidget {
@@ -90,7 +91,7 @@ class GuideDetailPage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'By ${guide.author}',
+                                context.l10n.byAuthor(guide.author),
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),

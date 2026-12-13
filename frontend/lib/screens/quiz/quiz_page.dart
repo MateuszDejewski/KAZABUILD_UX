@@ -7,6 +7,7 @@ import '../../widgets/navigation_bar.dart';
 import '../../utils/error_utils.dart';
 import '../../l10n/app_localization.dart';
 import 'quiz_result_page.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Quiz page that displays questions and answers from the backend.
 /// Integrates with quiz_provider for state management.
@@ -41,9 +42,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
             child: questionsAsync.when(
               data: (questions) {
                 if (questions.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Text(
-                      'No questions available',
+                      context.l10n.noQuestionsAvailable,
                       style: TextStyle(color: Colors.white),
                     ),
                   );
@@ -106,7 +107,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       const Icon(Icons.error, color: Colors.red, size: 48),
                       const SizedBox(height: 16),
                       Text(
-                        'Error loading questions',
+                        context.l10n.errorLoadingQuestions,
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -296,8 +297,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       _generationStarted = false;
       _generationFuture = null;
       final errMsg = e.toString().contains('No Components Found')
-          ? 'We could not find components that match your answers. Please retake the quiz.'
-          : 'Failed to generate builds. Please try again.';
+          ? currentL10n.weCouldNotFindComponentsThatMatchYourAnswers
+          : currentL10n.failedToGenerateBuildsPleaseTryAgain;
       setState(() {
         _generationError = errMsg;
       });
@@ -441,7 +442,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     return Column(
       children: [
         Text(
-          'Step ${currentStep + 1} of $totalSteps',
+          context.l10n.stepOf(currentStep + 1, totalSteps),
           style: const TextStyle(
             color: Color(0xFF6B6B6B),
             fontSize: 14,
@@ -464,7 +465,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     }
                   : null,
               icon: const Icon(Icons.arrow_back, size: 18),
-              label: const Text('Back'),
+              label: Text(context.l10n.back),
               style: TextButton.styleFrom(
                 foregroundColor: Colors.white,
                 disabledForegroundColor: const Color(0xFF6B6B6B),
@@ -486,18 +487,18 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      title: const Text(
-                        'Selection required',
+                      title: Text(
+                        context.l10n.selectionRequired,
                         style: TextStyle(color: Colors.white),
                       ),
-                      content: const Text(
-                        'Please choose at least one answer to continue.',
+                      content: Text(
+                        context.l10n.pleaseChooseAtLeastOneAnswerToContinue,
                         style: TextStyle(color: Color(0xFFB0B0B0)),
                       ),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          child: const Text('OK'),
+                          child: Text(context.l10n.ok),
                         ),
                       ],
                     ),
@@ -520,7 +521,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                 }
               },
               icon: const Icon(Icons.arrow_forward, size: 18),
-              label: const Text('Next'),
+              label: Text(context.l10n.next),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF6B46FF),
                 foregroundColor: Colors.white,
@@ -551,11 +552,11 @@ class _GenerationLoading extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             CircularProgressIndicator(color: Color(0xFF6B46FF)),
             SizedBox(height: 16),
             Text(
-              'Generating your 3 recommended builds...',
+              context.l10n.generatingYour3RecommendedBuilds,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 18,
@@ -565,7 +566,7 @@ class _GenerationLoading extends StatelessWidget {
             ),
             SizedBox(height: 8),
             Text(
-              'We\'re preparing a batch of 3 builds based on your answers.',
+              context.l10n.werePreparingABatchOf3BuildsBasedOn,
               style: TextStyle(color: Color(0xFFB0B0B0), fontSize: 14),
               textAlign: TextAlign.center,
             ),
@@ -625,7 +626,7 @@ class _GenerationError extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  child: const Text('Try Again'),
+                  child: Text(context.l10n.tryAgain),
                 ),
                 if (onRetake != null)
                   OutlinedButton(
@@ -641,7 +642,7 @@ class _GenerationError extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    child: const Text('Retake Quiz'),
+                    child: Text(context.l10n.retakeQuiz),
                   ),
               ],
             ),

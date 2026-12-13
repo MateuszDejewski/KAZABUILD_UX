@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminBuildsPage extends ConsumerStatefulWidget {
   const AdminBuildsPage({super.key});
@@ -79,7 +80,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Build Management',
+                      context.l10n.buildManagement,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -94,7 +95,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       child: ElevatedButton.icon(
                         onPressed: () {},
                         icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Create Build'),
+                        label: Text(context.l10n.createBuild),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isDark
                               ? AppColorsDark.buttonGreen
@@ -113,7 +114,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       child: OutlinedButton.icon(
                         onPressed: () {},
                         icon: const Icon(Icons.download, size: 18),
-                        label: const Text('Export'),
+                        label: Text(context.l10n.exportText),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -128,7 +129,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Build Management',
+                      context.l10n.buildManagement,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -142,7 +143,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                         OutlinedButton.icon(
                           onPressed: () {},
                           icon: const Icon(Icons.download),
-                          label: const Text('Export'),
+                          label: Text(context.l10n.exportText),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
@@ -154,7 +155,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                         ElevatedButton.icon(
                           onPressed: () {},
                           icon: const Icon(Icons.add),
-                          label: const Text('Create Build'),
+                          label: Text(context.l10n.createBuild),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: isDark
                                 ? AppColorsDark.buttonGreen
@@ -177,7 +178,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                     TextField(
                       controller: _searchController,
                       decoration: InputDecoration(
-                        hintText: 'Search builds...',
+                        hintText: context.l10n.searchBuilds,
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: _searchController.text.isNotEmpty
                             ? IconButton(
@@ -225,7 +226,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                           items: _statuses.map((status) {
                             return DropdownMenuItem(
                               value: status,
-                              child: Text(status),
+                              child: Text(context.l10n.label(status)),
                             );
                           }).toList(),
                           onChanged: (value) {
@@ -252,7 +253,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       child: TextField(
                         controller: _searchController,
                         decoration: InputDecoration(
-                          hintText: 'Search builds by name, author, or ID...',
+                          hintText: context.l10n.searchBuildsByNameAuthorOrId,
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
@@ -294,7 +295,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   items: _statuses.map((status) {
                     return DropdownMenuItem(
                       value: status,
-                      child: Text(status),
+                      child: Text(context.l10n.label(status)),
                     );
                   }).toList(),
                   onChanged: (value) {
@@ -443,7 +444,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'No builds found',
+                                  context.l10n.noBuildsFound,
                                   style: TextStyle(
                                     fontSize: 18,
                                     color: isDark
@@ -475,7 +476,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       loading: () => const Center(child: CircularProgressIndicator()),
                       error: (error, stack) => Center(
                         child: Text(
-                          'Error loading builds: $error',
+                          context.l10n.errorLoadingBuilds2(getUserFriendlyError(error)),
                           style: TextStyle(
                             color: AppColorsDark.error,
                           ),
@@ -508,10 +509,10 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
     final official = builds.where((b) => b.status.toUpperCase() == 'OFFICIAL').length;
     
     final stats = [
-      {'label': 'Total Builds', 'value': totalBuildsCount.toString(), 'icon': Icons.computer, 'color': AppColorsDark.buttonBlue},
-      {'label': 'Published', 'value': published.toString(), 'icon': Icons.publish, 'color': AppColorsDark.buttonGreen},
-      {'label': 'Drafts', 'value': drafts.toString(), 'icon': Icons.edit, 'color': AppColorsDark.warning},
-      {'label': 'Official', 'value': official.toString(), 'icon': Icons.verified, 'color': AppColorsDark.buttonPurple},
+      {'label': context.l10n.totalBuilds, 'value': totalBuildsCount.toString(), 'icon': Icons.computer, 'color': AppColorsDark.buttonBlue},
+      {'label': context.l10n.published, 'value': published.toString(), 'icon': Icons.publish, 'color': AppColorsDark.buttonGreen},
+      {'label': context.l10n.drafts, 'value': drafts.toString(), 'icon': Icons.edit, 'color': AppColorsDark.warning},
+      {'label': context.l10n.official, 'value': official.toString(), 'icon': Icons.verified, 'color': AppColorsDark.buttonPurple},
     ];
 
     if (isMobile) {
@@ -675,47 +676,47 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
       ),
       child: Row(
         children: [
-          Expanded(flex: 3, child: _buildHeaderCell('Build Name', isDark)),
+          Expanded(flex: 3, child: _buildHeaderCell(context.l10n.buildName, isDark)),
           Expanded(
             flex: 2,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('User ID', isDark),
+              child: _buildHeaderCell(context.l10n.userId, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Status', isDark),
+              child: _buildHeaderCell(context.l10n.status, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Build ID', isDark),
+              child: _buildHeaderCell(context.l10n.buildId, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Last Edited', isDark),
+              child: _buildHeaderCell(context.l10n.lastEdited, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Published', isDark),
+              child: _buildHeaderCell(context.l10n.published, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.center,
-              child: _buildHeaderCell('Actions', isDark),
+              child: _buildHeaderCell(context.l10n.actions, isDark),
             ),
           ),
         ],
@@ -774,7 +775,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        build.name ?? 'Unnamed Build',
+                        build.name ?? context.l10n.unnamedBuild,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -793,7 +794,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          build.status,
+                          context.l10n.label(build.status),
                           style: TextStyle(
                             color: statusColor,
                             fontSize: 11,
@@ -819,7 +820,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'User: ${build.userId != null ? build.userId!.substring(0, 8) : 'Unknown'}',
+                    context.l10n.user2(build.userId != null ? build.userId!.substring(0, 8) : context.l10n.unknown),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -845,10 +846,10 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   const SizedBox(width: 8),
                   Text(
                     build.publishedAt != null
-                        ? 'Published: ${_formatDate(build.publishedAt!)}'
+                        ? context.l10n.published2(_formatDate(build.publishedAt!))
                         : build.lastEditedAt != null
-                            ? 'Last edited: ${_formatDate(build.lastEditedAt!)}'
-                            : 'Created: ${build.databaseEntryAt != null ? _formatDate(build.databaseEntryAt!) : 'N/A'}',
+                            ? context.l10n.lastEdited2(_formatDate(build.lastEditedAt!))
+                            : context.l10n.created(build.databaseEntryAt != null ? _formatDate(build.databaseEntryAt!) : context.l10n.nA),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -868,21 +869,21 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   onPressed: () {
                     context.go('/build/${build.id}');
                   },
-                  tooltip: 'View',
+                  tooltip: context.l10n.view,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit, size: 20),
                   onPressed: () {
                     context.go('/build/${build.id}/edit');
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, size: 20),
                   onPressed: () {
                     _showDeleteConfirmation(context, build, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -940,7 +941,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        build.name ?? 'Unnamed Build',
+                        build.name ?? context.l10n.unnamedBuild,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: isDark
@@ -950,7 +951,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       ),
                       if (build.publishedAt != null)
                         Text(
-                          'Published: ${_formatDate(build.publishedAt!)}',
+                          context.l10n.published2(_formatDate(build.publishedAt!)),
                           style: TextStyle(
                             fontSize: 12,
                             color: isDark
@@ -960,7 +961,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                         )
                       else if (build.databaseEntryAt != null)
                         Text(
-                          'Created: ${_formatDate(build.databaseEntryAt!)}',
+                          context.l10n.created(_formatDate(build.databaseEntryAt!)),
                           style: TextStyle(
                             fontSize: 12,
                             color: isDark
@@ -979,7 +980,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                build.userId != null ? build.userId!.substring(0, 8) : 'Unknown',
+                build.userId != null ? build.userId!.substring(0, 8) : context.l10n.unknown,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite
@@ -1004,7 +1005,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   minWidth: 80,
                 ),
                 child: Text(
-                  build.status,
+                  context.l10n.label(build.status),
                   style: TextStyle(
                     color: statusColor,
                     fontSize: 11,
@@ -1038,7 +1039,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                build.lastEditedAt != null ? _formatDate(build.lastEditedAt!) : 'N/A',
+                build.lastEditedAt != null ? _formatDate(build.lastEditedAt!) : context.l10n.nA,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1054,7 +1055,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                build.publishedAt != null ? _formatDate(build.publishedAt!) : 'N/A',
+                build.publishedAt != null ? _formatDate(build.publishedAt!) : context.l10n.nA,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1077,7 +1078,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                     onPressed: () {
                       context.go('/build/${build.id}');
                     },
-                    tooltip: 'View',
+                    tooltip: context.l10n.view,
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit, size: 18),
@@ -1085,14 +1086,14 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                       // Navigate to build edit page
                       context.go('/build/${build.id}/edit');
                     },
-                    tooltip: 'Edit',
+                    tooltip: context.l10n.edit,
                   ),
                   IconButton(
                     icon: const Icon(Icons.delete, size: 18),
                     onPressed: () {
                       _showDeleteConfirmation(context, build, isDark);
                     },
-                    tooltip: 'Delete',
+                    tooltip: context.l10n.delete,
                     color: AppColorsDark.error,
                   ),
                 ],
@@ -1109,12 +1110,12 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Build'),
-        content: Text('Are you sure you want to delete "${build.name ?? "Unnamed Build"}"? This action cannot be undone.'),
+        title: Text(context.l10n.deleteBuild),
+        content: Text(context.l10n.areYouSureYouWantToDeleteThisAction(build.name ?? context.l10n.unnamedBuild)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -1128,7 +1129,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   ref.invalidate(adminBuildsProvider(_cachedQueryParams ?? {}));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Build deleted successfully'),
+                      content: Text(currentL10n.buildDeletedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1147,7 +1148,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -1188,8 +1189,8 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                   children: [
                     Text(
                       currentPageBuilds > 0
-                          ? 'Showing $start-$end builds (Page $_currentPage${hasMore ? '+' : ''})'
-                          : 'No builds',
+                          ? context.l10n.showingBuildsPage(start, end, _currentPage, hasMore ? '+' : '')
+                          : context.l10n.noBuilds,
                       style: TextStyle(
                         fontSize: 12,
                         color: isDark
@@ -1218,7 +1219,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
-                            'Page $_currentPage',
+                            context.l10n.page2(_currentPage),
                             style: TextStyle(
                               fontSize: 14,
                               color: isDark
@@ -1250,8 +1251,8 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                     Flexible(
                       child: Text(
                         currentPageBuilds > 0
-                            ? 'Showing $start-$end builds (Page $_currentPage${hasMore ? '+' : ''})'
-                            : 'No builds',
+                            ? context.l10n.showingBuildsPage(start, end, _currentPage, hasMore ? '+' : '')
+                            : context.l10n.noBuilds,
                         style: TextStyle(
                           color: isDark
                               ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1277,7 +1278,7 @@ class _AdminBuildsPageState extends ConsumerState<AdminBuildsPage> {
                               : null,
                         ),
                         Text(
-                          'Page $_currentPage',
+                          context.l10n.page2(_currentPage),
                           style: TextStyle(
                             color: isDark
                                 ? AppColorsDark.textWhite

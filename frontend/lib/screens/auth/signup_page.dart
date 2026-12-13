@@ -25,6 +25,7 @@ import 'package:intl/intl.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/utils/validators.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the sign-up page.
 class SignUpPage extends ConsumerStatefulWidget {
@@ -338,7 +339,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 ),
                 const SizedBox(height: 40),
                 Text(
-                  'Join Our Community!',
+                  context.l10n.joinOurCommunity,
                   style: TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
@@ -350,7 +351,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Create your account and start building amazing PCs.\nShare your builds, connect with enthusiasts, and get expert advice.',
+                  context.l10n.createYourAccountAndStartBuildingAmazingPCsShare,
                   style: TextStyle(
                     fontSize: 18,
                     color: isDark
@@ -363,22 +364,22 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 // Feature highlights
                 _buildFeatureItem(
                   Icons.build_circle,
-                  'Create Builds',
-                  'Save and share your PC configurations',
+                  context.l10n.createBuilds,
+                  context.l10n.saveAndShareYourPcConfigurations,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.people,
-                  'Join Community',
-                  'Connect with PC building enthusiasts',
+                  context.l10n.joinCommunity,
+                  context.l10n.connectWithPcBuildingEnthusiasts,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.star,
-                  'Get Expert Advice',
-                  'Learn from experienced builders',
+                  context.l10n.getExpertAdvice,
+                  context.l10n.learnFromExperiencedBuilders,
                   isDark,
                 ),
               ],
@@ -491,7 +492,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               Column(
                 children: [
                   Text(
-                    'Create Account',
+                    context.l10n.createAccount,
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
@@ -502,7 +503,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Join KAZABUILD and start building',
+                    context.l10n.joinKazabuildAndStartBuilding,
                     style: TextStyle(
                       fontSize: 16,
                       color: isDark
@@ -537,7 +538,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                             children: [
                               CustomTextField(
                                 controller: _usernameController,
-                                label: 'Username',
+                                label: context.l10n.username,
                                 isRequired: true,
                                 icon: Icons.person_outline,
                                 focusNode: _usernameFocusNode,
@@ -549,7 +550,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                               const SizedBox(height: 16),
                               CustomTextField(
                                 controller: _emailController,
-                                label: 'Email address',
+                                label: context.l10n.emailAddress,
                                 isRequired: true,
                                 icon: Icons.email_outlined,
                                 keyboardType: TextInputType.emailAddress,
@@ -562,7 +563,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                               const SizedBox(height: 16),
                               CustomTextField(
                                 controller: _passwordController,
-                                label: 'Password',
+                                label: context.l10n.password,
                                 isRequired: true,
                                 icon: Icons.lock_outline,
                                 isPassword: true,
@@ -581,7 +582,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                             children: [
                               CustomTextField(
                                 controller: _displayNameController,
-                                label: 'Display Name',
+                                label: context.l10n.displayName,
                                 isRequired: true,
                                 icon: Icons.badge_outlined,
                                 focusNode: _displayNameFocusNode,
@@ -593,7 +594,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                               const SizedBox(height: 16),
                               CustomTextField(
                                 controller: _confirmPasswordController,
-                                label: 'Confirm Password',
+                                label: context.l10n.confirmPassword,
                                 isRequired: true,
                                 icon: Icons.lock_outline,
                                 isPassword: true,
@@ -616,7 +617,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                       children: [
                         CustomTextField(
                           controller: _usernameController,
-                          label: 'Username',
+                          label: context.l10n.username,
                           isRequired: true,
                           icon: Icons.person_outline,
                           focusNode: _usernameFocusNode,
@@ -628,7 +629,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         const SizedBox(height: 16),
                         CustomTextField(
                           controller: _displayNameController,
-                          label: 'Display Name',
+                          label: context.l10n.displayName,
                           isRequired: true,
                           icon: Icons.badge_outlined,
                           focusNode: _displayNameFocusNode,
@@ -640,7 +641,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         const SizedBox(height: 16),
                         CustomTextField(
                           controller: _emailController,
-                          label: 'Email address',
+                          label: context.l10n.emailAddress,
                           isRequired: true,
                           icon: Icons.email_outlined,
                           keyboardType: TextInputType.emailAddress,
@@ -653,7 +654,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         const SizedBox(height: 16),
                         CustomTextField(
                           controller: _passwordController,
-                          label: 'Password',
+                          label: context.l10n.password,
                           isRequired: true,
                           icon: Icons.lock_outline,
                           isPassword: true,
@@ -666,7 +667,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         const SizedBox(height: 16),
                         CustomTextField(
                           controller: _confirmPasswordController,
-                          label: 'Confirm Password',
+                          label: context.l10n.confirmPassword,
                           isRequired: true,
                           icon: Icons.lock_outline,
                           isPassword: true,
@@ -684,7 +685,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _phoneNumberController,
-                label: 'Phone Number (Optional)',
+                label: context.l10n.phoneNumberOptional,
                 icon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 focusNode: _phoneNumberFocusNode,
@@ -697,7 +698,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
               // Birth Date field
               CustomTextField(
-                label: 'Birth Date',
+                label: context.l10n.birthDate,
                 isRequired: true,
                 icon: Icons.cake_outlined,
                 controller: _birthDateController,
@@ -733,8 +734,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   decoration: InputDecoration(
                     label: Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Text('Gender'),
+                      children: [
+                        Text(context.l10n.gender),
                         Text(
                           ' *',
                           style: TextStyle(color: Colors.red),
@@ -763,7 +764,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                       .map(
                         (String value) => DropdownMenuItem<String>(
                               value: value,
-                              child: Text(value),
+                              child: Text(context.l10n.label(value)),
                             ),
                       )
                       .toList(),
@@ -787,7 +788,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               
               // Address section header
               Text(
-                'Address (Optional)',
+                context.l10n.addressOptional,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -801,7 +802,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               // Address fields
               CustomTextField(
                 controller: _countryController,
-                label: 'Country (Optional)',
+                label: context.l10n.countryOptional,
                 icon: Icons.public_outlined,
                 focusNode: _countryFocusNode,
                 textInputAction: TextInputAction.next,
@@ -811,7 +812,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _cityController,
-                label: 'City (Optional)',
+                label: context.l10n.cityOptional,
                 icon: Icons.location_city_outlined,
                 focusNode: _cityFocusNode,
                 textInputAction: TextInputAction.next,
@@ -821,7 +822,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
               const SizedBox(height: 16),
               CustomTextField(
                 controller: _streetController,
-                label: 'Street (Optional)',
+                label: context.l10n.streetOptional,
                 icon: Icons.home_outlined,
                 focusNode: _streetFocusNode,
                 textInputAction: TextInputAction.next,
@@ -834,7 +835,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   Expanded(
                     child: CustomTextField(
                       controller: _postalCodeController,
-                      label: 'Postal Code',
+                      label: context.l10n.postalCode,
                       icon: Icons.local_post_office_outlined,
                       keyboardType: TextInputType.text,
                       focusNode: _postalCodeFocusNode,
@@ -847,7 +848,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   Expanded(
                     child: CustomTextField(
                       controller: _streetNumberController,
-                      label: 'Street No.',
+                      label: context.l10n.streetNo,
                       icon: Icons.signpost_outlined,
                       keyboardType: TextInputType.numberWithOptions(decimal: false),
                       focusNode: _streetNumberFocusNode,
@@ -958,7 +959,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Already have an account?",
+                    context.l10n.alreadyHaveAnAccount,
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -968,7 +969,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                   TextButton(
                     onPressed: () => GoRouter.of(context).go('/login'),
                     child: Text(
-                      "Log in",
+                      context.l10n.logIn,
                       style: TextStyle(
                         color: AppColorsDark.buttonBlue,
                         fontWeight: FontWeight.w600,
@@ -992,8 +993,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   // Show a snackbar if terms are not accepted.
   if (!_termsAccepted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('You must accept the terms and privacy policy to continue.'),
+      SnackBar(
+        content: Text(context.l10n.youMustAcceptTheTermsAndPrivacyPolicyTo),
       ),
     );
     return;
@@ -1043,7 +1044,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
     // Always prompt the user to check their email for confirmation
     final confirmationPrompt =
-        '$successMessage Please check your email to confirm your registration.';
+        currentL10n.pleaseCheckYourEmailToConfirmYourRegistration(successMessage);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1229,8 +1230,8 @@ class _SignUpButton extends StatelessWidget {
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    'Create Account',
+                  Text(
+                    context.l10n.createAccount,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -1281,11 +1282,11 @@ class _TermsAndPolicyText extends StatelessWidget {
     /// Uses [Text.rich] to combine different text styles in a single widget.
     return Text.rich(
       TextSpan(
-        text: 'By continuing, you agree to our ',
+        text: context.l10n.byContinuingYouAgreeToOur,
         style: defaultStyle,
         children: <TextSpan>[
           TextSpan(
-            text: 'Terms and Privacy Policy',
+            text: context.l10n.termsAndPrivacyPolicy,
             style: linkStyle,
 
             /// A gesture recognizer to handle the tap event on the link, which opens the dialog.

@@ -15,6 +15,7 @@ import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/screens/auth/auth_widgets.dart';
 import 'package:frontend/core/constants/app_color.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A widget that renders the "Forgot Password" page.
 /// It's a `ConsumerStatefulWidget` to manage local state (loading) and interact with Riverpod.
@@ -229,7 +230,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 ),
                 const SizedBox(height: 40),
                 Text(
-                  'Forgot Password?',
+                  context.l10n.forgotPassword,
                   style: TextStyle(
                     fontSize: 48,
                     fontWeight: FontWeight.bold,
@@ -241,7 +242,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'No worries! Enter your email address and we\'ll send you a link to reset your password.',
+                  context.l10n.noWorriesEnterYourEmailAddressAndWellSend,
                   style: TextStyle(
                     fontSize: 18,
                     color: isDark
@@ -254,22 +255,22 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 // Feature highlights
                 _buildFeatureItem(
                   Icons.lock_reset,
-                  'Secure Reset',
-                  'We\'ll send you a secure link to reset your password',
+                  context.l10n.secureReset,
+                  context.l10n.wellSendYouASecureLinkToResetYour,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.email,
-                  'Email Verification',
-                  'Check your inbox for the password reset link',
+                  context.l10n.emailVerification,
+                  context.l10n.checkYourInboxForThePasswordResetLink,
                   isDark,
                 ),
                 const SizedBox(height: 20),
                 _buildFeatureItem(
                   Icons.security,
-                  'Safe & Secure',
-                  'Your account security is our top priority',
+                  context.l10n.safeSecure,
+                  context.l10n.yourAccountSecurityIsOurTopPriority,
                   isDark,
                 ),
               ],
@@ -395,7 +396,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Reset Password',
+                    context.l10n.resetPassword,
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
@@ -406,7 +407,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Enter your email to receive a reset link',
+                    context.l10n.enterYourEmailToReceiveAResetLink,
                     style: TextStyle(
                       fontSize: 16,
                       color: isDark
@@ -421,16 +422,16 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               // Email field
               CustomTextField(
                 controller: _emailController,
-                label: 'Email address',
+                label: context.l10n.emailAddress,
                 icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
                 autovalidateMode: AutovalidateMode.disabled,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email address';
+                    return context.l10n.pleaseEnterYourEmailAddress;
                   }
                   if (!emailRegex.hasMatch(value)) {
-                    return 'Please enter a valid email address';
+                    return context.l10n.pleaseEnterAValidEmailAddress;
                   }
                   return null;
                 },
@@ -459,7 +460,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                   TextButton(
                     onPressed: () => context.go('/login'),
                     child: Text(
-                      "Back to Login",
+                      context.l10n.backToLogin,
                       style: TextStyle(
                         color: AppColorsDark.buttonBlue,
                         fontWeight: FontWeight.w600,
@@ -560,8 +561,8 @@ class _ResetPasswordButton extends StatelessWidget {
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    'Send Reset Link',
+                  Text(
+                    context.l10n.sendResetLink,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

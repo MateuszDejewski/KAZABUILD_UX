@@ -61,6 +61,7 @@ import 'package:frontend/screens/admin/admin_settings_page.dart';
 import 'package:frontend/screens/admin/admin_component_compatibility_test_page.dart';
 import 'package:frontend/screens/admin/admin_notifications_page.dart';
 import 'package:frontend/screens/admin/admin_quiz_page.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 // ──────────────────────── Auth State Listener ─────────────────────────────
 class AuthStateListener extends ChangeNotifier {
@@ -156,10 +157,10 @@ class _PostDetailWrapper extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('Invalid post ID'),
+              Text(context.l10n.invalidPostId),
               ElevatedButton(
                 onPressed: () => context.go('/forums'),
-                child: const Text('Back to Forums'),
+                child: Text(context.l10n.backToForums),
               ),
             ],
           ),
@@ -179,10 +180,10 @@ class _PostDetailWrapper extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Post not found'),
+                  Text(context.l10n.postNotFound),
                   ElevatedButton(
                     onPressed: () => context.go('/forums'),
-                    child: const Text('Back to Forums'),
+                    child: Text(context.l10n.backToForums),
                   ),
                 ],
               ),
@@ -206,8 +207,8 @@ class _PostDetailWrapper extends ConsumerWidget {
               children: [
                 const Icon(Icons.error_outline, size: 64, color: Colors.red),
                 const SizedBox(height: 16),
-                const Text(
-                  'Error loading post',
+                Text(
+                  context.l10n.errorLoadingPost,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -222,12 +223,12 @@ class _PostDetailWrapper extends ConsumerWidget {
                     // Retry loading
                     ref.invalidate(postDetailProvider(postId));
                   },
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
                 const SizedBox(height: 8),
                 ElevatedButton(
                   onPressed: () => context.go('/forums'),
-                  child: const Text('Back to Forums'),
+                  child: Text(context.l10n.backToForums),
                 ),
               ],
             ),
@@ -246,6 +247,22 @@ final routerProvider = Provider<GoRouter>((ref) {
   final emailRedirect = _handleEmailLinkRedirect();
 
   return GoRouter(
+    errorBuilder: (context, state) => Scaffold(
+      appBar: AppBar(title: Text(context.l10n.pageNotFound)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(state.uri.toString()),
+            const SizedBox(height: 16),
+            TextButton(
+              onPressed: () => context.go('/home'),
+              child: Text(context.l10n.home),
+            ),
+          ],
+        ),
+      ),
+    ),
     initialLocation: emailRedirect ?? '/home',
     refreshListenable: listener,
     debugLogDiagnostics: true,
@@ -642,7 +659,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/users',
-            pageTitle: 'User Management',
+            pageTitle: currentL10n.userManagement,
             child: const AdminUsersPage(),
           ),
         ),
@@ -654,7 +671,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/builds',
-            pageTitle: 'Build Management',
+            pageTitle: currentL10n.buildManagement,
             child: const AdminBuildsPage(),
           ),
         ),
@@ -674,7 +691,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/forums',
-            pageTitle: 'Forum Moderation',
+            pageTitle: currentL10n.forumModeration,
             child: const AdminForumsPage(),
           ),
         ),
@@ -686,7 +703,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/parts',
-            pageTitle: 'Parts Management',
+            pageTitle: currentL10n.partsManagement,
             child: const AdminPartsPage(),
           ),
         ),
@@ -698,7 +715,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/guides',
-            pageTitle: 'Guides Management',
+            pageTitle: currentL10n.guidesManagement,
             child: const AdminGuidesPage(),
           ),
         ),
@@ -710,7 +727,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/quiz',
-            pageTitle: 'Quiz Management',
+            pageTitle: currentL10n.quizManagement,
             child: const AdminQuizPage(),
           ),
         ),
@@ -722,7 +739,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/tags',
-            pageTitle: 'Tags Management',
+            pageTitle: currentL10n.tagsManagement,
             child: const AdminTagsPage(),
           ),
         ),
@@ -742,7 +759,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/settings',
-            pageTitle: 'Admin Settings',
+            pageTitle: currentL10n.adminSettings,
             child: const AdminSettingsPage(),
           ),
         ),
@@ -754,7 +771,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: AdminBaseLayout(
             currentRoute: '/admin/notifications',
-            pageTitle: 'Send Notifications',
+            pageTitle: currentL10n.sendNotifications,
             child: const AdminNotificationsPage(),
           ),
         ),

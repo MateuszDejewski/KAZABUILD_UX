@@ -15,6 +15,8 @@ import 'package:frontend/models/guide_provider.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/models/image_provider.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 class AdminGuidesPage extends ConsumerStatefulWidget {
   const AdminGuidesPage({super.key});
@@ -146,7 +148,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Guides Management',
+                      context.l10n.guidesManagement,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -161,7 +163,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                       child: ElevatedButton.icon(
                         onPressed: _isLoading ? null : () => _showGuideFormDialog(),
                         icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Create Guide'),
+                        label: Text(context.l10n.createGuide),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isDark
                               ? AppColorsDark.buttonGreen
@@ -180,7 +182,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Guides Management',
+                      context.l10n.guidesManagement,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -192,7 +194,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                     ElevatedButton.icon(
                       onPressed: _isLoading ? null : () => _showGuideFormDialog(),
                       icon: const Icon(Icons.add),
-                      label: const Text('Create Guide'),
+                      label: Text(context.l10n.createGuide),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: isDark
                             ? AppColorsDark.buttonGreen
@@ -211,8 +213,8 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: isMobile
-                  ? 'Search guides...'
-                  : 'Search guides by title, author, or category...',
+                  ? context.l10n.searchGuides
+                  : context.l10n.searchGuidesByTitleAuthorOrCategory,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
@@ -246,7 +248,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
             children: _categories.map((category) {
               final isSelected = _selectedCategory == category;
               return FilterChip(
-                label: Text(category),
+                label: Text(category == 'All' ? context.l10n.all : category),
                 selected: isSelected,
                 onSelected: (selected) {
                   setState(() {
@@ -331,7 +333,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            'No guides found',
+            context.l10n.noGuidesFound2,
             style: TextStyle(
               fontSize: 18,
               color: isDark
@@ -356,7 +358,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Failed to load guides',
+            context.l10n.failedToLoadGuides,
             style: TextStyle(
               fontSize: 18,
               color: isDark
@@ -377,7 +379,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
             ),
           ],
           const SizedBox(height: 16),
-          FilledButton(onPressed: _loadGuides, child: const Text('Retry')),
+          FilledButton(onPressed: _loadGuides, child: Text(context.l10n.retry)),
         ],
       ),
     );
@@ -391,26 +393,26 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
 
     final stats = [
       {
-        'label': 'Total Guides',
+        'label': context.l10n.totalGuides,
         'value': totalGuides.toString(),
         'icon': Icons.book,
         'color': AppColorsDark.buttonPurple,
       },
       {
-        'label': 'Categories',
+        'label': context.l10n.categories,
         'value': categories.toString(),
         'icon': Icons.category,
         'color': AppColorsDark.buttonBlue,
       },
       {
-        'label': 'Published',
+        'label': context.l10n.published,
         'value': publishedGuides.toString(),
         'icon': Icons.publish,
         'color': AppColorsDark.buttonGreen,
       },
       {
-        'label': 'Showing',
-        'value': '${_filteredGuides.length} guides',
+        'label': context.l10n.showing,
+        'value': context.l10n.guideCount(_filteredGuides.length),
         'icon': Icons.visibility,
         'color': AppColorsDark.warning,
       },
@@ -702,7 +704,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'By ${guide.author}',
+                    context.l10n.byAuthor(guide.author),
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark
@@ -738,7 +740,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                             onPressed: () {
                               _showEditGuideDialog(context, guide);
                             },
-                            tooltip: 'Edit',
+                            tooltip: context.l10n.edit,
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete, size: 18),
@@ -747,7 +749,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                             onPressed: () {
                               _showDeleteGuideConfirmation(context, guide);
                             },
-                            tooltip: 'Delete',
+                            tooltip: context.l10n.delete,
                             color: AppColorsDark.error,
                           ),
                         ],
@@ -834,8 +836,8 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Image deleted successfully!'),
+                    SnackBar(
+                      content: Text(currentL10n.imageDeletedSuccessfully),
                       backgroundColor: Colors.green,
                     ),
                   );
@@ -849,7 +851,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Failed to delete image: ${e.toString()}'),
+                      content: Text(currentL10n.failedToDeleteImage(getUserFriendlyError(e))),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -924,8 +926,8 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                     });
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Image uploaded successfully!'),
+                        SnackBar(
+                          content: Text(currentL10n.imageUploadedSuccessfully),
                           backgroundColor: Colors.green,
                         ),
                       );
@@ -941,7 +943,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          'Failed to upload image: ${e.toString()}',
+                          currentL10n.failedToUploadImage(getUserFriendlyError(e)),
                         ),
                         backgroundColor: Colors.red,
                       ),
@@ -955,7 +957,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Failed to pick image: ${e.toString()}'),
+                      content: Text(currentL10n.failedToPickImage(getUserFriendlyError(e))),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -964,7 +966,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
             }
 
             return AlertDialog(
-              title: Text(isEditing ? 'Edit Guide' : 'Create Guide'),
+              title: Text(isEditing ? context.l10n.editGuide : context.l10n.createGuide),
               content: SingleChildScrollView(
                 child: Form(
                   key: formKey,
@@ -973,70 +975,70 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                     children: [
                       TextFormField(
                         controller: titleController,
-                        decoration: const InputDecoration(labelText: 'Title'),
+                        decoration: InputDecoration(labelText: context.l10n.title),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Title is required';
+                            return context.l10n.titleIsRequired;
                           }
                           if (value.trim().length < 5) {
-                            return 'Title must be at least 5 characters';
+                            return context.l10n.titleMustBeAtLeast5Characters;
                           }
                           if (value.trim().length > 100) {
-                            return 'Title cannot be longer than 100 characters';
+                            return context.l10n.titleCannotBeLongerThan100Characters;
                           }
                           return null;
                         },
                       ),
                       TextFormField(
                         controller: authorController,
-                        decoration: const InputDecoration(labelText: 'Author'),
+                        decoration: InputDecoration(labelText: context.l10n.author),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Author is required';
+                            return context.l10n.authorIsRequired;
                           }
                           if (value.trim().length < 5) {
-                            return 'Author must be at least 5 characters';
+                            return context.l10n.authorMustBeAtLeast5Characters;
                           }
                           if (value.trim().length > 50) {
-                            return 'Author cannot be longer than 50 characters';
+                            return context.l10n.authorCannotBeLongerThan50Characters;
                           }
                           return null;
                         },
                       ),
                       TextFormField(
                         controller: categoryController,
-                        decoration: const InputDecoration(
-                          labelText: 'Category',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.category,
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Category is required';
+                            return context.l10n.categoryIsRequired;
                           }
                           if (value.trim().length < 5) {
-                            return 'Category must be at least 5 characters';
+                            return context.l10n.categoryMustBeAtLeast5Characters;
                           }
                           if (value.trim().length > 50) {
-                            return 'Category cannot be longer than 50 characters';
+                            return context.l10n.categoryCannotBeLongerThan50Characters;
                           }
                           return null;
                         },
                       ),
                       TextFormField(
                         controller: timeController,
-                        decoration: const InputDecoration(
-                          labelText: 'Time to read (minutes)',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.timeToReadMinutes,
                         ),
                         keyboardType: TextInputType.number,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Time to read is required';
+                            return context.l10n.timeToReadIsRequired;
                           }
                           final parsed = double.tryParse(value.trim());
                           if (parsed == null) {
-                            return 'Enter a valid number';
+                            return context.l10n.enterAValidNumber;
                           }
                           if (parsed < 0 || parsed > 1000) {
-                            return 'Time to read must be between 0 and 1000 minutes';
+                            return context.l10n.timeToReadMustBeBetween0And1000;
                           }
                           return null;
                         },
@@ -1045,7 +1047,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          'Published date: ${selectedDate.toLocal().toString().split(' ').first}',
+                          context.l10n.publishedDate(selectedDate.toLocal().toString().split(' ').first),
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                       ),
@@ -1063,29 +1065,29 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                             });
                           }
                         },
-                        child: const Text('Change date'),
+                        child: Text(context.l10n.changeDate),
                       ),
                       TextFormField(
                         controller: textController,
-                        decoration: const InputDecoration(
-                          labelText: 'Guide content',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.guideContent,
                           alignLabelWithHint: true,
                         ),
                         maxLines: 6,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Content is required';
+                            return context.l10n.contentIsRequired;
                           }
                           if (value.trim().length < 50) {
-                            return 'Content must be at least 50 characters';
+                            return context.l10n.contentMustBeAtLeast50Characters;
                           }
                           return null;
                         },
                       ),
                       TextFormField(
                         controller: noteController,
-                        decoration: const InputDecoration(
-                          labelText: 'Note (optional)',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.noteOptional2,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -1096,7 +1098,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            'Guide Image',
+                            context.l10n.guideImage,
                             style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
@@ -1210,11 +1212,11 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                                     : const Icon(Icons.upload),
                                 label: Text(
                                   isUploadingImage
-                                      ? 'Uploading...'
+                                      ? context.l10n.uploading
                                       : currentImageUrl != null &&
                                             currentImageUrl!.isNotEmpty
-                                      ? 'Change Image'
-                                      : 'Upload Image',
+                                      ? context.l10n.changeImage
+                                      : context.l10n.uploadImage,
                                 ),
                               ),
                             ),
@@ -1225,7 +1227,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                         const Divider(),
                         const SizedBox(height: 8),
                         Text(
-                          'Save the guide first to upload an image',
+                          context.l10n.saveTheGuideFirstToUploadAnImage,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: Theme.of(
@@ -1252,7 +1254,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                   onPressed: isSubmitting
                       ? null
                       : () => Navigator.of(dialogContext).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.cancel),
                 ),
                 if (currentGuideId != null && !isEditing)
                   TextButton(
@@ -1262,7 +1264,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                             Navigator.of(dialogContext).pop();
                             _loadGuides();
                           },
-                    child: const Text('Skip'),
+                    child: Text(context.l10n.skip),
                   ),
                 FilledButton(
                   onPressed: isSubmitting
@@ -1277,8 +1279,8 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                               SnackBar(
                                 content: Text(
                                   imageUploaded
-                                      ? 'Guide created and image uploaded successfully!'
-                                      : 'Guide created successfully!',
+                                      ? currentL10n.guideCreatedAndImageUploadedSuccessfully
+                                      : currentL10n.guideCreatedSuccessfully,
                                 ),
                               ),
                             );
@@ -1291,7 +1293,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                           );
                           if (parsedTime == null) {
                             setStateDialog(() {
-                              dialogError = 'Time to read must be a number';
+                              dialogError = context.l10n.timeToReadMustBeANumber;
                             });
                             return;
                           }
@@ -1336,9 +1338,9 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                                 isSubmitting = false;
                               });
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                    'Guide created! You can now upload an image.',
+                                    currentL10n.guideCreatedYouCanNowUploadAnImage,
                                   ),
                                 ),
                               );
@@ -1350,8 +1352,8 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                                 SnackBar(
                                   content: Text(
                                     isEditing
-                                        ? 'Guide updated successfully'
-                                        : 'Guide created successfully',
+                                        ? currentL10n.guideUpdatedSuccessfully
+                                        : currentL10n.guideCreatedSuccessfully2,
                                   ),
                                 ),
                               );
@@ -1368,10 +1370,10 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                         },
                   child: Text(
                     isEditing
-                        ? 'Save'
+                        ? context.l10n.save
                         : currentGuideId != null
-                        ? 'Done'
-                        : 'Create',
+                        ? context.l10n.done
+                        : context.l10n.create,
                   ),
                 ),
               ],
@@ -1391,12 +1393,12 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
 
         return StatefulBuilder(
           builder: (context, setStateDialog) => AlertDialog(
-            title: const Text('Delete Guide'),
+            title: Text(context.l10n.deleteGuide),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Are you sure you want to delete "${guide.title}"?'),
+                Text(context.l10n.areYouSureYouWantToDelete(guide.title)),
                 if (error != null) ...[
                   const SizedBox(height: 8),
                   Text(
@@ -1413,7 +1415,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                 onPressed: isDeleting
                     ? null
                     : () => Navigator.of(dialogContext).pop(),
-                child: const Text('Cancel'),
+                child: Text(context.l10n.cancel),
               ),
               TextButton(
                 onPressed: isDeleting
@@ -1432,7 +1434,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                           if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('Guide "${guide.title}" deleted'),
+                              content: Text(currentL10n.guideDeleted(guide.title)),
                             ),
                           );
                         } catch (e) {
@@ -1454,7 +1456,7 @@ class _AdminGuidesPageState extends ConsumerState<AdminGuidesPage> {
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Delete'),
+                    : Text(context.l10n.delete),
               ),
             ],
           ),

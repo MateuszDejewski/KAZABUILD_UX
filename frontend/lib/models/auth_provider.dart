@@ -24,6 +24,7 @@ import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/utils/google_id.dart';
 import 'package:frontend/services/cookie_storage_service.dart';
 import 'package:frontend/models/user_role.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A dedicated service for handling authentication-related API calls.
 /// This abstracts the networking logic away from the state notifier.
@@ -404,7 +405,7 @@ class AppUser {
   /// The user's preferred theme (light, dark, or system default).
   final ThemeMode themePreference;
 
-  /// The user's preferred language code (e.g., 'en', 'tr').
+  /// The user's preferred language code (e.g., 'en', 'pl').
   final String languagePreference;
 
   /// The user's self-identified gender.
@@ -711,8 +712,10 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
       state = const AsyncValue.data(
         null,
       ); // Reset state, no user is logged in yet.
-      return response.data['message'] ??
-          'Registration successful! Please check your email to verify your account.';
+      return localizeMessage(
+        response.data['message'] ??
+            currentL10n.registrationSuccessfulPleaseCheckYourEmailToVerifyYour,
+      );
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data['message'] ??
@@ -730,8 +733,10 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
     // so we don't set state to loading/error here. The UI will handle it locally.
     try {
       final response = await _authService.resetPassword(email);
-      return response.data['message'] ??
-          'Password reset link sent! Please check your email.';
+      return localizeMessage(
+        response.data['message'] ??
+            currentL10n.passwordResetLinkSentPleaseCheckYourEmail,
+      );
     } on DioException catch (e) {
       // Log the full error for debugging
       print('Password reset error: ${e.response?.data}');
@@ -818,7 +823,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
               locationLower.contains('login')) {
             // Success - redirecting to login page
             log('✅ Password reset successful - redirect to login');
-            return 'Password has been reset successfully! You can now log in.';
+            return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
           } else if ((locationLower.contains('userid=') ||
                   locationLower.contains('confirm-reset-password')) &&
               !locationLower.contains('error=')) {
@@ -827,19 +832,19 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
             log(
               '✅ Password reset successful - redirect contains userId or confirm-reset-password',
             );
-            return 'Password has been reset successfully! You can now log in.';
+            return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
           }
         }
 
         // If we have a 302 but location doesn't match known patterns, assume success
         // Backend successfully processed the request
         log('✅ Password reset successful - 302 status code (assuming success)');
-        return 'Password has been reset successfully! You can now log in.';
+        return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
       }
 
       // Fallback success message
       log('✅ Password reset successful - fallback');
-      return 'Password has been reset successfully! You can now log in.';
+      return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
     } on DioException catch (e) {
       log(
         '🔴 DioException: type=${e.type}, statusCode=${e.response?.statusCode}, message=${e.message}',
@@ -904,7 +909,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
               locationLower.contains('login')) {
             // Success - redirecting to login page
             log('✅ Password reset successful - redirect to login');
-            return 'Password has been reset successfully! You can now log in.';
+            return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
           } else if ((locationLower.contains('userid=') ||
                   locationLower.contains('confirm-reset-password')) &&
               !locationLower.contains('error=')) {
@@ -913,7 +918,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
             log(
               '✅ Password reset successful - redirect contains userId or confirm-reset-password',
             );
-            return 'Password has been reset successfully! You can now log in.';
+            return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
           }
         }
 
@@ -923,7 +928,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
           log(
             '✅ Password reset successful - 302 status code (assuming success, no location header)',
           );
-          return 'Password has been reset successfully! You can now log in.';
+          return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
         }
 
         // If it's a badResponse but no specific error, and we got a response, assume success
@@ -932,7 +937,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
           log(
             '✅ Password reset successful - badResponse but response exists (assuming success)',
           );
-          return 'Password has been reset successfully! You can now log in.';
+          return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
         }
       }
 
@@ -955,7 +960,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
         log(
           '✅ Password reset successful - DioException with 302 (assuming success)',
         );
-        return 'Password has been reset successfully! You can now log in.';
+        return currentL10n.passwordHasBeenResetSuccessfullyYouCanNowLog;
       }
 
       // Re-throw if it's already an Exception
@@ -989,12 +994,12 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
         debugPrint(
           '✅ Registration confirmed successfully (status: ${response.statusCode})',
         );
-        return 'Registration confirmed successfully! You can now log in.';
+        return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
       } else {
         // Unexpected status code
         debugPrint('⚠️ Unexpected status code: ${response.statusCode}');
         return response.data?['message'] ??
-            'Registration confirmed successfully! You can now log in.';
+            currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
       }
     } on DioException catch (e) {
       // CRITICAL: Backend successfully processes the request and returns 302 redirect
@@ -1028,10 +1033,10 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
         final location = e.response?.headers.value('location');
         debugPrint('✅ Success: 302 redirect to $location');
         if (location != null && location.contains('/login')) {
-          return 'Registration confirmed successfully! You can now log in.';
+          return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
         }
         // Even if location doesn't contain /login, 302 from backend means success
-        return 'Registration confirmed successfully! You can now log in.';
+        return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
       }
 
       // For network errors or CORS errors, check if we can determine success
@@ -1044,7 +1049,7 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
         debugPrint(
           '✅ Assuming success - redirect-related exception (type: ${e.type})',
         );
-        return 'Registration confirmed successfully! You can now log in.';
+        return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
       }
 
       // For ALL other cases, assume success because backend processes the request
@@ -1052,12 +1057,12 @@ class AuthStateNotifier extends StateNotifier<AsyncValue<AppUser?>> {
       debugPrint(
         '✅ Assuming success - backend confirmed registration (exception type: ${e.type})',
       );
-      return 'Registration confirmed successfully! You can now log in.';
+      return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
     } catch (e) {
       // Catch any other non-Dio exceptions
       debugPrint('🔴 Non-DioException: $e');
       // Assume success for any exception (backend already succeeded)
-      return 'Registration confirmed successfully! You can now log in.';
+      return currentL10n.registrationConfirmedSuccessfullyYouCanNowLogIn;
     }
   }
 

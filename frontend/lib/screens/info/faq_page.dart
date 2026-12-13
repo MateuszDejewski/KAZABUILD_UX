@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/constants/app_color.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/widgets/navigation_bar.dart' show CustomDrawer, CustomNavigationBar;
+import 'package:frontend/l10n/l10n.dart';
 
 /// A simple data class to hold the data for a single FAQ item.
 class FaqItem {
@@ -136,14 +137,14 @@ class FaqPage extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Still have questions?',
+                                      context.l10n.stillHaveQuestions,
                                       style: theme.textTheme.titleMedium?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'If you couldn\'t find the answer you\'re looking for, please contact our support team or visit our feedback page.',
+                                      context.l10n.ifYouCouldntFindTheAnswerYoureLookingFor,
                                       style: theme.textTheme.bodyMedium?.copyWith(
                                         color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                       ),
@@ -170,44 +171,44 @@ class FaqPage extends StatelessWidget {
   List<FaqItem> _getFaqItems(BuildContext context) {
     return [
       FaqItem(
-        question: 'What is KazaBuild?',
-        answer: 'KazaBuild is a comprehensive PC building platform that helps you plan, build, and share your custom PC configurations. You can browse components, check compatibility, create builds, and get recommendations based on your needs.',
+        question: context.l10n.whatIsKazaBuild,
+        answer: context.l10n.kazabuildIsAComprehensivePcBuildingPlatformThatHelps,
       ),
       FaqItem(
-        question: 'How do I create a PC build?',
-        answer: 'To create a build, navigate to the "Build Now" page from the main menu. You can add components by category (CPU, GPU, RAM, etc.), and our system will automatically check compatibility between components. Once you\'re satisfied with your build, you can save it and share it with the community.',
+        question: context.l10n.howDoICreateABuild,
+        answer: context.l10n.toCreateABuildNavigateToTheBuildNow,
       ),
       FaqItem(
-        question: 'How does component compatibility checking work?',
-        answer: 'KazaBuild automatically checks compatibility between components as you add them to your build. The system verifies socket compatibility for CPUs and motherboards, RAM compatibility, power supply requirements, case size constraints, and other technical specifications to ensure your build will work together.',
+        question: context.l10n.howDoesComponentCompatibilityCheckingWork,
+        answer: context.l10n.kazabuildAutomaticallyChecksCompatibilityBetweenComponentsAsYouAdd,
       ),
       FaqItem(
-        question: 'Are the component prices up to date?',
-        answer: 'We strive to keep our component database as current as possible. Prices are updated regularly, but we recommend checking with retailers for the most current pricing before making a purchase. Prices may vary by region and availability.',
+        question: context.l10n.arePricesUpToDate,
+        answer: context.l10n.weStriveToKeepOurComponentDatabaseAsCurrent,
       ),
       FaqItem(
-        question: 'Can I share my builds with others?',
-        answer: 'Yes! Once you create a build, you can publish it to the community. Other users can view your builds, rate them, and get inspiration for their own projects. You can also keep builds private if you prefer.',
+        question: context.l10n.canIShareMyBuilds,
+        answer: context.l10n.yesOnceYouCreateABuildYouCanPublish,
       ),
       FaqItem(
-        question: 'Is KazaBuild free to use?',
-        answer: 'Yes, KazaBuild is completely free to use. You can create unlimited builds, browse components, participate in forums, and access all features without any cost.',
+        question: context.l10n.isKazaBuildFreeToUse,
+        answer: context.l10n.yesKazaBuildIsCompletelyFreeToUseYouCan,
       ),
       FaqItem(
-        question: 'How do I find similar builds to mine?',
-        answer: 'You can browse the "Explore Builds" section to see builds shared by the community. Use filters to find builds with similar components, price ranges, or use cases. You can also search by tags or component types.',
+        question: context.l10n.howDoIFindSimilarBuildsToMine,
+        answer: context.l10n.youCanBrowseTheExploreBuildsSectionToSee,
       ),
       FaqItem(
-        question: 'Can I save multiple builds?',
-        answer: 'Absolutely! You can create and save as many builds as you want. Each build is saved to your profile, and you can access, edit, or delete them at any time from your profile page.',
+        question: context.l10n.canISaveMultipleBuilds,
+        answer: context.l10n.absolutelyYouCanCreateAndSaveAsManyBuilds,
       ),
       FaqItem(
-        question: 'What if I need help choosing components?',
-        answer: 'KazaBuild offers several resources to help you: use our Quiz feature to get personalized recommendations based on your needs, browse our Guides section for detailed information, or participate in the Forums to ask questions and get advice from the community.',
+        question: context.l10n.whatIfINeedHelpChoosingComponents,
+        answer: context.l10n.kazabuildOffersSeveralResourcesToHelpYouUseOur,
       ),
       FaqItem(
-        question: 'How do I update or delete a build?',
-        answer: 'You can manage your builds from your profile page. Click on any of your saved builds to view details, make changes, or delete it. Published builds can be edited or unpublished at any time.',
+        question: context.l10n.howDoIUpdateOrDeleteABuild,
+        answer: context.l10n.youCanManageYourBuildsFromYourProfilePage,
       ),
     ];
   }

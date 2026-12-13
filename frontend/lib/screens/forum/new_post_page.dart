@@ -19,6 +19,7 @@ import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/models/api_constants.dart';
 import '../../core/constants/app_color.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 
 /// A page for creating a new forum post or editing an existing one.
@@ -99,7 +100,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error loading post: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.errorLoadingPost2(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
           ),
         );
@@ -114,9 +115,9 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
     final build = await ref.read(buildDetailProvider(widget.buildId!).future);
 
     setState(() {
-      _titleController.text = "Check out my new build: ${build.name}";
+      _titleController.text = context.l10n.checkOutMyNewBuild(build.name);
       _contentController.text =
-          "I just finished planning my new PC build and wanted to share it with the community!\n\n**Build Name:** ${build.name}\n**Description:** ${build.description ?? 'N/A'}\n\nLet me know what you think!";
+          context.l10n.iJustFinishedPlanningMyNewPcBuildAnd(build.name, build.description ?? context.l10n.nA);
       _selectedTopic = 'Show Off Your Build';
     });
   }
@@ -170,8 +171,8 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
           if (_selectedImages.length > 5) {
             _selectedImages.removeRange(5, _selectedImages.length);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Maximum 5 images allowed. Only first 5 will be uploaded.'),
+              SnackBar(
+                content: Text(context.l10n.maximum5ImagesAllowedOnlyFirst5WillBe),
                 backgroundColor: Colors.orange,
               ),
             );
@@ -212,7 +213,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
     final user = ref.read(authProvider).valueOrNull;
     if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('You must be logged in to post.')),
+        SnackBar(content: Text(context.l10n.youMustBeLoggedInToPost)),
       );
       return;
     }
@@ -254,16 +255,16 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
           barrierDismissible: false,
           builder: (dialogContext) => AlertDialog(
             icon: const Icon(Icons.check_circle, color: Colors.green, size: 48),
-            title: const Text(
-              'Success!',
+            title: Text(
+              context.l10n.success,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
             ),
-            content: const Text(
-              'Your post has been updated successfully!',
+            content: Text(
+              context.l10n.yourPostHasBeenUpdatedSuccessfully,
               style: TextStyle(fontSize: 16),
             ),
             actions: [
@@ -275,7 +276,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                   backgroundColor: Colors.green,
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 ),
-                child: const Text('OK', style: TextStyle(fontSize: 16)),
+                child: Text(context.l10n.ok, style: TextStyle(fontSize: 16)),
               ),
             ],
           ),
@@ -316,16 +317,16 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
         barrierDismissible: false,
         builder: (dialogContext) => AlertDialog(
           icon: const Icon(Icons.check_circle, color: Colors.green, size: 48),
-          title: const Text(
-            'Success!',
+          title: Text(
+            context.l10n.success,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.green,
             ),
           ),
-          content: const Text(
-            'Your post has been created successfully!',
+          content: Text(
+            context.l10n.yourPostHasBeenCreatedSuccessfully,
             style: TextStyle(fontSize: 16),
           ),
           actions: [
@@ -338,7 +339,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                 backgroundColor: Colors.green,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),
-              child: const Text('OK', style: TextStyle(fontSize: 16)),
+              child: Text(context.l10n.ok, style: TextStyle(fontSize: 16)),
             ),
           ],
         ),
@@ -366,7 +367,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to create post: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToCreatePost(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 4),
           ),
@@ -452,7 +453,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                       ),
                                     ),
                                     child: Text(
-                                      'COMMUNITY FORUM',
+                                      context.l10n.communityForum,
                                       style: theme.textTheme.labelLarge?.copyWith(
                                         fontWeight: FontWeight.w900,
                                         color: isDarkMode ? AppColorsDark.textNeon : AppColorsLight.textNeon,
@@ -465,7 +466,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                   
                                   // Main Title
                                   Text(
-                                    widget.postId != null ? 'Edit Post' : 'Start Discussion',
+                                    widget.postId != null ? context.l10n.editPost : context.l10n.startDiscussion,
                                     style: theme.textTheme.displayLarge?.copyWith(
                                       fontWeight: FontWeight.w900,
                                       fontSize: isMobile ? 32 : 42,
@@ -478,8 +479,8 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                   
                                   Text(
                                     widget.postId != null
-                                        ? 'Update your post content'
-                                        : 'Share your thoughts with the community',
+                                        ? context.l10n.updateYourPostContent
+                                        : context.l10n.shareYourThoughtsWithTheCommunity,
                                     style: theme.textTheme.titleLarge?.copyWith(
                                       fontSize: isMobile ? 14 : 16,
                                       color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -519,15 +520,15 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                         color: isDarkMode ? Colors.white : Colors.black87,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Post Title',
+                                        labelText: context.l10n.postTitle,
                                         labelStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                                         ),
-                                        hintText: 'Enter a catchy title for your post...',
+                                        hintText: context.l10n.enterACatchyTitleForYourPost,
                                         hintStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                                         ),
-                                        helperText: 'Choose a clear and descriptive title that summarizes your post',
+                                        helperText: context.l10n.chooseAClearAndDescriptiveTitleThatSummarizesYour,
                                         helperStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                                           fontSize: 12,
@@ -567,7 +568,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                         ),
                                       ),
                                       validator: (value) =>
-                                          value == null || value.isEmpty ? 'Title cannot be empty' : null,
+                                          value == null || value.isEmpty ? context.l10n.titleCannotBeEmpty : null,
                                     ),
                                   ),
                                   const SizedBox(height: 20),
@@ -591,7 +592,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                         color: isDarkMode ? Colors.white : Colors.black87,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Topic',
+                                        labelText: context.l10n.topic,
                                         labelStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                                         ),
@@ -635,7 +636,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                           .map((topic) => DropdownMenuItem(
                                                 value: topic,
                                                 child: Text(
-                                                  topic,
+                                                  context.l10n.label(topic),
                                                   style: TextStyle(
                                                     color: isDarkMode ? Colors.white : Colors.black87,
                                                   ),
@@ -670,15 +671,15 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                         color: isDarkMode ? Colors.white : Colors.black87,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: 'Content',
+                                        labelText: context.l10n.content,
                                         labelStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                                         ),
-                                        hintText: 'Write your post content here...',
+                                        hintText: context.l10n.writeYourPostContentHere,
                                         hintStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                                         ),
-                                        helperText: 'Share your thoughts, questions, or experiences. You can also attach images below.',
+                                        helperText: context.l10n.shareYourThoughtsQuestionsOrExperiencesYouCanAlso,
                                         helperStyle: TextStyle(
                                           color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                                           fontSize: 12,
@@ -712,7 +713,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                       ),
                                       maxLines: 12,
                                       validator: (value) => value == null || value.isEmpty
-                                          ? 'Content cannot be empty'
+                                          ? context.l10n.contentCannotBeEmpty
                                           : null,
                                     ),
                                   ),
@@ -745,7 +746,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                               ),
                                               const SizedBox(width: 8),
                                               Text(
-                                                'Attach Images',
+                                                context.l10n.attachImages,
                                                 style: theme.textTheme.titleMedium?.copyWith(
                                                   fontWeight: FontWeight.w600,
                                                   color: isDarkMode ? Colors.white : Colors.black87,
@@ -761,7 +762,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                                     color: isDarkMode ? AppColorsDark.textNeon : AppColorsLight.textNeon,
                                                   ),
                                                   label: Text(
-                                                    'Add Images',
+                                                    context.l10n.addImages2,
                                                     style: TextStyle(
                                                       color: isDarkMode ? AppColorsDark.textNeon : AppColorsLight.textNeon,
                                                       fontWeight: FontWeight.w600,
@@ -784,7 +785,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                           if (_selectedImages.isNotEmpty) ...[
                                             const SizedBox(height: 12),
                                             Text(
-                                              '${_selectedImages.length} image${_selectedImages.length > 1 ? 's' : ''} selected',
+                                              context.l10n.imagesSelected(_selectedImages.length),
                                               style: theme.textTheme.bodySmall?.copyWith(
                                                 color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                               ),
@@ -888,7 +889,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                             ),
                                           ),
                                           child: Text(
-                                            'Cancel',
+                                            context.l10n.cancel,
                                             style: TextStyle(
                                               color: isDarkMode ? Colors.white : Colors.black87,
                                             ),
@@ -928,7 +929,7 @@ class _NewPostPageState extends ConsumerState<NewPostPage> with TickerProviderSt
                                                     ),
                                                     const SizedBox(width: 8),
                                                     Text(
-                                                      widget.postId != null ? 'Update Post' : 'Submit Post',
+                                                      widget.postId != null ? context.l10n.updatePost : context.l10n.submitPost,
                                                       style: const TextStyle(
                                                         color: Colors.black,
                                                         fontWeight: FontWeight.bold,

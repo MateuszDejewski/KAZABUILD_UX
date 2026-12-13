@@ -18,6 +18,8 @@ import 'package:frontend/models/forum_model.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/widgets/authenticated_image.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 /// Provider to fetch a user's profile by ID
 final userProfileProvider = FutureProvider.family<AppUser?, String>((ref, userId) async {
@@ -99,7 +101,7 @@ class ProfilePage extends ConsumerWidget {
           
           // Otherwise show current user's profile
           if (currentUser == null) {
-            return const Center(child: Text('Not logged in.'));
+            return Center(child: Text(context.l10n.notLoggedIn));
           }
           
           return Column(
@@ -148,7 +150,7 @@ class ProfilePage extends ConsumerWidget {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Error loading profile: $err')),
+        error: (err, stack) => Center(child: Text(context.l10n.errorLoadingProfile(getUserFriendlyError(err)))),
       ),
     );
   }
@@ -171,8 +173,8 @@ class ProfilePage extends ConsumerWidget {
           return Column(
             children: [
               CustomNavigationBar(scaffoldKey: scaffoldKey),
-              const Expanded(
-                child: Center(child: Text('User not found.')),
+              Expanded(
+                child: Center(child: Text(context.l10n.userNotFound)),
               ),
             ],
           );
@@ -256,7 +258,7 @@ class ProfilePage extends ConsumerWidget {
       error: (err, stack) => Column(
         children: [
           CustomNavigationBar(scaffoldKey: scaffoldKey),
-          Expanded(child: Center(child: Text('Error loading profile: $err'))),
+          Expanded(child: Center(child: Text(context.l10n.errorLoadingProfile(getUserFriendlyError(err))))),
         ],
       ),
     );
@@ -390,7 +392,7 @@ class ProfilePage extends ConsumerWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'About',
+                            context.l10n.about,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: theme.colorScheme.primary,
@@ -426,7 +428,7 @@ class ProfilePage extends ConsumerWidget {
                             width: double.infinity,
                             child: _ActionButton(
                               icon: Icons.settings_rounded,
-                              label: 'Settings',
+                              label: context.l10n.settings,
                               onPressed: () => context.push('/settings'),
                               isPrimary: true,
                               theme: theme,
@@ -437,7 +439,7 @@ class ProfilePage extends ConsumerWidget {
                             width: double.infinity,
                             child: _ActionButton(
                               icon: Icons.logout_rounded,
-                              label: 'Sign Out',
+                              label: context.l10n.signOut,
                               onPressed: () async {
                                 await ref.read(authProvider.notifier).signOut();
                               },
@@ -455,7 +457,7 @@ class ProfilePage extends ConsumerWidget {
                         Flexible(
                           child: _ActionButton(
                             icon: Icons.settings_rounded,
-                            label: 'Settings',
+                            label: context.l10n.settings,
                             onPressed: () => context.push('/settings'),
                             isPrimary: true,
                             theme: theme,
@@ -465,7 +467,7 @@ class ProfilePage extends ConsumerWidget {
                         Flexible(
                           child: _ActionButton(
                             icon: Icons.logout_rounded,
-                            label: 'Sign Out',
+                            label: context.l10n.signOut,
                             onPressed: () async {
                               await ref.read(authProvider.notifier).signOut();
                             },
@@ -490,7 +492,7 @@ class ProfilePage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       _ActionButton(
                         icon: Icons.edit_rounded,
-                        label: 'Edit User',
+                        label: context.l10n.editUser,
                         onPressed: () {
                           // Navigate to settings page with userId query parameter
                           final settingsUrl = '/settings?userId=${user.uid}';
@@ -593,7 +595,7 @@ class ProfilePage extends ConsumerWidget {
                         context.push('/build-now');
                       },
                       icon: const Icon(Icons.add_rounded, size: 20),
-                      label: const Text('New Build'),
+                      label: Text(context.l10n.newBuild),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 24,
@@ -650,7 +652,7 @@ class ProfilePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Could not load builds',
+                  context.l10n.couldNotLoadBuilds,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: theme.colorScheme.error,
                   ),
@@ -710,7 +712,7 @@ class ProfilePage extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isOwnProfile ? 'My Forum Posts' : 'Forum Posts',
+                          isOwnProfile ? context.l10n.myForumPosts : context.l10n.forumPosts,
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: theme.colorScheme.onSurface,
@@ -773,7 +775,7 @@ class ProfilePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Could not load forum posts',
+                  context.l10n.couldNotLoadForumPosts,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: theme.colorScheme.error,
                   ),
@@ -827,7 +829,7 @@ class ProfilePage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'No forum posts yet',
+            context.l10n.noForumPostsYet,
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
               color: theme.colorScheme.onSurface,
@@ -836,8 +838,8 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 12),
           Text(
             isOwnProfile
-                ? 'Start a discussion in the forum!'
-                : 'This user hasn\'t posted in the forum yet.',
+                ? context.l10n.startADiscussionInTheForum
+                : context.l10n.thisUserHasntPostedInTheForumYet,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -850,7 +852,7 @@ class ProfilePage extends ConsumerWidget {
                 context.push('/forums');
               },
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Go to Forum'),
+              label: Text(context.l10n.goToForum),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
@@ -900,7 +902,7 @@ class ProfilePage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'No builds yet',
+            context.l10n.noBuildsYet,
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
               color: theme.colorScheme.onSurface,
@@ -908,7 +910,7 @@ class ProfilePage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Create your first PC build to get started!',
+            context.l10n.createYourFirstPcBuildToGetStarted,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -922,7 +924,7 @@ class ProfilePage extends ConsumerWidget {
                 context.push('/build-now');
               },
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Create Your First Build'),
+              label: Text(context.l10n.createYourFirstBuild),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 32,
@@ -975,8 +977,8 @@ class _FollowButton extends ConsumerWidget {
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Unfollowed successfully'),
+                      SnackBar(
+                        content: Text(context.l10n.unfollowedSuccessfully),
                         backgroundColor: Colors.green,
                       ),
                     );
@@ -984,8 +986,8 @@ class _FollowButton extends ConsumerWidget {
                 } else {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Error: Follow relationship not found'),
+                      SnackBar(
+                        content: Text(context.l10n.errorFollowRelationshipNotFound),
                         backgroundColor: Colors.red,
                       ),
                     );
@@ -1000,8 +1002,8 @@ class _FollowButton extends ConsumerWidget {
 
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Followed successfully'),
+                    SnackBar(
+                      content: Text(context.l10n.followedSuccessfully),
                       backgroundColor: Colors.green,
                     ),
                   );
@@ -1011,7 +1013,7 @@ class _FollowButton extends ConsumerWidget {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Error: ${e.toString()}'),
+                    content: Text(context.l10n.error3(getUserFriendlyError(e))),
                     backgroundColor: Colors.red,
                   ),
                 );
@@ -1019,7 +1021,7 @@ class _FollowButton extends ConsumerWidget {
             }
           },
           icon: Icon(isFollowing ? Icons.person_remove : Icons.person_add),
-          label: Text(isFollowing ? 'Unfollow' : 'Follow'),
+          label: Text(isFollowing ? context.l10n.unfollow : context.l10n.follow),
           style: FilledButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
             shape: RoundedRectangleBorder(
@@ -1038,7 +1040,7 @@ class _FollowButton extends ConsumerWidget {
           ref.invalidate(isFollowingProvider(followedUserId));
         },
         icon: const Icon(Icons.refresh),
-        label: const Text('Retry'),
+        label: Text(context.l10n.retry),
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -1140,7 +1142,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
             ),
             const SizedBox(height: 8),
             Text(
-              'No Image',
+              context.l10n.noImage,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant.withValues(
                   alpha: 0.5,
@@ -1206,7 +1208,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                   // Components Header
                   if (buildData.components.isNotEmpty)
                     Text(
-                      'Components',
+                      context.l10n.components,
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w600,
                         color: theme.colorScheme.onSurfaceVariant,
@@ -1221,7 +1223,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                   Expanded(
                     child: buildData.components.isEmpty
                         ? Text(
-                            'No components',
+                            context.l10n.noComponents,
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontSize: 11,
                               color: theme.colorScheme.onSurfaceVariant,
@@ -1294,8 +1296,8 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                                         ),
                                         child: Text(
                                           _showAllComponents
-                                              ? 'Show less'
-                                              : '+ ${buildData.components.length - 5} more',
+                                              ? context.l10n.showLess
+                                              : context.l10n.moreCount(buildData.components.length - 5),
                                           style: theme.textTheme.labelSmall
                                               ?.copyWith(
                                                 color:
@@ -1329,7 +1331,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                           Text(
                             buildData.averageRating > 0
                                 ? buildData.averageRating.toStringAsFixed(1)
-                                : 'New',
+                                : context.l10n.newText,
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w600,
                               color: theme.colorScheme.onSurface,
@@ -1353,7 +1355,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              buildData.status,
+                              context.l10n.label(buildData.status),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: _getStatusColor(buildData.status, theme),
                                 fontWeight: FontWeight.w600,
@@ -1414,21 +1416,21 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Build'),
-        content: const Text(
-          'Are you sure you want to delete this build? This action cannot be undone.',
+        title: Text(context.l10n.deleteBuild),
+        content: Text(
+          context.l10n.areYouSureYouWantToDeleteThisBuild,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: theme.colorScheme.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -1444,8 +1446,8 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
 
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Build deleted successfully'),
+            SnackBar(
+              content: Text(context.l10n.buildDeletedSuccessfully),
               backgroundColor: Colors.green,
             ),
           );
@@ -1454,7 +1456,7 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Error deleting build: ${e.toString()}'),
+              content: Text(context.l10n.errorDeletingBuild(getUserFriendlyError(e))),
               backgroundColor: Colors.red,
             ),
           );
@@ -1467,25 +1469,25 @@ class _BuildCardState extends ConsumerState<_BuildCard> {
   String _getComponentTypeShortName(ComponentType type) {
     switch (type) {
       case ComponentType.cpu:
-        return 'CPU';
+        return context.l10n.cpu;
       case ComponentType.gpu:
-        return 'GPU';
+        return context.l10n.gpu;
       case ComponentType.motherboard:
-        return 'MB';
+        return context.l10n.mb;
       case ComponentType.ram:
-        return 'RAM';
+        return context.l10n.ram;
       case ComponentType.storage:
-        return 'SSD';
+        return context.l10n.ssd;
       case ComponentType.psu:
-        return 'PSU';
+        return context.l10n.psu;
       case ComponentType.cooler:
-        return 'Cooler';
+        return context.l10n.cooler;
       case ComponentType.caseFan:
-        return 'Fan';
+        return context.l10n.fan;
       case ComponentType.pcCase:
-        return 'Case';
+        return context.l10n.pcCase;
       case ComponentType.monitor:
-        return 'Monitor';
+        return context.l10n.monitor;
     }
   }
 
@@ -1578,7 +1580,7 @@ class _ForumPostCard extends ConsumerWidget {
                         context.go('/forums/${post.id}/edit');
                       },
                       icon: const Icon(Icons.edit_outlined, size: 18),
-                      tooltip: 'Edit Forum Post',
+                      tooltip: context.l10n.editForumPost,
                       style: IconButton.styleFrom(
                         padding: const EdgeInsets.all(6),
                         minimumSize: const Size(32, 32),
@@ -1591,15 +1593,15 @@ class _ForumPostCard extends ConsumerWidget {
                         final confirmed = await showDialog<bool>(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text('Delete Forum Post'),
-                            content: const Text(
-                              'Are you sure you want to delete this forum post? This action cannot be undone.',
+                            title: Text(context.l10n.deleteForumPost),
+                            content: Text(
+                              context.l10n.areYouSureYouWantToDeleteThisForum,
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () =>
                                     Navigator.of(context).pop(false),
-                                child: const Text('Cancel'),
+                                child: Text(context.l10n.cancel),
                               ),
                               TextButton(
                                 onPressed: () =>
@@ -1607,7 +1609,7 @@ class _ForumPostCard extends ConsumerWidget {
                                 style: TextButton.styleFrom(
                                   foregroundColor: theme.colorScheme.error,
                                 ),
-                                child: const Text('Delete'),
+                                child: Text(context.l10n.delete),
                               ),
                             ],
                           ),
@@ -1625,9 +1627,9 @@ class _ForumPostCard extends ConsumerWidget {
 
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
+                                SnackBar(
                                   content: Text(
-                                    'Forum post deleted successfully',
+                                    context.l10n.forumPostDeletedSuccessfully,
                                   ),
                                   backgroundColor: Colors.green,
                                 ),
@@ -1638,7 +1640,7 @@ class _ForumPostCard extends ConsumerWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'Error deleting forum post: ${e.toString()}',
+                                    context.l10n.errorDeletingForumPost(getUserFriendlyError(e)),
                                   ),
                                   backgroundColor: Colors.red,
                                 ),
@@ -1652,7 +1654,7 @@ class _ForumPostCard extends ConsumerWidget {
                         size: 18,
                         color: theme.colorScheme.error,
                       ),
-                      tooltip: 'Delete Forum Post',
+                      tooltip: context.l10n.deleteForumPost,
                       style: IconButton.styleFrom(
                         padding: const EdgeInsets.all(6),
                         minimumSize: const Size(32, 32),
@@ -1749,13 +1751,13 @@ class _ForumPostCard extends ConsumerWidget {
     if (difference.inDays == 0) {
       if (difference.inHours == 0) {
         if (difference.inMinutes == 0) {
-          return 'Just now';
+          return currentL10n.justNow;
         }
-        return '${difference.inMinutes}m ago';
+        return currentL10n.mAgo(difference.inMinutes);
       }
-      return '${difference.inHours}h ago';
+      return currentL10n.hAgo(difference.inHours);
     } else if (difference.inDays < 7) {
-      return '${difference.inDays}d ago';
+      return currentL10n.dAgo(difference.inDays);
     } else {
       return '${date.day}/${date.month}/${date.year}';
     }

@@ -14,6 +14,8 @@ import 'package:frontend/models/quiz_provider.dart';
 import 'package:frontend/screens/builder/build_now_page.dart'
     show buildProvider;
 import 'package:frontend/widgets/navigation_bar.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 class QuizResultsPage extends ConsumerWidget {
   const QuizResultsPage({super.key});
@@ -42,7 +44,7 @@ class QuizResultsPage extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Sign in to view your personalized recommendations.',
+                      context.l10n.signInToViewYourPersonalizedRecommendations,
                       style: theme.textTheme.titleMedium,
                       textAlign: TextAlign.center,
                     ),
@@ -106,7 +108,7 @@ class _ResultsBody extends StatelessWidget {
             children: [
               const SizedBox(height: 12),
               Text(
-                'Your Recommended Builds',
+                context.l10n.yourRecommendedBuilds,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.displaySmall?.copyWith(
                   fontWeight: FontWeight.w800,
@@ -115,7 +117,7 @@ class _ResultsBody extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Based on your preferences, we\'ve curated these builds for you',
+                context.l10n.basedOnYourPreferencesWeveCuratedTheseBuildsFor,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: Colors.white.withOpacity(0.7),
@@ -142,8 +144,8 @@ class _ResultsBody extends StatelessWidget {
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
-                  'Build Your Own PC',
+                child: Text(
+                  context.l10n.buildYourOwnPc,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                 ),
               ),
@@ -183,8 +185,8 @@ class _BuildGrid extends StatelessWidget {
 
       if (components.isEmpty) {
         messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Unable to load components for this build.'),
+          SnackBar(
+            content: Text(currentL10n.unableToLoadComponentsForThisBuild),
           ),
         );
         return;
@@ -200,7 +202,7 @@ class _BuildGrid extends StatelessWidget {
       }
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Failed to open build: $e')),
+        SnackBar(content: Text(currentL10n.failedToOpenBuild(getUserFriendlyError(e)))),
       );
     } finally {
       if (dialogShown && Navigator.of(context, rootNavigator: true).canPop()) {
@@ -268,13 +270,13 @@ class _EmptyRecommendations extends StatelessWidget {
         Icon(Icons.search_off, size: 64, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(
-          'No builds were generated for your answers.',
+          context.l10n.noBuildsWereGeneratedForYourAnswers,
           style: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 12),
         Text(
-          'Try adjusting your preferences and run the quiz again.',
+          context.l10n.tryAdjustingYourPreferencesAndRunTheQuizAgain,
           style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white70),
           textAlign: TextAlign.center,
         ),
@@ -297,25 +299,25 @@ class _BuildCard extends StatelessWidget {
   String _componentTypeLabel(ComponentType type) {
     switch (type) {
       case ComponentType.cpu:
-        return 'CPU';
+        return currentL10n.cpu;
       case ComponentType.gpu:
-        return 'GPU';
+        return currentL10n.gpu;
       case ComponentType.motherboard:
-        return 'Motherboard';
+        return currentL10n.motherboard;
       case ComponentType.ram:
-        return 'RAM';
+        return currentL10n.ram;
       case ComponentType.storage:
-        return 'Storage';
+        return currentL10n.storage;
       case ComponentType.psu:
-        return 'PSU';
+        return currentL10n.psu;
       case ComponentType.cooler:
-        return 'Cooler';
+        return currentL10n.cooler;
       case ComponentType.caseFan:
-        return 'Case Fan';
+        return currentL10n.caseFan;
       case ComponentType.pcCase:
-        return 'Case';
+        return currentL10n.pcCase;
       case ComponentType.monitor:
-        return 'Monitor';
+        return currentL10n.monitor;
     }
   }
 
@@ -331,14 +333,14 @@ class _BuildCard extends StatelessWidget {
 
     if (isLoading) {
       return Text(
-        'Loading components...',
+        currentL10n.loadingComponents,
         style: textStyle.copyWith(color: Colors.white.withOpacity(0.7)),
       );
     }
 
     if (components.isEmpty) {
       return Text(
-        'Components unavailable',
+        currentL10n.componentsUnavailable,
         style: textStyle.copyWith(color: Colors.white.withOpacity(0.7)),
       );
     }
@@ -445,7 +447,7 @@ class _BuildCard extends StatelessWidget {
                 Text(
                   buildData.description?.isNotEmpty == true
                       ? buildData.description!
-                      : 'A balanced build tailored to your preferences.',
+                      : context.l10n.aBalancedBuildTailoredToYourPreferences,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -455,8 +457,8 @@ class _BuildCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text(
-                  'All components',
+                Text(
+                  context.l10n.allComponents,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 13,
@@ -492,8 +494,8 @@ class _BuildCard extends StatelessWidget {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'View Details',
+                        : Text(
+                            context.l10n.viewDetails,
                             style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                   ),
@@ -524,14 +526,14 @@ class _ResultsError extends StatelessWidget {
           const Icon(Icons.error_outline, size: 56),
           const SizedBox(height: 16),
           Text(
-            'Unable to load your builds.\n${error.toString()}',
+            context.l10n.unableToLoadYourBuilds(getUserFriendlyError(error)),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh),
-            label: const Text('Retry'),
+            label: Text(context.l10n.retry),
           ),
         ],
       ),

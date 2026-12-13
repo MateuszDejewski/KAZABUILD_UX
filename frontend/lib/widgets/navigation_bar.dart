@@ -16,6 +16,7 @@ import 'package:frontend/widgets/app_bar_actions.dart';
 import 'package:frontend/widgets/authenticated_image.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/models/notification_provider.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A simple data class to represent a PC part in the dropdown menu.
 class PcPart {
@@ -145,7 +146,7 @@ class CustomNavigationBar extends ConsumerWidget {
                         ref.invalidate(authProvider);
                       },
                       child: Tooltip(
-                        message: 'Click to retry',
+                        message: context.l10n.clickToRetry,
                         child: const _SignInArea(),
                       ),
                     );

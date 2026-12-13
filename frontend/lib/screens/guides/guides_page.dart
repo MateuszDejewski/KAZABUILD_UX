@@ -15,6 +15,7 @@ import 'package:frontend/screens/guides/guide_detail_page.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main widget for the guides page.
 class GuidesPage extends ConsumerStatefulWidget {
@@ -259,7 +260,7 @@ class _GuidesPageState extends ConsumerState<GuidesPage> {
                   controller: _searchController,
                   onChanged: (value) => setState(() => _searchQuery = value),
                   decoration: InputDecoration(
-                    hintText: 'Search guides...',
+                    hintText: context.l10n.searchGuides,
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchQuery.isEmpty
                         ? null
@@ -294,7 +295,9 @@ class _GuidesPageState extends ConsumerState<GuidesPage> {
                         selected: isSelected,
                         onSelected: (selected) {
                           setState(() {
-                            _selectedCategory = category;
+                            // null means "all", independently of the language
+                            _selectedCategory =
+                                category == allText ? null : category;
                           });
                         },
                         selectedColor: theme.colorScheme.primary.withValues(

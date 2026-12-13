@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/models/message_model.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A service class to handle API requests related to messages.
 class MessageService {
@@ -268,7 +269,9 @@ class MessageNotifier extends StateNotifier<AsyncValue<void>> {
       state = const AsyncValue.data(null);
       // Invalidate messages providers to refetch the list.
       _ref.invalidate(messagesProvider);
-      return response.data['message'] ?? 'Message sent successfully!';
+      return localizeMessage(
+        response.data['message'] ?? currentL10n.messageSentSuccessfully,
+      );
     } catch (e) {
       state = AsyncValue.error(e, StackTrace.current);
       rethrow;
@@ -289,7 +292,9 @@ class MessageNotifier extends StateNotifier<AsyncValue<void>> {
       state = const AsyncValue.data(null);
       // Invalidate messages providers to refetch the list.
       _ref.invalidate(messagesProvider);
-      return response.data['message'] ?? 'Message updated successfully!';
+      return localizeMessage(
+        response.data['message'] ?? currentL10n.messageUpdatedSuccessfully,
+      );
     } catch (e) {
       state = AsyncValue.error(e, StackTrace.current);
       rethrow;
@@ -304,7 +309,9 @@ class MessageNotifier extends StateNotifier<AsyncValue<void>> {
       state = const AsyncValue.data(null);
       // Invalidate messages providers to refetch the list.
       _ref.invalidate(messagesProvider);
-      return response.data['message'] ?? 'Message deleted successfully!';
+      return localizeMessage(
+        response.data['message'] ?? currentL10n.messageDeletedSuccessfully,
+      );
     } catch (e) {
       state = AsyncValue.error(e, StackTrace.current);
       rethrow;

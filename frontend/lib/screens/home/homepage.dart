@@ -14,6 +14,7 @@ import 'package:frontend/screens/home/home_body.dart';
 import 'package:frontend/widgets/last_bar.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/widgets/part_categories.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main stateful widget for the homepage.
 class HomePage extends ConsumerStatefulWidget {
@@ -90,7 +91,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               context.go('/admin');
             },
             icon: const Icon(Icons.admin_panel_settings),
-            label: const Text('Admin Panel'),
+            label: Text(context.l10n.adminPanel),
             backgroundColor: Colors.orange,
             foregroundColor: Colors.white,
           );

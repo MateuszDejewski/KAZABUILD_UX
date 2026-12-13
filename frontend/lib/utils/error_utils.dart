@@ -2,6 +2,7 @@
 library;
 
 import 'package:dio/dio.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Converts technical error messages to user-friendly messages
 /// 
@@ -10,8 +11,12 @@ import 'package:dio/dio.dart';
 /// for better connection error detection.
 String getUserFriendlyError(dynamic error) {
   if (error == null) {
-    return 'An unexpected error occurred. Please try again.';
+    return currentL10n.anUnexpectedErrorOccurredPleaseTryAgain;
   }
+
+  // Messages we know have their own translation
+  final knownMessage = currentL10n.knownMessage(error.toString());
+  if (knownMessage != null) return knownMessage;
 
   // Handle DioException specifically for connection errors
   if (error is DioException) {
@@ -19,23 +24,23 @@ String getUserFriendlyError(dynamic error) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return 'The internal servers are experiencing issues. Please try to reconnect later.';
+        return currentL10n.theInternalServersAreExperiencingIssuesPleaseTryTo;
       
       case DioExceptionType.badResponse:
         final statusCode = error.response?.statusCode;
         if (statusCode == 401 || statusCode == 403) {
-          return 'You do not have permission to perform this action.';
+          return currentL10n.youDoNotHavePermissionToPerformThisAction;
         } else if (statusCode == 404) {
-          return 'The requested item could not be found.';
+          return currentL10n.theRequestedItemCouldNotBeFound;
         } else if (statusCode == 400) {
-          return 'Invalid request. Please check your input and try again.';
+          return currentL10n.invalidRequestPleaseCheckYourInputAndTryAgain;
         } else if (statusCode != null && statusCode >= 500) {
-          return 'The server encountered an error. Please try again later.';
+          return currentL10n.theServerEncounteredAnErrorPleaseTryAgainLater;
         }
-        return 'An error occurred. Please try again.';
+        return currentL10n.anErrorOccurredPleaseTryAgain;
       
       case DioExceptionType.cancel:
-        return 'The request was cancelled.';
+        return currentL10n.theRequestWasCancelled;
       
       case DioExceptionType.connectionError:
       case DioExceptionType.unknown:
@@ -47,12 +52,12 @@ String getUserFriendlyError(dynamic error) {
             errorMessage.contains('failed host lookup') ||
             errorMessage.contains('no internet') ||
             errorMessage.contains('network is unreachable')) {
-          return 'The internal servers are experiencing issues. Please try to reconnect later.';
+          return currentL10n.theInternalServersAreExperiencingIssuesPleaseTryTo;
         }
-        return 'An error occurred. Please try again.';
+        return currentL10n.anErrorOccurredPleaseTryAgain;
       
       default:
-        return 'An error occurred. Please try again.';
+        return currentL10n.anErrorOccurredPleaseTryAgain;
     }
   }
 
@@ -66,7 +71,7 @@ String getUserFriendlyError(dynamic error) {
       errorString.contains('failed host lookup') ||
       errorString.contains('no internet') ||
       errorString.contains('network is unreachable')) {
-    return 'The internal servers are experiencing issues. Please try to reconnect later.';
+    return currentL10n.theInternalServersAreExperiencingIssuesPleaseTryTo;
   }
 
   // Authentication errors
@@ -74,13 +79,13 @@ String getUserFriendlyError(dynamic error) {
       errorString.contains('401') ||
       errorString.contains('forbidden') ||
       errorString.contains('403')) {
-    return 'You do not have permission to perform this action.';
+    return currentL10n.youDoNotHavePermissionToPerformThisAction;
   }
 
   // Not found errors
   if (errorString.contains('not found') ||
       errorString.contains('404')) {
-    return 'The requested item could not be found.';
+    return currentL10n.theRequestedItemCouldNotBeFound;
   }
 
   // Server errors
@@ -88,24 +93,24 @@ String getUserFriendlyError(dynamic error) {
       errorString.contains('502') ||
       errorString.contains('503') ||
       errorString.contains('internal server error')) {
-    return 'The server encountered an error. Please try again later.';
+    return currentL10n.theServerEncounteredAnErrorPleaseTryAgainLater;
   }
 
   // Validation errors
   if (errorString.contains('validation') ||
       errorString.contains('invalid') ||
       errorString.contains('required')) {
-    return 'Please check your input and try again.';
+    return currentL10n.pleaseCheckYourInputAndTryAgain;
   }
 
   // Bad request errors
   if (errorString.contains('400') ||
       errorString.contains('bad request')) {
-    return 'Invalid request. Please check your input and try again.';
+    return currentL10n.invalidRequestPleaseCheckYourInputAndTryAgain;
   }
 
   // Generic error - don't show technical details
-  return 'An error occurred. Please try again.';
+  return currentL10n.anErrorOccurredPleaseTryAgain;
 }
 
 /// Gets a simplified error message for specific operations

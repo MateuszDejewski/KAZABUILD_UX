@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/models/forum_model.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A service class to handle API requests related to forum posts.
 class ForumService {
@@ -313,8 +314,8 @@ class ForumNotifier extends StateNotifier<AsyncValue<void>> {
       
       return {
         'message': responseData is Map<String, dynamic> 
-            ? (responseData['message'] ?? 'Post created successfully!')
-            : 'Post created successfully!',
+            ? (responseData['message'] ?? currentL10n.postCreatedSuccessfully)
+            : currentL10n.postCreatedSuccessfully,
         'id': postId,
       };
     } catch (e) {
@@ -356,8 +357,8 @@ class ForumNotifier extends StateNotifier<AsyncValue<void>> {
       final responseData = response.data;
       return {
         'message': responseData is Map<String, dynamic> 
-            ? (responseData['message'] ?? 'Post updated successfully!')
-            : 'Post updated successfully!',
+            ? (responseData['message'] ?? currentL10n.postUpdatedSuccessfully)
+            : currentL10n.postUpdatedSuccessfully,
       };
     } catch (e) {
       state = AsyncValue.error(e, StackTrace.current);

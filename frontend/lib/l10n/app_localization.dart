@@ -7,7 +7,6 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localization_en.dart';
 import 'app_localization_pl.dart';
-import 'app_localization_tr.dart';
 
 // ignore_for_file: type=lint
 
@@ -97,7 +96,6 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('pl'),
-    Locale('tr'),
   ];
 
   /// No description provided for @language.
@@ -2061,6 +2059,6223 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear Selection'**
   String get clearSelection;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @registrationSuccessfulPleaseCheckYourEmailToVerifyYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration successful! Please check your email to verify your account.'**
+  String get registrationSuccessfulPleaseCheckYourEmailToVerifyYour;
+
+  /// No description provided for @passwordResetLinkSentPleaseCheckYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link sent! Please check your email.'**
+  String get passwordResetLinkSentPleaseCheckYourEmail;
+
+  /// No description provided for @passwordHasBeenResetSuccessfullyYouCanNowLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Password has been reset successfully! You can now log in.'**
+  String get passwordHasBeenResetSuccessfullyYouCanNowLog;
+
+  /// No description provided for @registrationConfirmedSuccessfullyYouCanNowLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration confirmed successfully! You can now log in.'**
+  String get registrationConfirmedSuccessfullyYouCanNowLogIn;
+
+  /// No description provided for @postCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Post created successfully!'**
+  String get postCreatedSuccessfully;
+
+  /// No description provided for @postUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Post updated successfully!'**
+  String get postUpdatedSuccessfully;
+
+  /// No description provided for @quickRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick read'**
+  String get quickRead;
+
+  /// No description provided for @underAMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Under a minute'**
+  String get underAMinute;
+
+  /// No description provided for @minRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{round} min read'**
+  String minRead(Object round);
+
+  /// No description provided for @contentComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Content coming soon.'**
+  String get contentComingSoon;
+
+  /// No description provided for @messageSentSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent successfully!'**
+  String get messageSentSuccessfully;
+
+  /// No description provided for @messageUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Message updated successfully!'**
+  String get messageUpdatedSuccessfully;
+
+  /// No description provided for @messageDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted successfully!'**
+  String get messageDeletedSuccessfully;
+
+  /// No description provided for @invalidPostId.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid post ID'**
+  String get invalidPostId;
+
+  /// No description provided for @backToForums.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Forums'**
+  String get backToForums;
+
+  /// No description provided for @postNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Post not found'**
+  String get postNotFound;
+
+  /// No description provided for @errorLoadingPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading post'**
+  String get errorLoadingPost;
+
+  /// No description provided for @userManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'User Management'**
+  String get userManagement;
+
+  /// No description provided for @buildManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Management'**
+  String get buildManagement;
+
+  /// No description provided for @forumModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Forum Moderation'**
+  String get forumModeration;
+
+  /// No description provided for @partsManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts Management'**
+  String get partsManagement;
+
+  /// No description provided for @guidesManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides Management'**
+  String get guidesManagement;
+
+  /// No description provided for @quizManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Management'**
+  String get quizManagement;
+
+  /// No description provided for @tagsManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags Management'**
+  String get tagsManagement;
+
+  /// No description provided for @adminSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Settings'**
+  String get adminSettings;
+
+  /// No description provided for @sendNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Notifications'**
+  String get sendNotifications;
+
+  /// No description provided for @adminAccessDebug.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Access Debug'**
+  String get adminAccessDebug;
+
+  /// No description provided for @noUserLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'No user logged in'**
+  String get noUserLoggedIn;
+
+  /// No description provided for @pleaseLogInFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in first'**
+  String get pleaseLogInFirst;
+
+  /// No description provided for @userInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'User Information'**
+  String get userInformation;
+
+  /// No description provided for @userRole.
+  ///
+  /// In en, this message translates to:
+  /// **'User Role'**
+  String get userRole;
+
+  /// No description provided for @roleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Value'**
+  String get roleValue;
+
+  /// No description provided for @isAdministrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Is Administrator'**
+  String get isAdministrator;
+
+  /// No description provided for @rawJsonRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw JSON Role'**
+  String get rawJsonRole;
+
+  /// No description provided for @checkConsoleLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Check console logs'**
+  String get checkConsoleLogs;
+
+  /// No description provided for @adminAccessGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Access: GRANTED'**
+  String get adminAccessGranted;
+
+  /// No description provided for @adminAccessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Access: DENIED'**
+  String get adminAccessDenied;
+
+  /// No description provided for @youHaveAdministratorPrivilegesAndCanAccessTheAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'You have administrator privileges and can access the admin panel.'**
+  String get youHaveAdministratorPrivilegesAndCanAccessTheAdmin;
+
+  /// No description provided for @youDoNotHaveAdministratorPrivilegesRequiredRolesAdministrator.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have administrator privileges. Required roles: ADMINISTRATOR (6), OWNER (7), or SYSTEM (8). Your role: {name} ({valueText}).'**
+  String youDoNotHaveAdministratorPrivilegesRequiredRolesAdministrator(
+    Object name,
+    Object valueText,
+  );
+
+  /// No description provided for @troubleshooting2.
+  ///
+  /// In en, this message translates to:
+  /// **'Troubleshooting:'**
+  String get troubleshooting2;
+
+  /// No description provided for @step1CheckBrowserConsoleF12ForDetailedLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Check browser console (F12) for detailed logs'**
+  String get step1CheckBrowserConsoleF12ForDetailedLogs;
+
+  /// No description provided for @step2VerifyYourRoleInTheDatabaseIs.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Verify your role in the database is ADMINISTRATOR, OWNER, or SYSTEM'**
+  String get step2VerifyYourRoleInTheDatabaseIs;
+
+  /// No description provided for @step3TryLoggingOutAndLoggingBackIn.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Try logging out and logging back in'**
+  String get step3TryLoggingOutAndLoggingBackIn;
+
+  /// No description provided for @step4CheckThatBackendIsReturningUserRoleCorrectly.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Check that backend is returning UserRole correctly'**
+  String get step4CheckThatBackendIsReturningUserRoleCorrectly;
+
+  /// No description provided for @requiredRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Required Roles'**
+  String get requiredRoles;
+
+  /// No description provided for @administratorValue6.
+  ///
+  /// In en, this message translates to:
+  /// **'• ADMINISTRATOR (value: 6)'**
+  String get administratorValue6;
+
+  /// No description provided for @ownerValue7.
+  ///
+  /// In en, this message translates to:
+  /// **'• OWNER (value: 7)'**
+  String get ownerValue7;
+
+  /// No description provided for @yourCurrentRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Current Role'**
+  String get yourCurrentRole;
+
+  /// No description provided for @value.
+  ///
+  /// In en, this message translates to:
+  /// **'• {name} (value: {valueText})'**
+  String value(Object name, Object valueText);
+
+  /// No description provided for @errorLoadingUserData.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading user data'**
+  String get errorLoadingUserData;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get users;
+
+  /// No description provided for @quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get quiz;
+
+  /// No description provided for @tags2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags2;
+
+  /// No description provided for @backToSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Site'**
+  String get backToSite;
+
+  /// No description provided for @admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get admin;
+
+  /// No description provided for @createBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Build'**
+  String get createBuild;
+
+  /// No description provided for @exportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportText;
+
+  /// No description provided for @searchBuildsByNameAuthorOrId.
+  ///
+  /// In en, this message translates to:
+  /// **'Search builds by name, author, or ID...'**
+  String get searchBuildsByNameAuthorOrId;
+
+  /// No description provided for @errorLoadingBuilds2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading builds: {error}'**
+  String errorLoadingBuilds2(Object error);
+
+  /// No description provided for @totalBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Builds'**
+  String get totalBuilds;
+
+  /// No description provided for @published.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get published;
+
+  /// No description provided for @drafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get drafts;
+
+  /// No description provided for @official.
+  ///
+  /// In en, this message translates to:
+  /// **'Official'**
+  String get official;
+
+  /// No description provided for @userId.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get userId;
+
+  /// No description provided for @buildId.
+  ///
+  /// In en, this message translates to:
+  /// **'Build ID'**
+  String get buildId;
+
+  /// No description provided for @lastEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Edited'**
+  String get lastEdited;
+
+  /// No description provided for @actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actions;
+
+  /// No description provided for @unnamedBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed Build'**
+  String get unnamedBuild;
+
+  /// No description provided for @user2.
+  ///
+  /// In en, this message translates to:
+  /// **'User: {userId}'**
+  String user2(Object userId);
+
+  /// No description provided for @published2.
+  ///
+  /// In en, this message translates to:
+  /// **'Published: {publishedAt}'**
+  String published2(Object publishedAt);
+
+  /// No description provided for @lastEdited2.
+  ///
+  /// In en, this message translates to:
+  /// **'Last edited: {lastEditedAt}'**
+  String lastEdited2(Object lastEditedAt);
+
+  /// No description provided for @created.
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {databaseEntryAt}'**
+  String created(Object databaseEntryAt);
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Build'**
+  String get deleteBuild;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"? This action cannot be undone.'**
+  String areYouSureYouWantToDeleteThisAction(Object name);
+
+  /// No description provided for @areYouSureYouWantToDeleteThisAction2.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"? This action cannot be undone.'**
+  String areYouSureYouWantToDeleteThisAction2(Object title);
+
+  /// No description provided for @buildDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Build deleted successfully'**
+  String get buildDeletedSuccessfully;
+
+  /// No description provided for @showingBuildsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} builds (Page {currentPage}{hasMore})'**
+  String showingBuildsPage(
+    Object currentPage,
+    Object end,
+    Object hasMore,
+    Object start,
+  );
+
+  /// No description provided for @noBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds'**
+  String get noBuilds;
+
+  /// No description provided for @page2.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {currentPage}'**
+  String page2(Object currentPage);
+
+  /// No description provided for @pleaseEnterBothComponentIDs.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter both Component IDs'**
+  String get pleaseEnterBothComponentIDs;
+
+  /// No description provided for @createdSuccessfullyId.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Created successfully! ID: {id}'**
+  String createdSuccessfullyId(Object id);
+
+  /// No description provided for @error2.
+  ///
+  /// In en, this message translates to:
+  /// **'❌ Error: {error}'**
+  String error2(Object error);
+
+  /// No description provided for @pleaseEnterCompatibilityId.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter Compatibility ID'**
+  String get pleaseEnterCompatibilityId;
+
+  /// No description provided for @foundComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Found: Component {componentId} ↔ {compatibleComponentId}'**
+  String foundComponent(Object compatibleComponentId, Object componentId);
+
+  /// No description provided for @foundCompatibilities.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Found {count} compatibilities'**
+  String foundCompatibilities(Object count);
+
+  /// No description provided for @pleaseEnterComponentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter Component ID'**
+  String get pleaseEnterComponentId;
+
+  /// No description provided for @foundCompatibleComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Found {count} compatible components'**
+  String foundCompatibleComponents(Object count);
+
+  /// No description provided for @componentsAreCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Components ARE compatible'**
+  String get componentsAreCompatible;
+
+  /// No description provided for @componentsAreNotCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'❌ Components are NOT compatible'**
+  String get componentsAreNotCompatible;
+
+  /// No description provided for @updatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Updated successfully!'**
+  String get updatedSuccessfully;
+
+  /// No description provided for @deletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Deleted successfully!'**
+  String get deletedSuccessfully;
+
+  /// No description provided for @componentCompatibilityApiTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Component Compatibility API Test'**
+  String get componentCompatibilityApiTest;
+
+  /// No description provided for @testAllComponentCompatibilityApiEndpoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Test all ComponentCompatibility API endpoints'**
+  String get testAllComponentCompatibilityApiEndpoints;
+
+  /// No description provided for @step1CreateCompatibilityAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'1. CREATE Compatibility (Admin Only)'**
+  String get step1CreateCompatibilityAdminOnly;
+
+  /// No description provided for @componentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Component ID'**
+  String get componentId;
+
+  /// No description provided for @compatibleComponentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatible Component ID'**
+  String get compatibleComponentId;
+
+  /// No description provided for @createCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Compatibility'**
+  String get createCompatibility;
+
+  /// No description provided for @step2GetSingleCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'2. GET Single Compatibility'**
+  String get step2GetSingleCompatibility;
+
+  /// No description provided for @compatibilityId.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility ID'**
+  String get compatibilityId;
+
+  /// No description provided for @getCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Compatibility'**
+  String get getCompatibility;
+
+  /// No description provided for @step3GetAllCompatibilities.
+  ///
+  /// In en, this message translates to:
+  /// **'3. GET All Compatibilities'**
+  String get step3GetAllCompatibilities;
+
+  /// No description provided for @searchQueryOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Query (Optional)'**
+  String get searchQueryOptional;
+
+  /// No description provided for @getAllCompatibilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Get All Compatibilities'**
+  String get getAllCompatibilities;
+
+  /// No description provided for @step4GetCompatibleComponentsForComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'4. GET Compatible Components for Component'**
+  String get step4GetCompatibleComponentsForComponent;
+
+  /// No description provided for @getCompatibleComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Compatible Components'**
+  String get getCompatibleComponents;
+
+  /// No description provided for @step5CheckIfComponentsAreCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'5. CHECK if Components are Compatible'**
+  String get step5CheckIfComponentsAreCompatible;
+
+  /// No description provided for @componentId1.
+  ///
+  /// In en, this message translates to:
+  /// **'Component ID 1'**
+  String get componentId1;
+
+  /// No description provided for @componentId2.
+  ///
+  /// In en, this message translates to:
+  /// **'Component ID 2'**
+  String get componentId2;
+
+  /// No description provided for @checkCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Compatibility'**
+  String get checkCompatibility;
+
+  /// No description provided for @step6UpdateCompatibilityNoteAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'6. UPDATE Compatibility Note (Admin Only)'**
+  String get step6UpdateCompatibilityNoteAdminOnly;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (Optional)'**
+  String get noteOptional;
+
+  /// No description provided for @updateCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Compatibility'**
+  String get updateCompatibility;
+
+  /// No description provided for @step7DeleteCompatibilityAdminOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'7. DELETE Compatibility (Admin Only)'**
+  String get step7DeleteCompatibilityAdminOnly;
+
+  /// No description provided for @deleteCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Compatibility'**
+  String get deleteCompatibility;
+
+  /// No description provided for @adminDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Dashboard'**
+  String get adminDashboard;
+
+  /// No description provided for @dashboardOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard Overview'**
+  String get dashboardOverview;
+
+  /// No description provided for @errorLoadingDashboardData.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading dashboard data'**
+  String get errorLoadingDashboardData;
+
+  /// No description provided for @unableToLoadDashboardDataPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load dashboard data. Please try again.'**
+  String get unableToLoadDashboardDataPleaseTryAgain;
+
+  /// No description provided for @welcomeToAdminDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Admin Dashboard'**
+  String get welcomeToAdminDashboard;
+
+  /// No description provided for @manageYourPlatformReviewContentAndMonitorActivityFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your platform, review content, and monitor activity from one central location.'**
+  String get manageYourPlatformReviewContentAndMonitorActivityFrom;
+
+  /// No description provided for @newUserRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'New user registered: {login}'**
+  String newUserRegistered(Object login);
+
+  /// No description provided for @buildCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Build created: {name}'**
+  String buildCreated(Object name);
+
+  /// No description provided for @forumPostPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Forum post published: {title}'**
+  String forumPostPublished(Object title);
+
+  /// No description provided for @untitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get untitled;
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recentActivity;
+
+  /// No description provided for @noRecentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent activity'**
+  String get noRecentActivity;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @manageUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Users'**
+  String get manageUsers;
+
+  /// No description provided for @reviewBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Builds'**
+  String get reviewBuilds;
+
+  /// No description provided for @moderateForums.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate Forums'**
+  String get moderateForums;
+
+  /// No description provided for @updateParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Parts'**
+  String get updateParts;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @featuredBuildsNameContainsFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Builds (name contains \"featured\")'**
+  String get featuredBuildsNameContainsFeatured;
+
+  /// No description provided for @noDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description'**
+  String get noDescription;
+
+  /// No description provided for @failedToLoadFeaturedBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load featured builds: {error}'**
+  String failedToLoadFeaturedBuilds(Object error);
+
+  /// No description provided for @noBuildsWithFeaturedInTheName.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds with \"featured\" in the name'**
+  String get noBuildsWithFeaturedInTheName;
+
+  /// No description provided for @newPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New Post'**
+  String get newPost;
+
+  /// No description provided for @searchPostsByTitleAuthorOrTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Search posts by title, author, or topic...'**
+  String get searchPostsByTitleAuthorOrTopic;
+
+  /// No description provided for @noForumPostsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No forum posts found'**
+  String get noForumPostsFound;
+
+  /// No description provided for @unableToLoadForumPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load forum posts: {error}'**
+  String unableToLoadForumPosts(Object error);
+
+  /// No description provided for @totalPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Posts'**
+  String get totalPosts;
+
+  /// No description provided for @topics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get topics;
+
+  /// No description provided for @todaysPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Posts'**
+  String get todaysPosts;
+
+  /// No description provided for @filtered.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered'**
+  String get filtered;
+
+  /// No description provided for @postTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Post Title'**
+  String get postTitle;
+
+  /// No description provided for @creatorId.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator ID'**
+  String get creatorId;
+
+  /// No description provided for @topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get topic;
+
+  /// No description provided for @posted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get posted;
+
+  /// No description provided for @postId.
+  ///
+  /// In en, this message translates to:
+  /// **'Post ID'**
+  String get postId;
+
+  /// No description provided for @untitledPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled Post'**
+  String get untitledPost;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @gaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get gaming;
+
+  /// No description provided for @hardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get hardware;
+
+  /// No description provided for @software.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get software;
+
+  /// No description provided for @creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator: {creatorId}'**
+  String creator(Object creatorId);
+
+  /// No description provided for @posted2.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted: {postedAt}'**
+  String posted2(Object postedAt);
+
+  /// No description provided for @deletePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Post'**
+  String get deletePost;
+
+  /// No description provided for @postDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Post deleted successfully'**
+  String get postDeletedSuccessfully;
+
+  /// No description provided for @showingPostsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} posts (Page {currentPage}{hasMore})'**
+  String showingPostsPage(
+    Object currentPage,
+    Object end,
+    Object hasMore,
+    Object start,
+  );
+
+  /// No description provided for @noPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts'**
+  String get noPosts;
+
+  /// No description provided for @createGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Guide'**
+  String get createGuide;
+
+  /// No description provided for @searchGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Search guides...'**
+  String get searchGuides;
+
+  /// No description provided for @searchGuidesByTitleAuthorOrCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search guides by title, author, or category...'**
+  String get searchGuidesByTitleAuthorOrCategory;
+
+  /// No description provided for @noGuidesFound2.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides found'**
+  String get noGuidesFound2;
+
+  /// No description provided for @failedToLoadGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load guides'**
+  String get failedToLoadGuides;
+
+  /// No description provided for @totalGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Guides'**
+  String get totalGuides;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @showing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing'**
+  String get showing;
+
+  /// No description provided for @byAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'By {author}'**
+  String byAuthor(Object author);
+
+  /// No description provided for @imageDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Image deleted successfully!'**
+  String get imageDeletedSuccessfully;
+
+  /// No description provided for @failedToDeleteImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete image: {error}'**
+  String failedToDeleteImage(Object error);
+
+  /// No description provided for @imageUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Image uploaded successfully!'**
+  String get imageUploadedSuccessfully;
+
+  /// No description provided for @failedToUploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload image: {error}'**
+  String failedToUploadImage(Object error);
+
+  /// No description provided for @failedToPickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to pick image: {error}'**
+  String failedToPickImage(Object error);
+
+  /// No description provided for @editGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Guide'**
+  String get editGuide;
+
+  /// No description provided for @title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get title;
+
+  /// No description provided for @titleIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Title is required'**
+  String get titleIsRequired;
+
+  /// No description provided for @titleMustBeAtLeast5Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must be at least 5 characters'**
+  String get titleMustBeAtLeast5Characters;
+
+  /// No description provided for @titleCannotBeLongerThan100Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Title cannot be longer than 100 characters'**
+  String get titleCannotBeLongerThan100Characters;
+
+  /// No description provided for @author.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get author;
+
+  /// No description provided for @authorIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Author is required'**
+  String get authorIsRequired;
+
+  /// No description provided for @authorMustBeAtLeast5Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Author must be at least 5 characters'**
+  String get authorMustBeAtLeast5Characters;
+
+  /// No description provided for @authorCannotBeLongerThan50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Author cannot be longer than 50 characters'**
+  String get authorCannotBeLongerThan50Characters;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @categoryIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Category is required'**
+  String get categoryIsRequired;
+
+  /// No description provided for @categoryMustBeAtLeast5Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Category must be at least 5 characters'**
+  String get categoryMustBeAtLeast5Characters;
+
+  /// No description provided for @categoryCannotBeLongerThan50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Category cannot be longer than 50 characters'**
+  String get categoryCannotBeLongerThan50Characters;
+
+  /// No description provided for @timeToReadMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read (minutes)'**
+  String get timeToReadMinutes;
+
+  /// No description provided for @timeToReadIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read is required'**
+  String get timeToReadIsRequired;
+
+  /// No description provided for @enterAValidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get enterAValidNumber;
+
+  /// No description provided for @timeToReadMustBeBetween0And1000.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read must be between 0 and 1000 minutes'**
+  String get timeToReadMustBeBetween0And1000;
+
+  /// No description provided for @publishedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Published date: {selectedDate}'**
+  String publishedDate(Object selectedDate);
+
+  /// No description provided for @changeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get changeDate;
+
+  /// No description provided for @guideContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide content'**
+  String get guideContent;
+
+  /// No description provided for @contentIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Content is required'**
+  String get contentIsRequired;
+
+  /// No description provided for @contentMustBeAtLeast50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Content must be at least 50 characters'**
+  String get contentMustBeAtLeast50Characters;
+
+  /// No description provided for @noteOptional2.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get noteOptional2;
+
+  /// No description provided for @guideImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide Image'**
+  String get guideImage;
+
+  /// No description provided for @uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get uploading;
+
+  /// No description provided for @changeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Image'**
+  String get changeImage;
+
+  /// No description provided for @uploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Image'**
+  String get uploadImage;
+
+  /// No description provided for @saveTheGuideFirstToUploadAnImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the guide first to upload an image'**
+  String get saveTheGuideFirstToUploadAnImage;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @guideCreatedAndImageUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide created and image uploaded successfully!'**
+  String get guideCreatedAndImageUploadedSuccessfully;
+
+  /// No description provided for @guideCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide created successfully!'**
+  String get guideCreatedSuccessfully;
+
+  /// No description provided for @timeToReadMustBeANumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read must be a number'**
+  String get timeToReadMustBeANumber;
+
+  /// No description provided for @guideCreatedYouCanNowUploadAnImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide created! You can now upload an image.'**
+  String get guideCreatedYouCanNowUploadAnImage;
+
+  /// No description provided for @guideUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide updated successfully'**
+  String get guideUpdatedSuccessfully;
+
+  /// No description provided for @guideCreatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide created successfully'**
+  String get guideCreatedSuccessfully2;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @deleteGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Guide'**
+  String get deleteGuide;
+
+  /// No description provided for @areYouSureYouWantToDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{title}\"?'**
+  String areYouSureYouWantToDelete(Object title);
+
+  /// No description provided for @guideDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide \"{title}\" deleted'**
+  String guideDeleted(Object title);
+
+  /// No description provided for @sendNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Notification'**
+  String get sendNotification;
+
+  /// No description provided for @createAndScheduleNotificationsForUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and schedule notifications for users'**
+  String get createAndScheduleNotificationsForUsers;
+
+  /// No description provided for @notificationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Type'**
+  String get notificationType;
+
+  /// No description provided for @body.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get body;
+
+  /// No description provided for @linkUrlOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Link URL (Optional)'**
+  String get linkUrlOptional;
+
+  /// No description provided for @targetUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Users'**
+  String get targetUsers;
+
+  /// No description provided for @selectWhichUserRolesWillReceiveThisNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Select which user roles will receive this notification'**
+  String get selectWhichUserRolesWillReceiveThisNotification;
+
+  /// No description provided for @scheduling.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling'**
+  String get scheduling;
+
+  /// No description provided for @selectNotificationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select notification type'**
+  String get selectNotificationType;
+
+  /// No description provided for @reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminder;
+
+  /// No description provided for @offerPromotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer / Promotional'**
+  String get offerPromotional;
+
+  /// No description provided for @adminNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Notification'**
+  String get adminNotification;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @notificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Title'**
+  String get notificationTitle;
+
+  /// No description provided for @enterNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter notification title'**
+  String get enterNotificationTitle;
+
+  /// No description provided for @titleCannotExceed50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Title cannot exceed 50 characters'**
+  String get titleCannotExceed50Characters;
+
+  /// No description provided for @notificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Body'**
+  String get notificationBody;
+
+  /// No description provided for @enterNotificationMessageHtmlSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter notification message (HTML supported)'**
+  String get enterNotificationMessageHtmlSupported;
+
+  /// No description provided for @bodyIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Body is required'**
+  String get bodyIsRequired;
+
+  /// No description provided for @bodyCannotExceed1000Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Body cannot exceed 1000 characters'**
+  String get bodyCannotExceed1000Characters;
+
+  /// No description provided for @pleaseEnterAValidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid URL'**
+  String get pleaseEnterAValidUrl;
+
+  /// No description provided for @guests.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get guests;
+
+  /// No description provided for @unverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get unverified;
+
+  /// No description provided for @vip.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP'**
+  String get vip;
+
+  /// No description provided for @moderators.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderators'**
+  String get moderators;
+
+  /// No description provided for @administrators.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrators'**
+  String get administrators;
+
+  /// No description provided for @owners.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners'**
+  String get owners;
+
+  /// No description provided for @banned.
+  ///
+  /// In en, this message translates to:
+  /// **'Banned'**
+  String get banned;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @scheduleForFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule for future'**
+  String get scheduleForFuture;
+
+  /// No description provided for @scheduledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for: {formatScheduledDateTime}'**
+  String scheduledFor(Object formatScheduledDateTime);
+
+  /// No description provided for @notificationWillBeSentImmediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification will be sent immediately'**
+  String get notificationWillBeSentImmediately;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get selectDate;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @scheduleNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Notification'**
+  String get scheduleNotification;
+
+  /// No description provided for @pleaseSelectAtLeastOneUserRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select at least one user role'**
+  String get pleaseSelectAtLeastOneUserRole;
+
+  /// No description provided for @pleaseSelectBothDateAndTimeForScheduledNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select both date and time for scheduled notification'**
+  String get pleaseSelectBothDateAndTimeForScheduledNotification;
+
+  /// No description provided for @scheduledDateAndTimeMustBeInTheFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled date and time must be in the future'**
+  String get scheduledDateAndTimeMustBeInTheFuture;
+
+  /// No description provided for @noUsersFoundWithTheSelectedRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found with the selected roles'**
+  String get noUsersFoundWithTheSelectedRoles;
+
+  /// No description provided for @user3.
+  ///
+  /// In en, this message translates to:
+  /// **'User {userData}: {error}'**
+  String user3(Object error, Object userData);
+
+  /// No description provided for @notificationScheduledSuccessfullyForUserS.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification scheduled successfully for {successCount} user(s)!'**
+  String notificationScheduledSuccessfullyForUserS(Object successCount);
+
+  /// No description provided for @notificationSentSuccessfullyToUserS.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification sent successfully to {successCount} user(s)!'**
+  String notificationSentSuccessfullyToUserS(Object successCount);
+
+  /// No description provided for @notificationSentToUserSButFailedForUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification sent to {successCount} user(s), but failed for {failureCount} user(s)'**
+  String notificationSentToUserSButFailedForUser(
+    Object failureCount,
+    Object successCount,
+  );
+
+  /// No description provided for @failedToSendNotificationsErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send notifications. Errors: {errors}'**
+  String failedToSendNotificationsErrors(Object errors);
+
+  /// No description provided for @errorSendingNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Error sending notifications: {error}'**
+  String errorSendingNotifications(Object error);
+
+  /// No description provided for @addPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Part'**
+  String get addPart;
+
+  /// No description provided for @searchParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search parts...'**
+  String get searchParts;
+
+  /// No description provided for @searchPartsByNameBrandOrModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search parts by name, brand, or model...'**
+  String get searchPartsByNameBrandOrModel;
+
+  /// No description provided for @noComponentsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No components found'**
+  String get noComponentsFound;
+
+  /// No description provided for @unableToLoadComponentsPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load components. Please try again.'**
+  String get unableToLoadComponentsPleaseTryAgain;
+
+  /// No description provided for @totalComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Components'**
+  String get totalComponents;
+
+  /// No description provided for @types.
+  ///
+  /// In en, this message translates to:
+  /// **'Types'**
+  String get types;
+
+  /// No description provided for @withReleaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'With Release Date'**
+  String get withReleaseDate;
+
+  /// No description provided for @page3.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {currentPage} / {totalPages}'**
+  String page3(Object currentPage, Object totalPages);
+
+  /// No description provided for @partName.
+  ///
+  /// In en, this message translates to:
+  /// **'Part Name'**
+  String get partName;
+
+  /// No description provided for @release.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get release;
+
+  /// No description provided for @memory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get memory;
+
+  /// No description provided for @psu.
+  ///
+  /// In en, this message translates to:
+  /// **'PSU'**
+  String get psu;
+
+  /// No description provided for @unnamedComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed Component'**
+  String get unnamedComponent;
+
+  /// No description provided for @manufacturer2.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer: {manufacturer}'**
+  String manufacturer2(Object manufacturer);
+
+  /// No description provided for @release2.
+  ///
+  /// In en, this message translates to:
+  /// **'Release: {release}'**
+  String release2(Object release);
+
+  /// No description provided for @parts2.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts: {numberOfParts}'**
+  String parts2(Object numberOfParts);
+
+  /// No description provided for @showingComponentsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} components (Page {currentPage}{hasMore})'**
+  String showingComponentsPage(
+    Object currentPage,
+    Object end,
+    Object hasMore,
+    Object start,
+  );
+
+  /// No description provided for @noComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'No components'**
+  String get noComponents;
+
+  /// No description provided for @deleteComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Component'**
+  String get deleteComponent;
+
+  /// No description provided for @componentDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Component deleted successfully'**
+  String get componentDeletedSuccessfully;
+
+  /// No description provided for @editComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Component'**
+  String get editComponent;
+
+  /// No description provided for @componentId3.
+  ///
+  /// In en, this message translates to:
+  /// **'Component ID: {id}...'**
+  String componentId3(Object id);
+
+  /// No description provided for @type2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {componentType}'**
+  String type2(Object componentType);
+
+  /// No description provided for @componentUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Component updated successfully'**
+  String get componentUpdatedSuccessfully;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @failedToLoadQuizData.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load quiz data\n{error}'**
+  String failedToLoadQuizData(Object error);
+
+  /// No description provided for @addQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Question'**
+  String get addQuestion;
+
+  /// No description provided for @noQuizQuestionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No quiz questions found.'**
+  String get noQuizQuestionsFound;
+
+  /// No description provided for @followUpQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up question'**
+  String get followUpQuestion;
+
+  /// No description provided for @editQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit question'**
+  String get editQuestion;
+
+  /// No description provided for @deleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete question'**
+  String get deleteQuestion;
+
+  /// No description provided for @editQuestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Question'**
+  String get editQuestion2;
+
+  /// No description provided for @question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get question;
+
+  /// No description provided for @followUpAnswerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up answer (optional)'**
+  String get followUpAnswerOptional;
+
+  /// No description provided for @noParentPrimaryQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent (primary question)'**
+  String get noParentPrimaryQuestion;
+
+  /// No description provided for @questionTextIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Question text is required'**
+  String get questionTextIsRequired;
+
+  /// No description provided for @questionCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Question created'**
+  String get questionCreated;
+
+  /// No description provided for @questionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Question updated'**
+  String get questionUpdated;
+
+  /// No description provided for @operationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation failed: {error}'**
+  String operationFailed(Object error);
+
+  /// No description provided for @addAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Answer'**
+  String get addAnswer;
+
+  /// No description provided for @editAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Answer'**
+  String get editAnswer;
+
+  /// No description provided for @answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get answer;
+
+  /// No description provided for @answerCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer cannot be empty'**
+  String get answerCannotBeEmpty;
+
+  /// No description provided for @answerCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer created'**
+  String get answerCreated;
+
+  /// No description provided for @couldNotEditAnswerPleaseRefreshAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not edit answer. Please refresh and try again.'**
+  String get couldNotEditAnswerPleaseRefreshAndTryAgain;
+
+  /// No description provided for @answerUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer updated'**
+  String get answerUpdated;
+
+  /// No description provided for @deletingThisQuestionWillAlsoRemoveItsAnswersContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting this question will also remove its answers. Continue?'**
+  String get deletingThisQuestionWillAlsoRemoveItsAnswersContinue;
+
+  /// No description provided for @questionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Question deleted'**
+  String get questionDeleted;
+
+  /// No description provided for @failedToDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete question: {error}'**
+  String failedToDeleteQuestion(Object error);
+
+  /// No description provided for @deleteAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete answer'**
+  String get deleteAnswer;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this answer?'**
+  String get areYouSureYouWantToDeleteThisAnswer;
+
+  /// No description provided for @couldNotFindThisAnswerPleaseRefreshAndTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find this answer. Please refresh and try again.'**
+  String get couldNotFindThisAnswerPleaseRefreshAndTry;
+
+  /// No description provided for @answerDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer deleted'**
+  String get answerDeleted;
+
+  /// No description provided for @failedToDeleteAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete answer: {error}'**
+  String failedToDeleteAnswer(Object error);
+
+  /// No description provided for @failedToRefreshQuizData.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to refresh quiz data: {error}'**
+  String failedToRefreshQuizData(Object error);
+
+  /// No description provided for @noAnswersDefinedForThisQuestionYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers defined for this question yet.'**
+  String get noAnswersDefinedForThisQuestionYet;
+
+  /// No description provided for @created2.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {createdAt}'**
+  String created2(Object createdAt);
+
+  /// No description provided for @editAnswer2.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit answer'**
+  String get editAnswer2;
+
+  /// No description provided for @quickAddAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add answers'**
+  String get quickAddAnswers;
+
+  /// No description provided for @enterAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter answer'**
+  String get enterAnswer;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @bulkAddAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk add answers'**
+  String get bulkAddAnswers;
+
+  /// No description provided for @answerCannotBeEmpty2.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer cannot be empty.'**
+  String get answerCannotBeEmpty2;
+
+  /// No description provided for @answerAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer added'**
+  String get answerAdded;
+
+  /// No description provided for @failedToAddAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add answer: {error}'**
+  String failedToAddAnswer(Object error);
+
+  /// No description provided for @enterOneAnswerPerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one answer per line.'**
+  String get enterOneAnswerPerLine;
+
+  /// No description provided for @exampleGamingOnUltraStreamingSetupVideoEditingWorkhorse.
+  ///
+  /// In en, this message translates to:
+  /// **'Example:\nGaming on ultra\nStreaming setup\nVideo editing workhorse'**
+  String get exampleGamingOnUltraStreamingSetupVideoEditingWorkhorse;
+
+  /// No description provided for @pleaseEnterAtLeastOneAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter at least one answer.'**
+  String get pleaseEnterAtLeastOneAnswer;
+
+  /// No description provided for @addAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add All'**
+  String get addAll;
+
+  /// No description provided for @answersAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} answers added'**
+  String answersAdded(Object count);
+
+  /// No description provided for @failedToAddAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add answers: {error}'**
+  String failedToAddAnswers(Object error);
+
+  /// No description provided for @unknownServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown server error'**
+  String get unknownServerError;
+
+  /// No description provided for @settingsSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved successfully!'**
+  String get settingsSavedSuccessfully;
+
+  /// No description provided for @failedToSaveSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save settings: {error}'**
+  String failedToSaveSettings(Object error);
+
+  /// No description provided for @systemThemeIsHandledByTheApplicationBackendTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'System theme is handled by the application. Backend theme unchanged.'**
+  String get systemThemeIsHandledByTheApplicationBackendTheme;
+
+  /// No description provided for @themeUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme updated successfully!'**
+  String get themeUpdatedSuccessfully;
+
+  /// No description provided for @failedToUpdateTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update theme: {error}'**
+  String failedToUpdateTheme(Object error);
+
+  /// No description provided for @cacheClearedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared successfully!'**
+  String get cacheClearedSuccessfully;
+
+  /// No description provided for @failedToClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to clear cache: {error}'**
+  String failedToClearCache(Object error);
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Settings'**
+  String get resetSettings;
+
+  /// No description provided for @areYouSureYouWantToResetAllSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to reset all settings to default values?'**
+  String get areYouSureYouWantToResetAllSettings;
+
+  /// No description provided for @settingsResetToDefaultValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings reset to default values'**
+  String get settingsResetToDefaultValues;
+
+  /// No description provided for @errorLoadingSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading settings: {error}'**
+  String errorLoadingSettings(Object error);
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get saving;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @pleaseLogInToAccessSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to access settings'**
+  String get pleaseLogInToAccessSettings;
+
+  /// No description provided for @generalSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'General Settings'**
+  String get generalSettings;
+
+  /// No description provided for @enableDesktopNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable desktop notifications'**
+  String get enableDesktopNotifications;
+
+  /// No description provided for @emailAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Alerts'**
+  String get emailAlerts;
+
+  /// No description provided for @receiveEmailNotificationsForImportantEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive email notifications for important events'**
+  String get receiveEmailNotificationsForImportantEvents;
+
+  /// No description provided for @accountInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Information'**
+  String get accountInformation;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @systemSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'System Settings'**
+  String get systemSettings;
+
+  /// No description provided for @clearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cache'**
+  String get clearCache;
+
+  /// No description provided for @clearApplicationCacheAndTemporaryFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear application cache and temporary files'**
+  String get clearApplicationCacheAndTemporaryFiles;
+
+  /// No description provided for @systemInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'System Information'**
+  String get systemInformation;
+
+  /// No description provided for @viewSystemInformationAndVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'View system information and version'**
+  String get viewSystemInformationAndVersion;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
+
+  /// No description provided for @resetAllSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Settings'**
+  String get resetAllSettings;
+
+  /// No description provided for @restoreAllSettingsToDefaultValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore all settings to default values'**
+  String get restoreAllSettingsToDefaultValues;
+
+  /// No description provided for @selectApplicationTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Select application theme'**
+  String get selectApplicationTheme;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App Version'**
+  String get appVersion;
+
+  /// No description provided for @flutterVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Version'**
+  String get flutterVersion;
+
+  /// No description provided for @platform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get platform;
+
+  /// No description provided for @web.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get web;
+
+  /// No description provided for @buildDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Date'**
+  String get buildDate;
+
+  /// No description provided for @addTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tag'**
+  String get addTag;
+
+  /// No description provided for @searchTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags...'**
+  String get searchTags;
+
+  /// No description provided for @searchTagsByNameOrDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tags by name or description...'**
+  String get searchTagsByNameOrDescription;
+
+  /// No description provided for @noTagsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags found'**
+  String get noTagsFound;
+
+  /// No description provided for @unableToLoadTagsPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load tags. Please try again.'**
+  String get unableToLoadTagsPleaseTryAgain;
+
+  /// No description provided for @totalTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Tags'**
+  String get totalTags;
+
+  /// No description provided for @tagName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag Name'**
+  String get tagName;
+
+  /// No description provided for @description2.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description2;
+
+  /// No description provided for @created3.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get created3;
+
+  /// No description provided for @showingTagsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} tags (Page {currentPage}{hasMore})'**
+  String showingTagsPage(
+    Object currentPage,
+    Object end,
+    Object hasMore,
+    Object start,
+  );
+
+  /// No description provided for @noTags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags'**
+  String get noTags;
+
+  /// No description provided for @addNewTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Tag'**
+  String get addNewTag;
+
+  /// No description provided for @tagNameCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name cannot be empty'**
+  String get tagNameCannotBeEmpty;
+
+  /// No description provided for @tagAddedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag added successfully'**
+  String get tagAddedSuccessfully;
+
+  /// No description provided for @editTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Tag'**
+  String get editTag;
+
+  /// No description provided for @tagUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag updated successfully'**
+  String get tagUpdatedSuccessfully;
+
+  /// No description provided for @deleteTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Tag'**
+  String get deleteTag;
+
+  /// No description provided for @tagDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag deleted successfully'**
+  String get tagDeletedSuccessfully;
+
+  /// No description provided for @searchUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users...'**
+  String get searchUsers;
+
+  /// No description provided for @searchUsersByNameEmailOrId.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users by name, email, or ID...'**
+  String get searchUsersByNameEmailOrId;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get noUsersFound;
+
+  /// No description provided for @unableToLoadUsersPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load users. Please try again.'**
+  String get unableToLoadUsersPleaseTryAgain;
+
+  /// No description provided for @totalUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Users'**
+  String get totalUsers;
+
+  /// No description provided for @activeUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Users'**
+  String get activeUsers;
+
+  /// No description provided for @bannedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Banned Users'**
+  String get bannedUsers;
+
+  /// No description provided for @newThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'New This Month'**
+  String get newThisMonth;
+
+  /// No description provided for @joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get joined;
+
+  /// No description provided for @posts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get posts;
+
+  /// No description provided for @unban.
+  ///
+  /// In en, this message translates to:
+  /// **'Unban'**
+  String get unban;
+
+  /// No description provided for @ban.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban'**
+  String get ban;
+
+  /// No description provided for @banUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban User'**
+  String get banUser;
+
+  /// No description provided for @banLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban {login}?'**
+  String banLogin(Object login);
+
+  /// No description provided for @permanentBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent ban'**
+  String get permanentBan;
+
+  /// No description provided for @selectBanExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select ban expiry date'**
+  String get selectBanExpiryDate;
+
+  /// No description provided for @expires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {selectedDate}'**
+  String expires(Object selectedDate);
+
+  /// No description provided for @userBannedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User banned successfully'**
+  String get userBannedSuccessfully;
+
+  /// No description provided for @unbanUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unban User'**
+  String get unbanUser;
+
+  /// No description provided for @areYouSureYouWantToUnban.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to unban {login}?'**
+  String areYouSureYouWantToUnban(Object login);
+
+  /// No description provided for @userUnbannedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User unbanned successfully'**
+  String get userUnbannedSuccessfully;
+
+  /// No description provided for @deleteUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete User'**
+  String get deleteUser;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisAction3.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {login}? This action cannot be undone.'**
+  String areYouSureYouWantToDeleteThisAction3(Object login);
+
+  /// No description provided for @userDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User deleted successfully'**
+  String get userDeletedSuccessfully;
+
+  /// No description provided for @joined2.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined: {registeredAt}'**
+  String joined2(Object registeredAt);
+
+  /// No description provided for @builds2.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds: {buildsCount}'**
+  String builds2(Object buildsCount);
+
+  /// No description provided for @posts2.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts: {postsCount}'**
+  String posts2(Object postsCount);
+
+  /// No description provided for @showingUsersPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {start}-{end} users (Page {currentPage}{hasMore})'**
+  String showingUsersPage(
+    Object currentPage,
+    Object end,
+    Object hasMore,
+    Object start,
+  );
+
+  /// No description provided for @noUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'No users'**
+  String get noUsers;
+
+  /// No description provided for @orContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get orContinueWith;
+
+  /// No description provided for @passwordChangedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully!'**
+  String get passwordChangedSuccessfully;
+
+  /// No description provided for @pleaseSignInToChangeYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to change your password'**
+  String get pleaseSignInToChangeYourPassword;
+
+  /// No description provided for @changeYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Your Password'**
+  String get changeYourPassword;
+
+  /// No description provided for @enterYourCurrentPasswordAndChooseANewOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password and choose a new one'**
+  String get enterYourCurrentPasswordAndChooseANewOne;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPassword;
+
+  /// No description provided for @enterYourCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password'**
+  String get enterYourCurrentPassword;
+
+  /// No description provided for @pleaseEnterYourCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your current password'**
+  String get pleaseEnterYourCurrentPassword;
+
+  /// No description provided for @passwordMustBeAtLeast8Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordMustBeAtLeast8Characters;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPassword;
+
+  /// No description provided for @enterYourNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new password'**
+  String get enterYourNewPassword;
+
+  /// No description provided for @pleaseEnterANewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a new password'**
+  String get pleaseEnterANewPassword;
+
+  /// No description provided for @newPasswordMustBeDifferentFromCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password must be different from current password'**
+  String get newPasswordMustBeDifferentFromCurrentPassword;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @confirmYourNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your new password'**
+  String get confirmYourNewPassword;
+
+  /// No description provided for @pleaseConfirmYourNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your new password'**
+  String get pleaseConfirmYourNewPassword;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @passwordRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Requirements:'**
+  String get passwordRequirements;
+
+  /// No description provided for @atLeast8CharactersLongMustBeDifferentFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'• At least 8 characters long\n• Must be different from current password\n• Use a combination of letters, numbers, and symbols for better security'**
+  String get atLeast8CharactersLongMustBeDifferentFrom;
+
+  /// No description provided for @unableToLoadUserDataPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load user data. Please try again.'**
+  String get unableToLoadUserDataPleaseTryAgain;
+
+  /// No description provided for @confirmingYourRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your registration...'**
+  String get confirmingYourRegistration;
+
+  /// No description provided for @registrationConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Confirmed!'**
+  String get registrationConfirmed;
+
+  /// No description provided for @yourAccountHasBeenSuccessfullyConfirmedRedirectingToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been successfully confirmed! Redirecting to login...'**
+  String get yourAccountHasBeenSuccessfullyConfirmedRedirectingToLogin;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Failed'**
+  String get registrationFailed;
+
+  /// No description provided for @anErrorOccurredWhileConfirmingYourRegistrationPleaseTry.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while confirming your registration. Please try again or contact support.'**
+  String get anErrorOccurredWhileConfirmingYourRegistrationPleaseTry;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
+
+  /// No description provided for @setNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set New Password'**
+  String get setNewPassword;
+
+  /// No description provided for @pleaseEnterYourNewPasswordBelowMakeSureIts.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your new password below. Make sure it\'s secure.'**
+  String get pleaseEnterYourNewPasswordBelowMakeSureIts;
+
+  /// No description provided for @resetInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Information:'**
+  String get resetInformation;
+
+  /// No description provided for @userId2.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID: {savedUserId}'**
+  String userId2(Object savedUserId);
+
+  /// No description provided for @token.
+  ///
+  /// In en, this message translates to:
+  /// **'Token: {savedToken}...'**
+  String token(Object savedToken);
+
+  /// No description provided for @passwordMustBeAtLeast6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get passwordMustBeAtLeast6Characters;
+
+  /// No description provided for @resetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Resetting...'**
+  String get resetting;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @invalidOrMissingResetTokenTheResetLinkMay.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or missing reset token. The reset link may have expired or is invalid. Please request a new password reset link.'**
+  String get invalidOrMissingResetTokenTheResetLinkMay;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// No description provided for @noWorriesEnterYourEmailAddressAndWellSend.
+  ///
+  /// In en, this message translates to:
+  /// **'No worries! Enter your email address and we\'ll send you a link to reset your password.'**
+  String get noWorriesEnterYourEmailAddressAndWellSend;
+
+  /// No description provided for @secureReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure Reset'**
+  String get secureReset;
+
+  /// No description provided for @wellSendYouASecureLinkToResetYour.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send you a secure link to reset your password'**
+  String get wellSendYouASecureLinkToResetYour;
+
+  /// No description provided for @emailVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Verification'**
+  String get emailVerification;
+
+  /// No description provided for @checkYourInboxForThePasswordResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox for the password reset link'**
+  String get checkYourInboxForThePasswordResetLink;
+
+  /// No description provided for @safeSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe & Secure'**
+  String get safeSecure;
+
+  /// No description provided for @yourAccountSecurityIsOurTopPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account security is our top priority'**
+  String get yourAccountSecurityIsOurTopPriority;
+
+  /// No description provided for @enterYourEmailToReceiveAResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to receive a reset link'**
+  String get enterYourEmailToReceiveAResetLink;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailAddress;
+
+  /// No description provided for @pleaseEnterYourEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get pleaseEnterYourEmailAddress;
+
+  /// No description provided for @pleaseEnterAValidEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get pleaseEnterAValidEmailAddress;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Login'**
+  String get backToLogin;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get sendResetLink;
+
+  /// No description provided for @buildYourDreamPcWithOurComprehensivePlatformJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Build your dream PC with our comprehensive platform.\nJoin thousands of PC enthusiasts and share your builds.'**
+  String get buildYourDreamPcWithOurComprehensivePlatformJoin;
+
+  /// No description provided for @lightningFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Fast'**
+  String get lightningFast;
+
+  /// No description provided for @quickAccessToAllYourBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick access to all your builds'**
+  String get quickAccessToAllYourBuilds;
+
+  /// No description provided for @communityDriven.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Driven'**
+  String get communityDriven;
+
+  /// No description provided for @connectWithPcBuildingEnthusiasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with PC building enthusiasts'**
+  String get connectWithPcBuildingEnthusiasts;
+
+  /// No description provided for @securePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure & Private'**
+  String get securePrivate;
+
+  /// No description provided for @yourDataIsSafeWithUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is safe with us'**
+  String get yourDataIsSafeWithUs;
+
+  /// No description provided for @welcomeBack2.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get welcomeBack2;
+
+  /// No description provided for @usernameOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Username or Email'**
+  String get usernameOrEmail;
+
+  /// No description provided for @usernameOrEmailIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Username or Email is required'**
+  String get usernameOrEmailIsRequired;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get passwordIsRequired;
+
+  /// No description provided for @rememberMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get rememberMe;
+
+  /// No description provided for @forgotPassword2.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword2;
+
+  /// No description provided for @privacyAndTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Terms'**
+  String get privacyAndTerms;
+
+  /// No description provided for @toProvideYouWithTheBestExperienceWeUse.
+  ///
+  /// In en, this message translates to:
+  /// **'To provide you with the best experience, we use your data to:'**
+  String get toProvideYouWithTheBestExperienceWeUse;
+
+  /// No description provided for @saveYourPcBuildsAndPersonalPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'• Save your PC builds and personal preferences.'**
+  String get saveYourPcBuildsAndPersonalPreferences;
+
+  /// No description provided for @personalizeContentAndSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'• Personalize content and suggestions.'**
+  String get personalizeContentAndSuggestions;
+
+  /// No description provided for @ensureTheSecurityOfOurPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'• Ensure the security of our platform.'**
+  String get ensureTheSecurityOfOurPlatform;
+
+  /// No description provided for @weAlsoUseCookiesAndSimilarTechnologiesToHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'We also use cookies and similar technologies to help us understand how you use our service. By clicking \"Accept\", you agree to our use of this data as described in our full Privacy Policy.'**
+  String get weAlsoUseCookiesAndSimilarTechnologiesToHelp;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @preferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get preferNotToSay;
+
+  /// No description provided for @joinOurCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Our Community!'**
+  String get joinOurCommunity;
+
+  /// No description provided for @createYourAccountAndStartBuildingAmazingPCsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account and start building amazing PCs.\nShare your builds, connect with enthusiasts, and get expert advice.'**
+  String get createYourAccountAndStartBuildingAmazingPCsShare;
+
+  /// No description provided for @createBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Builds'**
+  String get createBuilds;
+
+  /// No description provided for @saveAndShareYourPcConfigurations.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and share your PC configurations'**
+  String get saveAndShareYourPcConfigurations;
+
+  /// No description provided for @joinCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Community'**
+  String get joinCommunity;
+
+  /// No description provided for @getExpertAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Expert Advice'**
+  String get getExpertAdvice;
+
+  /// No description provided for @learnFromExperiencedBuilders.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from experienced builders'**
+  String get learnFromExperiencedBuilders;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @joinKazabuildAndStartBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Join KAZABUILD and start building'**
+  String get joinKazabuildAndStartBuilding;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// No description provided for @phoneNumberOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number (Optional)'**
+  String get phoneNumberOptional;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Date'**
+  String get birthDate;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @addressOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (Optional)'**
+  String get addressOptional;
+
+  /// No description provided for @countryOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (Optional)'**
+  String get countryOptional;
+
+  /// No description provided for @cityOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'City (Optional)'**
+  String get cityOptional;
+
+  /// No description provided for @streetOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Street (Optional)'**
+  String get streetOptional;
+
+  /// No description provided for @streetNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Street No.'**
+  String get streetNo;
+
+  /// No description provided for @alreadyHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAnAccount;
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @youMustAcceptTheTermsAndPrivacyPolicyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept the terms and privacy policy to continue.'**
+  String get youMustAcceptTheTermsAndPrivacyPolicyTo;
+
+  /// No description provided for @pleaseCheckYourEmailToConfirmYourRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'{successMessage} Please check your email to confirm your registration.'**
+  String pleaseCheckYourEmailToConfirmYourRegistration(Object successMessage);
+
+  /// No description provided for @byContinuingYouAgreeToOur.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to our '**
+  String get byContinuingYouAgreeToOur;
+
+  /// No description provided for @termsAndPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Privacy Policy'**
+  String get termsAndPrivacyPolicy;
+
+  /// No description provided for @buildImageOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Image (Optional)'**
+  String get buildImageOptional;
+
+  /// No description provided for @selectImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Image'**
+  String get selectImage;
+
+  /// No description provided for @removeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Image'**
+  String get removeImage;
+
+  /// No description provided for @clearAllComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Components'**
+  String get clearAllComponents;
+
+  /// No description provided for @areYouSureYouWantToRemoveAllSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove all selected components from your build?'**
+  String get areYouSureYouWantToRemoveAllSelected;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get clearAll;
+
+  /// No description provided for @allComponentsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All components cleared'**
+  String get allComponentsCleared;
+
+  /// No description provided for @selectedComponentHasNoIdTryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected component has no ID. Try another.'**
+  String get selectedComponentHasNoIdTryAnother;
+
+  /// No description provided for @failedToPublishBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to publish build: {error}'**
+  String failedToPublishBuild(Object error);
+
+  /// No description provided for @pleaseLogInToPublishYourBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to publish your build.'**
+  String get pleaseLogInToPublishYourBuild;
+
+  /// No description provided for @pleaseAddAtLeastOneComponentToYourBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one component to your build before posting.'**
+  String get pleaseAddAtLeastOneComponentToYourBuild;
+
+  /// No description provided for @buildSuccessfullyPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Build successfully published'**
+  String get buildSuccessfullyPublished;
+
+  /// No description provided for @componentProductPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'**Component** | **Product** | **Price**'**
+  String get componentProductPrice;
+
+  /// No description provided for @invalidBuildLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid build link'**
+  String get invalidBuildLink;
+
+  /// No description provided for @saveBuildToGenerateLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Save build to generate link'**
+  String get saveBuildToGenerateLink;
+
+  /// No description provided for @buildLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Build link copied!'**
+  String get buildLinkCopied;
+
+  /// No description provided for @markup.
+  ///
+  /// In en, this message translates to:
+  /// **'Markup:'**
+  String get markup;
+
+  /// No description provided for @redditMarkup.
+  ///
+  /// In en, this message translates to:
+  /// **'Reddit Markup'**
+  String get redditMarkup;
+
+  /// No description provided for @redditMarkupCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reddit markup copied!'**
+  String get redditMarkupCopied;
+
+  /// No description provided for @textMarkup.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Markup'**
+  String get textMarkup;
+
+  /// No description provided for @textFormatCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Text format copied!'**
+  String get textFormatCopied;
+
+  /// No description provided for @newBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'New Build'**
+  String get newBuild;
+
+  /// No description provided for @estW.
+  ///
+  /// In en, this message translates to:
+  /// **'Est: {estimatedWattage}W'**
+  String estW(Object estimatedWattage);
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL PRICE'**
+  String get totalPrice;
+
+  /// No description provided for @saveList.
+  ///
+  /// In en, this message translates to:
+  /// **'Save List'**
+  String get saveList;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @shareToExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to Explore'**
+  String get shareToExplore;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @addName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addName(Object name);
+
+  /// No description provided for @component.
+  ///
+  /// In en, this message translates to:
+  /// **'COMPONENT'**
+  String get component;
+
+  /// No description provided for @selection.
+  ///
+  /// In en, this message translates to:
+  /// **'SELECTION'**
+  String get selection;
+
+  /// No description provided for @price2.
+  ///
+  /// In en, this message translates to:
+  /// **'PRICE'**
+  String get price2;
+
+  /// No description provided for @cores.
+  ///
+  /// In en, this message translates to:
+  /// **'{coreTotal} Cores • {socketType}'**
+  String cores(Object coreTotal, Object socketType);
+
+  /// No description provided for @unknownUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown User'**
+  String get unknownUser;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get copiedToClipboard;
+
+  /// No description provided for @imageLinkCopiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Image link copied to clipboard'**
+  String get imageLinkCopiedToClipboard;
+
+  /// No description provided for @maximum5ImagesAllowedOnlyFirst5WillBe.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 5 images allowed. Only first 5 will be uploaded.'**
+  String get maximum5ImagesAllowedOnlyFirst5WillBe;
+
+  /// No description provided for @failedToPickImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to pick images: {error}'**
+  String failedToPickImages(Object error);
+
+  /// No description provided for @commentPostedButImagesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment posted but images failed: {error}'**
+  String commentPostedButImagesFailed(Object error);
+
+  /// No description provided for @failedToPostComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to post comment: {error}'**
+  String failedToPostComment(Object error);
+
+  /// No description provided for @shareYourThoughtsAboutThisBuildYouCanAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts about this build. You can also attach up to 5 images. Press Enter to submit.'**
+  String get shareYourThoughtsAboutThisBuildYouCanAlso;
+
+  /// No description provided for @addImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Add images'**
+  String get addImages;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get reply;
+
+  /// No description provided for @copyImageLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy image link'**
+  String get copyImageLink;
+
+  /// No description provided for @unauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized'**
+  String get unauthorized;
+
+  /// No description provided for @unableToLoadBuildInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load build information.'**
+  String get unableToLoadBuildInformation;
+
+  /// No description provided for @youCanOnlyEditYourOwnBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only edit your own builds.'**
+  String get youCanOnlyEditYourOwnBuilds;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get goBack;
+
+  /// No description provided for @editBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Build'**
+  String get editBuild;
+
+  /// No description provided for @enterBuildName2.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter build name'**
+  String get enterBuildName2;
+
+  /// No description provided for @enterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter description'**
+  String get enterDescription;
+
+  /// No description provided for @draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get draft;
+
+  /// No description provided for @errorLoadingBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading build'**
+  String get errorLoadingBuild;
+
+  /// No description provided for @buildNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Build name is required'**
+  String get buildNameIsRequired;
+
+  /// No description provided for @buildNameMustBeAtLeast3Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Build name must be at least 3 characters'**
+  String get buildNameMustBeAtLeast3Characters;
+
+  /// No description provided for @successfullySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully saved'**
+  String get successfullySaved;
+
+  /// No description provided for @failedToUpdateBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update build: {error}'**
+  String failedToUpdateBuild(Object error);
+
+  /// No description provided for @addComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Component'**
+  String get addComponent;
+
+  /// No description provided for @noComponentsAddedYetClickAddComponentToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'No components added yet. Click \"Add Component\" to add components to your build.'**
+  String get noComponentsAddedYetClickAddComponentToAdd;
+
+  /// No description provided for @removeComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove component'**
+  String get removeComponent;
+
+  /// No description provided for @selectComponentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Component Type'**
+  String get selectComponentType;
+
+  /// No description provided for @componentAddedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Component added successfully'**
+  String get componentAddedSuccessfully;
+
+  /// No description provided for @failedToAddComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add component: {error}'**
+  String failedToAddComponent(Object error);
+
+  /// No description provided for @removeComponent2.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Component'**
+  String get removeComponent2;
+
+  /// No description provided for @areYouSureYouWantToRemoveThisComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove this component from the build?'**
+  String get areYouSureYouWantToRemoveThisComponent;
+
+  /// No description provided for @componentRemovedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Component removed successfully'**
+  String get componentRemovedSuccessfully;
+
+  /// No description provided for @failedToRemoveComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to remove component: {error}'**
+  String failedToRemoveComponent(Object error);
+
+  /// No description provided for @dateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Range'**
+  String get dateRange;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 Days'**
+  String get last7Days;
+
+  /// No description provided for @last30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 Days'**
+  String get last30Days;
+
+  /// No description provided for @last3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 Months'**
+  String get last3Months;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @mb.
+  ///
+  /// In en, this message translates to:
+  /// **'MB'**
+  String get mb;
+
+  /// No description provided for @ram.
+  ///
+  /// In en, this message translates to:
+  /// **'RAM'**
+  String get ram;
+
+  /// No description provided for @ssd.
+  ///
+  /// In en, this message translates to:
+  /// **'SSD'**
+  String get ssd;
+
+  /// No description provided for @fan.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan'**
+  String get fan;
+
+  /// No description provided for @loadingComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading components...'**
+  String get loadingComponents;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @errorLoadingPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading posts'**
+  String get errorLoadingPosts;
+
+  /// No description provided for @mAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inMinutes}m ago'**
+  String mAgo(Object inMinutes);
+
+  /// No description provided for @hAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inHours}h ago'**
+  String hAgo(Object inHours);
+
+  /// No description provided for @dAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{inDays, plural, other{{inDays}d ago}}'**
+  String dAgo(num inDays);
+
+  /// No description provided for @moAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{months}mo ago'**
+  String moAgo(Object months);
+
+  /// No description provided for @yAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, other{{years}y ago}}'**
+  String yAgo(num years);
+
+  /// No description provided for @communityForum.
+  ///
+  /// In en, this message translates to:
+  /// **'COMMUNITY FORUM'**
+  String get communityForum;
+
+  /// No description provided for @communityHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Hub'**
+  String get communityHub;
+
+  /// No description provided for @connectShareAndLearnFromFellowPcBuildingEnthusiasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect, share, and learn from fellow PC building enthusiasts'**
+  String get connectShareAndLearnFromFellowPcBuildingEnthusiasts;
+
+  /// No description provided for @searchForTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for topics...'**
+  String get searchForTopics;
+
+  /// No description provided for @tryAdjustingYourFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your filters'**
+  String get tryAdjustingYourFilters;
+
+  /// No description provided for @generalDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'General Discussion'**
+  String get generalDiscussion;
+
+  /// No description provided for @errorLoadingPost2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading post: {error}'**
+  String errorLoadingPost2(Object error);
+
+  /// No description provided for @checkOutMyNewBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out my new build: {name}'**
+  String checkOutMyNewBuild(Object name);
+
+  /// No description provided for @iJustFinishedPlanningMyNewPcBuildAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'I just finished planning my new PC build and wanted to share it with the community!\n\n**Build Name:** {name}\n**Description:** {description}\n\nLet me know what you think!'**
+  String iJustFinishedPlanningMyNewPcBuildAnd(Object description, Object name);
+
+  /// No description provided for @youMustBeLoggedInToPost.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be logged in to post.'**
+  String get youMustBeLoggedInToPost;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success!'**
+  String get success;
+
+  /// No description provided for @yourPostHasBeenUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post has been updated successfully!'**
+  String get yourPostHasBeenUpdatedSuccessfully;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @yourPostHasBeenCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post has been created successfully!'**
+  String get yourPostHasBeenCreatedSuccessfully;
+
+  /// No description provided for @failedToCreatePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create post: {error}'**
+  String failedToCreatePost(Object error);
+
+  /// No description provided for @editPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Post'**
+  String get editPost;
+
+  /// No description provided for @updateYourPostContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your post content'**
+  String get updateYourPostContent;
+
+  /// No description provided for @shareYourThoughtsWithTheCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts with the community'**
+  String get shareYourThoughtsWithTheCommunity;
+
+  /// No description provided for @enterACatchyTitleForYourPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a catchy title for your post...'**
+  String get enterACatchyTitleForYourPost;
+
+  /// No description provided for @chooseAClearAndDescriptiveTitleThatSummarizesYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a clear and descriptive title that summarizes your post'**
+  String get chooseAClearAndDescriptiveTitleThatSummarizesYour;
+
+  /// No description provided for @titleCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Title cannot be empty'**
+  String get titleCannotBeEmpty;
+
+  /// No description provided for @content.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get content;
+
+  /// No description provided for @writeYourPostContentHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your post content here...'**
+  String get writeYourPostContentHere;
+
+  /// No description provided for @shareYourThoughtsQuestionsOrExperiencesYouCanAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts, questions, or experiences. You can also attach images below.'**
+  String get shareYourThoughtsQuestionsOrExperiencesYouCanAlso;
+
+  /// No description provided for @contentCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Content cannot be empty'**
+  String get contentCannotBeEmpty;
+
+  /// No description provided for @attachImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach Images'**
+  String get attachImages;
+
+  /// No description provided for @addImages2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Images'**
+  String get addImages2;
+
+  /// No description provided for @updatePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Post'**
+  String get updatePost;
+
+  /// No description provided for @submitPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Post'**
+  String get submitPost;
+
+  /// No description provided for @postIdIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Post ID is required'**
+  String get postIdIsRequired;
+
+  /// No description provided for @discussion.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion'**
+  String get discussion;
+
+  /// No description provided for @unableToLoadPostPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load post. Please try again.'**
+  String get unableToLoadPostPleaseTryAgain;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More'**
+  String get loadMore;
+
+  /// No description provided for @linkedBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked Build'**
+  String get linkedBuild;
+
+  /// No description provided for @loginRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Login required'**
+  String get loginRequired;
+
+  /// No description provided for @error3.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String error3(Object error);
+
+  /// No description provided for @logInToReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to reply'**
+  String get logInToReply;
+
+  /// No description provided for @writeAReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reply...'**
+  String get writeAReply;
+
+  /// No description provided for @shareYourThoughtsOrReplyToOtherCommentsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts or reply to other comments. You can attach images. Press Enter to submit.'**
+  String get shareYourThoughtsOrReplyToOtherCommentsYou;
+
+  /// No description provided for @specification.
+  ///
+  /// In en, this message translates to:
+  /// **'Specification:'**
+  String get specification;
+
+  /// No description provided for @pricePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: {totalPrice} PLN'**
+  String pricePin(Object totalPrice);
+
+  /// No description provided for @priceNA.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: N/A'**
+  String get priceNA;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @ourMission.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Mission'**
+  String get ourMission;
+
+  /// No description provided for @atKazaBuildOurMissionIsToDemystifyThe.
+  ///
+  /// In en, this message translates to:
+  /// **'At Kaza Build, our mission is to demystify the process of building a personal computer. We believe that everyone, from seasoned enthusiasts to absolute beginners, should have the power to create a machine perfectly tailored to their needs without the usual hassle. Our platform provides intuitive tools, comprehensive compatibility checks, and a vibrant community to guide you every step of the way.'**
+  String get atKazaBuildOurMissionIsToDemystifyThe;
+
+  /// No description provided for @meetTheTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet the Team'**
+  String get meetTheTeam;
+
+  /// No description provided for @founder.
+  ///
+  /// In en, this message translates to:
+  /// **'Founder'**
+  String get founder;
+
+  /// No description provided for @ourStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Story'**
+  String get ourStory;
+
+  /// No description provided for @kazaBuildStartedAsAPassionProjectAmongA.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaza Build started as a passion project among a group of friends tired of the confusing and often frustrating experience of picking PC parts. We envisioned a smarter, more user-friendly platform that could prevent compatibility errors and help users find the best components for their budget. From a simple spreadsheet to a full-fledged application, our goal has remained the same: to empower builders and foster a community of creators.'**
+  String get kazaBuildStartedAsAPassionProjectAmongA;
+
+  /// No description provided for @buildingYourDreamPcSimplified.
+  ///
+  /// In en, this message translates to:
+  /// **'Building Your Dream PC, Simplified.'**
+  String get buildingYourDreamPcSimplified;
+
+  /// No description provided for @stillHaveQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Still have questions?'**
+  String get stillHaveQuestions;
+
+  /// No description provided for @ifYouCouldntFindTheAnswerYoureLookingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'If you couldn\'t find the answer you\'re looking for, please contact our support team or visit our feedback page.'**
+  String get ifYouCouldntFindTheAnswerYoureLookingFor;
+
+  /// No description provided for @whatIsKazaBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'What is KazaBuild?'**
+  String get whatIsKazaBuild;
+
+  /// No description provided for @kazabuildIsAComprehensivePcBuildingPlatformThatHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'KazaBuild is a comprehensive PC building platform that helps you plan, build, and share your custom PC configurations. You can browse components, check compatibility, create builds, and get recommendations based on your needs.'**
+  String get kazabuildIsAComprehensivePcBuildingPlatformThatHelps;
+
+  /// No description provided for @toCreateABuildNavigateToTheBuildNow.
+  ///
+  /// In en, this message translates to:
+  /// **'To create a build, navigate to the \"Build Now\" page from the main menu. You can add components by category (CPU, GPU, RAM, etc.), and our system will automatically check compatibility between components. Once you\'re satisfied with your build, you can save it and share it with the community.'**
+  String get toCreateABuildNavigateToTheBuildNow;
+
+  /// No description provided for @howDoesComponentCompatibilityCheckingWork.
+  ///
+  /// In en, this message translates to:
+  /// **'How does component compatibility checking work?'**
+  String get howDoesComponentCompatibilityCheckingWork;
+
+  /// No description provided for @kazabuildAutomaticallyChecksCompatibilityBetweenComponentsAsYouAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'KazaBuild automatically checks compatibility between components as you add them to your build. The system verifies socket compatibility for CPUs and motherboards, RAM compatibility, power supply requirements, case size constraints, and other technical specifications to ensure your build will work together.'**
+  String get kazabuildAutomaticallyChecksCompatibilityBetweenComponentsAsYouAdd;
+
+  /// No description provided for @weStriveToKeepOurComponentDatabaseAsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'We strive to keep our component database as current as possible. Prices are updated regularly, but we recommend checking with retailers for the most current pricing before making a purchase. Prices may vary by region and availability.'**
+  String get weStriveToKeepOurComponentDatabaseAsCurrent;
+
+  /// No description provided for @yesOnceYouCreateABuildYouCanPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! Once you create a build, you can publish it to the community. Other users can view your builds, rate them, and get inspiration for their own projects. You can also keep builds private if you prefer.'**
+  String get yesOnceYouCreateABuildYouCanPublish;
+
+  /// No description provided for @isKazaBuildFreeToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Is KazaBuild free to use?'**
+  String get isKazaBuildFreeToUse;
+
+  /// No description provided for @yesKazaBuildIsCompletelyFreeToUseYouCan.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, KazaBuild is completely free to use. You can create unlimited builds, browse components, participate in forums, and access all features without any cost.'**
+  String get yesKazaBuildIsCompletelyFreeToUseYouCan;
+
+  /// No description provided for @howDoIFindSimilarBuildsToMine.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find similar builds to mine?'**
+  String get howDoIFindSimilarBuildsToMine;
+
+  /// No description provided for @youCanBrowseTheExploreBuildsSectionToSee.
+  ///
+  /// In en, this message translates to:
+  /// **'You can browse the \"Explore Builds\" section to see builds shared by the community. Use filters to find builds with similar components, price ranges, or use cases. You can also search by tags or component types.'**
+  String get youCanBrowseTheExploreBuildsSectionToSee;
+
+  /// No description provided for @absolutelyYouCanCreateAndSaveAsManyBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolutely! You can create and save as many builds as you want. Each build is saved to your profile, and you can access, edit, or delete them at any time from your profile page.'**
+  String get absolutelyYouCanCreateAndSaveAsManyBuilds;
+
+  /// No description provided for @whatIfINeedHelpChoosingComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I need help choosing components?'**
+  String get whatIfINeedHelpChoosingComponents;
+
+  /// No description provided for @kazabuildOffersSeveralResourcesToHelpYouUseOur.
+  ///
+  /// In en, this message translates to:
+  /// **'KazaBuild offers several resources to help you: use our Quiz feature to get personalized recommendations based on your needs, browse our Guides section for detailed information, or participate in the Forums to ask questions and get advice from the community.'**
+  String get kazabuildOffersSeveralResourcesToHelpYouUseOur;
+
+  /// No description provided for @howDoIUpdateOrDeleteABuild.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I update or delete a build?'**
+  String get howDoIUpdateOrDeleteABuild;
+
+  /// No description provided for @youCanManageYourBuildsFromYourProfilePage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can manage your builds from your profile page. Click on any of your saved builds to view details, make changes, or delete it. Published builds can be edited or unpublished at any time.'**
+  String get youCanManageYourBuildsFromYourProfilePage;
+
+  /// No description provided for @suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get suggestion;
+
+  /// No description provided for @bugReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug Report'**
+  String get bugReport;
+
+  /// No description provided for @weValueYourFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'We Value Your Feedback'**
+  String get weValueYourFeedback;
+
+  /// No description provided for @helpUsImproveKazaBuildBySharingYourThoughts.
+  ///
+  /// In en, this message translates to:
+  /// **'Help us improve Kaza Build by sharing your thoughts.'**
+  String get helpUsImproveKazaBuildBySharingYourThoughts;
+
+  /// No description provided for @whatKindOfFeedbackIsThis.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of feedback is this?'**
+  String get whatKindOfFeedbackIsThis;
+
+  /// No description provided for @enterYourFullNameOrUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name or username'**
+  String get enterYourFullNameOrUsername;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get invalidEmail;
+
+  /// No description provided for @wellUseThisToRespondToYourFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll use this to respond to your feedback'**
+  String get wellUseThisToRespondToYourFeedback;
+
+  /// No description provided for @subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get subject;
+
+  /// No description provided for @briefSummaryOfYourFeedbackEGBugReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Brief summary of your feedback (e.g., \"Bug Report\", \"Feature Request\")'**
+  String get briefSummaryOfYourFeedbackEGBugReport;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @provideDetailedInformationAboutYourFeedbackSuggestionsOrIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide detailed information about your feedback, suggestions, or issues'**
+  String get provideDetailedInformationAboutYourFeedbackSuggestionsOrIssues;
+
+  /// No description provided for @rateYourExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your experience'**
+  String get rateYourExperience;
+
+  /// No description provided for @requiredText.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get requiredText;
+
+  /// No description provided for @pleaseGiveARating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please give a rating!'**
+  String get pleaseGiveARating;
+
+  /// No description provided for @pleaseLoginFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please login first.'**
+  String get pleaseLoginFirst;
+
+  /// No description provided for @successfullySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully Sent'**
+  String get successfullySent;
+
+  /// No description provided for @yourFeedbackHasBeenSuccessfullySentThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback has been successfully sent.\nThank you!'**
+  String get yourFeedbackHasBeenSuccessfullySentThankYou;
+
+  /// No description provided for @submitFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'SUBMIT FEEDBACK'**
+  String get submitFeedback;
+
+  /// No description provided for @failedToLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load'**
+  String get failedToLoad;
+
+  /// No description provided for @failedToLoadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load image'**
+  String get failedToLoadImage;
+
+  /// No description provided for @failedToUploadImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload images: {error}'**
+  String failedToUploadImages(Object error);
+
+  /// No description provided for @image.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Image'**
+  String get image;
+
+  /// No description provided for @deleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Message'**
+  String get deleteMessage;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this message? This action cannot be undone.'**
+  String get areYouSureYouWantToDeleteThisMessage;
+
+  /// No description provided for @messageDeletedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted successfully'**
+  String get messageDeletedSuccessfully2;
+
+  /// No description provided for @editMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Message'**
+  String get editMessage;
+
+  /// No description provided for @enterMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter message...'**
+  String get enterMessage;
+
+  /// No description provided for @messageUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Message updated successfully'**
+  String get messageUpdatedSuccessfully2;
+
+  /// No description provided for @pleaseLogInToViewMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to view messages'**
+  String get pleaseLogInToViewMessages;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get noMessagesYet;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisMessage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this message?'**
+  String get areYouSureYouWantToDeleteThisMessage2;
+
+  /// No description provided for @typeAMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message...'**
+  String get typeAMessage;
+
+  /// No description provided for @goToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Login'**
+  String get goToLogin;
+
+  /// No description provided for @newMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New Message'**
+  String get newMessage;
+
+  /// No description provided for @startAConversationByMessagingAnotherUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a conversation by messaging another user'**
+  String get startAConversationByMessagingAnotherUser;
+
+  /// No description provided for @noMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages'**
+  String get noMessages;
+
+  /// No description provided for @loadingUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading user...'**
+  String get loadingUser;
+
+  /// No description provided for @errorLoadingReceivedMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading received messages'**
+  String get errorLoadingReceivedMessages;
+
+  /// No description provided for @errorLoadingSentMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading sent messages'**
+  String get errorLoadingSentMessages;
+
+  /// No description provided for @errorLoadingUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading users'**
+  String get errorLoadingUsers;
+
+  /// No description provided for @noUsersMatchYourSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No users match your search'**
+  String get noUsersMatchYourSearch;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @pleaseLogInToViewYourNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in to view your notifications.'**
+  String get pleaseLogInToViewYourNotifications;
+
+  /// No description provided for @errorLoadingNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading notifications: {error}'**
+  String errorLoadingNotifications(Object error);
+
+  /// No description provided for @noNotificationsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotificationsYet;
+
+  /// No description provided for @noNotificationsMatchYourSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications match your search'**
+  String get noNotificationsMatchYourSearch;
+
+  /// No description provided for @markAsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unread'**
+  String get markAsUnread;
+
+  /// No description provided for @markAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get markAsRead;
+
+  /// No description provided for @deleteNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Notification'**
+  String get deleteNotification;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this notification?'**
+  String get areYouSureYouWantToDeleteThisNotification;
+
+  /// No description provided for @notificationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationDeleted;
+
+  /// No description provided for @offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get offer;
+
+  /// No description provided for @errorLoadingFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading filters'**
+  String get errorLoadingFilters;
+
+  /// No description provided for @enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {label}...'**
+  String enter(Object label);
+
+  /// No description provided for @noOptionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No options available'**
+  String get noOptionsAvailable;
+
+  /// No description provided for @selected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selected(Object count);
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search {label}...'**
+  String search(Object label);
+
+  /// No description provided for @cpuSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Specifications'**
+  String get cpuSpecifications;
+
+  /// No description provided for @gpuSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU Specifications'**
+  String get gpuSpecifications;
+
+  /// No description provided for @motherboardSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Motherboard Specifications'**
+  String get motherboardSpecifications;
+
+  /// No description provided for @ramSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'RAM Specifications'**
+  String get ramSpecifications;
+
+  /// No description provided for @memorySpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory Specifications'**
+  String get memorySpecifications;
+
+  /// No description provided for @storageSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage Specifications'**
+  String get storageSpecifications;
+
+  /// No description provided for @powerSupplySpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Power Supply Specifications'**
+  String get powerSupplySpecifications;
+
+  /// No description provided for @coolerSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooler Specifications'**
+  String get coolerSpecifications;
+
+  /// No description provided for @caseFanSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Case Fan Specifications'**
+  String get caseFanSpecifications;
+
+  /// No description provided for @caseSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Case Specifications'**
+  String get caseSpecifications;
+
+  /// No description provided for @monitorSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitor Specifications'**
+  String get monitorSpecifications;
+
+  /// No description provided for @water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get water;
+
+  /// No description provided for @air.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get air;
+
+  /// No description provided for @componentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Component not found'**
+  String get componentNotFound;
+
+  /// No description provided for @failedToLoadComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load components'**
+  String get failedToLoadComponents;
+
+  /// No description provided for @parts4.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts:'**
+  String get parts4;
+
+  /// No description provided for @totalPrice2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Price:'**
+  String get totalPrice2;
+
+  /// No description provided for @estWattage.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. Wattage:'**
+  String get estWattage;
+
+  /// No description provided for @noProductsMatchYourCriteria.
+  ///
+  /// In en, this message translates to:
+  /// **'No products match your criteria.'**
+  String get noProductsMatchYourCriteria;
+
+  /// No description provided for @desktopProcessor.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop Processor'**
+  String get desktopProcessor;
+
+  /// No description provided for @graphicsCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphics Card'**
+  String get graphicsCard;
+
+  /// No description provided for @cpuCooler.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Cooler'**
+  String get cpuCooler;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @notLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Not logged in.'**
+  String get notLoggedIn;
+
+  /// No description provided for @errorLoadingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading profile: {error}'**
+  String errorLoadingProfile(Object error);
+
+  /// No description provided for @userNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'User not found.'**
+  String get userNotFound;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @editUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit User'**
+  String get editUser;
+
+  /// No description provided for @couldNotLoadBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load builds'**
+  String get couldNotLoadBuilds;
+
+  /// No description provided for @myForumPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My Forum Posts'**
+  String get myForumPosts;
+
+  /// No description provided for @forumPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Forum Posts'**
+  String get forumPosts;
+
+  /// No description provided for @couldNotLoadForumPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load forum posts'**
+  String get couldNotLoadForumPosts;
+
+  /// No description provided for @noForumPostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No forum posts yet'**
+  String get noForumPostsYet;
+
+  /// No description provided for @startADiscussionInTheForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a discussion in the forum!'**
+  String get startADiscussionInTheForum;
+
+  /// No description provided for @thisUserHasntPostedInTheForumYet.
+  ///
+  /// In en, this message translates to:
+  /// **'This user hasn\'t posted in the forum yet.'**
+  String get thisUserHasntPostedInTheForumYet;
+
+  /// No description provided for @goToForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Forum'**
+  String get goToForum;
+
+  /// No description provided for @noBuildsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds yet'**
+  String get noBuildsYet;
+
+  /// No description provided for @createYourFirstPcBuildToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first PC build to get started!'**
+  String get createYourFirstPcBuildToGetStarted;
+
+  /// No description provided for @createYourFirstBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your First Build'**
+  String get createYourFirstBuild;
+
+  /// No description provided for @unfollowedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollowed successfully'**
+  String get unfollowedSuccessfully;
+
+  /// No description provided for @errorFollowRelationshipNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Follow relationship not found'**
+  String get errorFollowRelationshipNotFound;
+
+  /// No description provided for @followedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed successfully'**
+  String get followedSuccessfully;
+
+  /// No description provided for @unfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow'**
+  String get unfollow;
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this build? This action cannot be undone.'**
+  String get areYouSureYouWantToDeleteThisBuild;
+
+  /// No description provided for @errorDeletingBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Error deleting build: {error}'**
+  String errorDeletingBuild(Object error);
+
+  /// No description provided for @editForumPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Forum Post'**
+  String get editForumPost;
+
+  /// No description provided for @deleteForumPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forum Post'**
+  String get deleteForumPost;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this forum post? This action cannot be undone.'**
+  String get areYouSureYouWantToDeleteThisForum;
+
+  /// No description provided for @forumPostDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Forum post deleted successfully'**
+  String get forumPostDeletedSuccessfully;
+
+  /// No description provided for @errorDeletingForumPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Error deleting forum post: {error}'**
+  String errorDeletingForumPost(Object error);
+
+  /// No description provided for @errorLoadingCurrentUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading current user: {error}'**
+  String errorLoadingCurrentUser(Object error);
+
+  /// No description provided for @youDoNotHavePermissionToEditThisUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to edit this user'**
+  String get youDoNotHavePermissionToEditThisUser;
+
+  /// No description provided for @errorLoadingUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading user: {error}'**
+  String errorLoadingUser(Object error);
+
+  /// No description provided for @userNotFound2.
+  ///
+  /// In en, this message translates to:
+  /// **'User not found'**
+  String get userNotFound2;
+
+  /// No description provided for @editUserProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit User Profile'**
+  String get editUserProfile;
+
+  /// No description provided for @accountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Settings'**
+  String get accountSettings;
+
+  /// No description provided for @editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing: {displayName} (@{username})'**
+  String editing(Object displayName, Object username);
+
+  /// No description provided for @roleManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Management'**
+  String get roleManagement;
+
+  /// No description provided for @guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get guest;
+
+  /// No description provided for @moderator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get moderator;
+
+  /// No description provided for @administrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get administrator;
+
+  /// No description provided for @owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get owner;
+
+  /// No description provided for @assignUserRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign User Role'**
+  String get assignUserRole;
+
+  /// No description provided for @assigningRoleTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigning role to: {displayName} (@{username})'**
+  String assigningRoleTo(Object displayName, Object username);
+
+  /// No description provided for @banExpirationDateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban Expiration Date (Optional)'**
+  String get banExpirationDateOptional;
+
+  /// No description provided for @leaveEmptyForPermanentBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for permanent ban'**
+  String get leaveEmptyForPermanentBan;
+
+  /// No description provided for @selectExpirationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select expiration date'**
+  String get selectExpirationDate;
+
+  /// No description provided for @clearExpirationPermanentBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear expiration (permanent ban)'**
+  String get clearExpirationPermanentBan;
+
+  /// No description provided for @followersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers Only'**
+  String get followersOnly;
+
+  /// No description provided for @whoCanViewYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can view your profile?'**
+  String get whoCanViewYourProfile;
+
+  /// No description provided for @everyoneCanViewYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone can view your profile'**
+  String get everyoneCanViewYourProfile;
+
+  /// No description provided for @onlyStaffCanViewYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Only staff can view your profile'**
+  String get onlyStaffCanViewYourProfile;
+
+  /// No description provided for @onlyUsersYouFollowCanViewYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Only users you follow can view your profile'**
+  String get onlyUsersYouFollowCanViewYourProfile;
+
+  /// No description provided for @enter2.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {title}'**
+  String enter2(Object title);
+
+  /// No description provided for @errorPickingImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error picking image: {error}'**
+  String errorPickingImage(Object error);
+
+  /// No description provided for @noQuestionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions available'**
+  String get noQuestionsAvailable;
+
+  /// No description provided for @errorLoadingQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading questions'**
+  String get errorLoadingQuestions;
+
+  /// No description provided for @weCouldNotFindComponentsThatMatchYourAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find components that match your answers. Please retake the quiz.'**
+  String get weCouldNotFindComponentsThatMatchYourAnswers;
+
+  /// No description provided for @failedToGenerateBuildsPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate builds. Please try again.'**
+  String get failedToGenerateBuildsPleaseTryAgain;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {currentStep} of {totalSteps}'**
+  String stepOf(Object currentStep, Object totalSteps);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @selectionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection required'**
+  String get selectionRequired;
+
+  /// No description provided for @pleaseChooseAtLeastOneAnswerToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose at least one answer to continue.'**
+  String get pleaseChooseAtLeastOneAnswerToContinue;
+
+  /// No description provided for @generatingYour3RecommendedBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating your 3 recommended builds...'**
+  String get generatingYour3RecommendedBuilds;
+
+  /// No description provided for @werePreparingABatchOf3BuildsBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re preparing a batch of 3 builds based on your answers.'**
+  String get werePreparingABatchOf3BuildsBasedOn;
+
+  /// No description provided for @retakeQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake Quiz'**
+  String get retakeQuiz;
+
+  /// No description provided for @signInToViewYourPersonalizedRecommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to view your personalized recommendations.'**
+  String get signInToViewYourPersonalizedRecommendations;
+
+  /// No description provided for @yourRecommendedBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Recommended Builds'**
+  String get yourRecommendedBuilds;
+
+  /// No description provided for @basedOnYourPreferencesWeveCuratedTheseBuildsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your preferences, we\'ve curated these builds for you'**
+  String get basedOnYourPreferencesWeveCuratedTheseBuildsFor;
+
+  /// No description provided for @buildYourOwnPc.
+  ///
+  /// In en, this message translates to:
+  /// **'Build Your Own PC'**
+  String get buildYourOwnPc;
+
+  /// No description provided for @unableToLoadComponentsForThisBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load components for this build.'**
+  String get unableToLoadComponentsForThisBuild;
+
+  /// No description provided for @failedToOpenBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to open build: {error}'**
+  String failedToOpenBuild(Object error);
+
+  /// No description provided for @noBuildsWereGeneratedForYourAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds were generated for your answers.'**
+  String get noBuildsWereGeneratedForYourAnswers;
+
+  /// No description provided for @tryAdjustingYourPreferencesAndRunTheQuizAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting your preferences and run the quiz again.'**
+  String get tryAdjustingYourPreferencesAndRunTheQuizAgain;
+
+  /// No description provided for @componentsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Components unavailable'**
+  String get componentsUnavailable;
+
+  /// No description provided for @aBalancedBuildTailoredToYourPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced build tailored to your preferences.'**
+  String get aBalancedBuildTailoredToYourPreferences;
+
+  /// No description provided for @allComponents.
+  ///
+  /// In en, this message translates to:
+  /// **'All components'**
+  String get allComponents;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Details'**
+  String get viewDetails;
+
+  /// No description provided for @unableToLoadYourBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your builds.\n{error}'**
+  String unableToLoadYourBuilds(Object error);
+
+  /// No description provided for @backendServerIsNotRespondingPleaseCheckIfThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend server is not responding. Please check if the server is running on localhost.'**
+  String get backendServerIsNotRespondingPleaseCheckIfThe;
+
+  /// No description provided for @backendServerIsTakingTooLongToRespondPlease.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend server is taking too long to respond. Please check if the server is running and accessible.'**
+  String get backendServerIsTakingTooLongToRespondPlease;
+
+  /// No description provided for @verifyTheBackendServerIsRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify the backend server is running'**
+  String get verifyTheBackendServerIsRunning;
+
+  /// No description provided for @checkIfTheServerPortIsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Check if the server port is correct'**
+  String get checkIfTheServerPortIsCorrect;
+
+  /// No description provided for @tryRestartingTheBackendServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Try restarting the backend server'**
+  String get tryRestartingTheBackendServer;
+
+  /// No description provided for @requestWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request was cancelled.'**
+  String get requestWasCancelled;
+
+  /// No description provided for @ensureTheBackendServerIsRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure the backend server is running'**
+  String get ensureTheBackendServerIsRunning;
+
+  /// No description provided for @checkTheApiUrlConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the API URL configuration'**
+  String get checkTheApiUrlConfiguration;
+
+  /// No description provided for @verifyTheServerIsAccessible.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify the server is accessible'**
+  String get verifyTheServerIsAccessible;
+
+  /// No description provided for @securityCertificateErrorPleaseContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Security certificate error. Please contact support.'**
+  String get securityCertificateErrorPleaseContactSupport;
+
+  /// No description provided for @anUnexpectedErrorOccurredPleaseTryAgainLater.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again later.'**
+  String get anUnexpectedErrorOccurredPleaseTryAgainLater;
+
+  /// No description provided for @yourAccountIsNotVerifiedPleaseCheckYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not verified. Please check your email for the verification link.'**
+  String get yourAccountIsNotVerifiedPleaseCheckYourEmail;
+
+  /// No description provided for @checkYourEmailInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email inbox'**
+  String get checkYourEmailInbox;
+
+  /// No description provided for @checkSpamFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Check spam folder'**
+  String get checkSpamFolder;
+
+  /// No description provided for @requestANewVerificationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new verification email'**
+  String get requestANewVerificationEmail;
+
+  /// No description provided for @thisEmailIsAlreadyRegisteredPleaseUseADifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Please use a different email or try logging in.'**
+  String get thisEmailIsAlreadyRegisteredPleaseUseADifferent;
+
+  /// No description provided for @thisUsernameIsAlreadyTakenPleaseChooseADifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is already taken. Please choose a different username.'**
+  String get thisUsernameIsAlreadyTakenPleaseChooseADifferent;
+
+  /// No description provided for @yourSessionHasExpiredPleaseLogInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get yourSessionHasExpiredPleaseLogInAgain;
+
+  /// No description provided for @tooManyRequestsPleaseWaitSecondsBeforeTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait {retryAfter} seconds before trying again.'**
+  String tooManyRequestsPleaseWaitSecondsBeforeTryingAgain(Object retryAfter);
+
+  /// No description provided for @tooManyRequestsPleaseWaitAMomentAndTry.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait a moment and try again.'**
+  String get tooManyRequestsPleaseWaitAMomentAndTry;
+
+  /// No description provided for @validationErrorPleaseCheckYourInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation error. Please check your input.'**
+  String get validationErrorPleaseCheckYourInput;
+
+  /// No description provided for @checkAllRequiredFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Check all required fields'**
+  String get checkAllRequiredFields;
+
+  /// No description provided for @verifyInputFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify input format'**
+  String get verifyInputFormat;
+
+  /// No description provided for @invalidRequestPleaseCheckYourInputAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid request. Please check your input and try again.'**
+  String get invalidRequestPleaseCheckYourInputAndTryAgain;
+
+  /// No description provided for @invalidCredentialsPleaseCheckYourEmailUsernameAndPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid credentials. Please check your email/username and password.'**
+  String get invalidCredentialsPleaseCheckYourEmailUsernameAndPassword;
+
+  /// No description provided for @checkYourEmailUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email/username'**
+  String get checkYourEmailUsername;
+
+  /// No description provided for @verifyYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your password'**
+  String get verifyYourPassword;
+
+  /// No description provided for @tryResettingYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Try resetting your password'**
+  String get tryResettingYourPassword;
+
+  /// No description provided for @youDoNotHavePermissionToPerformThisAction.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get youDoNotHavePermissionToPerformThisAction;
+
+  /// No description provided for @theRequestedResourceWasNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested resource was not found.'**
+  String get theRequestedResourceWasNotFound;
+
+  /// No description provided for @thisInformationIsAlreadyInUsePleaseTryDifferent.
+  ///
+  /// In en, this message translates to:
+  /// **'This information is already in use. Please try different values.'**
+  String get thisInformationIsAlreadyInUsePleaseTryDifferent;
+
+  /// No description provided for @backendServerErrorPleaseCheckTheServerLogsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend server error. Please check the server logs and ensure all services are running correctly.'**
+  String get backendServerErrorPleaseCheckTheServerLogsAnd;
+
+  /// No description provided for @checkBackendServerLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Check backend server logs'**
+  String get checkBackendServerLogs;
+
+  /// No description provided for @verifyDatabaseConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify database connection'**
+  String get verifyDatabaseConnection;
+
+  /// No description provided for @restartTheBackendServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the backend server'**
+  String get restartTheBackendServer;
+
+  /// No description provided for @anErrorOccurredPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred. Please try again.'**
+  String get anErrorOccurredPleaseTryAgain;
+
+  /// No description provided for @anUnexpectedErrorOccurredPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again.'**
+  String get anUnexpectedErrorOccurredPleaseTryAgain;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions:'**
+  String get suggestions;
+
+  /// No description provided for @technicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical Details'**
+  String get technicalDetails;
+
+  /// No description provided for @information.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get information;
+
+  /// No description provided for @warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get warning;
+
+  /// No description provided for @criticalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Error'**
+  String get criticalError;
+
+  /// No description provided for @errorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Details'**
+  String get errorDetails;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @theInternalServersAreExperiencingIssuesPleaseTryTo.
+  ///
+  /// In en, this message translates to:
+  /// **'The internal servers are experiencing issues. Please try to reconnect later.'**
+  String get theInternalServersAreExperiencingIssuesPleaseTryTo;
+
+  /// No description provided for @theRequestedItemCouldNotBeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested item could not be found.'**
+  String get theRequestedItemCouldNotBeFound;
+
+  /// No description provided for @theServerEncounteredAnErrorPleaseTryAgainLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The server encountered an error. Please try again later.'**
+  String get theServerEncounteredAnErrorPleaseTryAgainLater;
+
+  /// No description provided for @theRequestWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get theRequestWasCancelled;
+
+  /// No description provided for @pleaseCheckYourInputAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your input and try again.'**
+  String get pleaseCheckYourInputAndTryAgain;
+
+  /// No description provided for @emailIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get emailIsRequired;
+
+  /// No description provided for @usernameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Username is required'**
+  String get usernameIsRequired;
+
+  /// No description provided for @usernameMustBeAtLeast8CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be at least 8 characters long'**
+  String get usernameMustBeAtLeast8CharactersLong;
+
+  /// No description provided for @usernameCannotBeLongerThan50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Username cannot be longer than 50 characters'**
+  String get usernameCannotBeLongerThan50Characters;
+
+  /// No description provided for @displayNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name is required'**
+  String get displayNameIsRequired;
+
+  /// No description provided for @displayNameMustBeAtLeast8CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name must be at least 8 characters long'**
+  String get displayNameMustBeAtLeast8CharactersLong;
+
+  /// No description provided for @displayNameCannotBeLongerThan50Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name cannot be longer than 50 characters'**
+  String get displayNameCannotBeLongerThan50Characters;
+
+  /// No description provided for @passwordMustBeAtLeast8CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters long'**
+  String get passwordMustBeAtLeast8CharactersLong;
+
+  /// No description provided for @pleaseEnterAValidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get pleaseEnterAValidPhoneNumber;
+
+  /// No description provided for @descriptionCannotBeLongerThan1000Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Description cannot be longer than 1000 characters'**
+  String get descriptionCannotBeLongerThan1000Characters;
+
+  /// No description provided for @isRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'{fieldName} is required'**
+  String isRequired(Object fieldName);
+
+  /// No description provided for @mustBeAtLeastCharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{fieldName} must be at least {min} characters long'**
+  String mustBeAtLeastCharactersLong(Object fieldName, Object min);
+
+  /// No description provided for @cannotBeLongerThanCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'{fieldName} cannot be longer than {max} characters'**
+  String cannotBeLongerThanCharacters(Object fieldName, Object max);
+
+  /// No description provided for @pleaseConfirmYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get pleaseConfirmYourPassword;
+
+  /// No description provided for @reloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reloading...'**
+  String get reloading;
+
+  /// No description provided for @uploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed: {error}'**
+  String uploadFailed(Object error);
+
+  /// No description provided for @clickToRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to retry'**
+  String get clickToRetry;
+
+  /// No description provided for @noBuildsToDisplay.
+  ///
+  /// In en, this message translates to:
+  /// **'No builds to display.'**
+  String get noBuildsToDisplay;
+
+  /// No description provided for @featured.
+  ///
+  /// In en, this message translates to:
+  /// **'FEATURED'**
+  String get featured;
+
+  /// No description provided for @popular2.
+  ///
+  /// In en, this message translates to:
+  /// **'POPULAR'**
+  String get popular2;
+
+  /// No description provided for @viewBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'View Build'**
+  String get viewBuild;
+
+  /// No description provided for @nA.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get nA;
+
+  /// No description provided for @statusPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get statusPublished;
+
+  /// No description provided for @statusOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official'**
+  String get statusOfficial;
+
+  /// No description provided for @statusGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated'**
+  String get statusGenerated;
+
+  /// No description provided for @roleSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get roleSystem;
+
+  /// No description provided for @imagesSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} image} other{{count} images}} selected'**
+  String imagesSelected(num count);
+
+  /// No description provided for @showingBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Showing {count} build} other{Showing {count} builds}}'**
+  String showingBuilds(num count);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} day ago} other{{count} days ago}}'**
+  String daysAgo(num count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} hour ago} other{{count} hours ago}}'**
+  String hoursAgo(num count);
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} minute ago} other{{count} minutes ago}}'**
+  String minutesAgo(num count);
+
+  /// No description provided for @weeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} week ago} other{{count} weeks ago}}'**
+  String weeksAgo(num count);
+
+  /// No description provided for @monthsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} month ago} other{{count} months ago}}'**
+  String monthsAgo(num count);
+
+  /// No description provided for @moreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count} more'**
+  String moreCount(Object count);
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String pageOf(Object page, Object total);
+
+  /// No description provided for @componentDataSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Component data is sourced from buildcores open db (e.g., component schema at {url}).'**
+  String componentDataSource(Object url);
+
+  /// No description provided for @searchGraphicsCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Search graphics cards...'**
+  String get searchGraphicsCards;
+
+  /// No description provided for @searchMotherboards.
+  ///
+  /// In en, this message translates to:
+  /// **'Search motherboards...'**
+  String get searchMotherboards;
+
+  /// No description provided for @searchMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search memory...'**
+  String get searchMemory;
+
+  /// No description provided for @searchStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Search storage...'**
+  String get searchStorage;
+
+  /// No description provided for @searchPowerSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Search power supplies...'**
+  String get searchPowerSupplies;
+
+  /// No description provided for @searchCoolers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search coolers...'**
+  String get searchCoolers;
+
+  /// No description provided for @searchCaseFans.
+  ///
+  /// In en, this message translates to:
+  /// **'Search case fans...'**
+  String get searchCaseFans;
+
+  /// No description provided for @searchCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cases...'**
+  String get searchCases;
+
+  /// No description provided for @searchMonitors.
+  ///
+  /// In en, this message translates to:
+  /// **'Search monitors...'**
+  String get searchMonitors;
+
+  /// No description provided for @resetTokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or expired reset token. Please request a new password reset link.'**
+  String get resetTokenInvalid;
+
+  /// No description provided for @resetLinkExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This reset link has expired. Please request a new password reset link.'**
+  String get resetLinkExpired;
+
+  /// No description provided for @resetPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred while resetting your password. Please try again.'**
+  String get resetPasswordError;
+
+  /// No description provided for @confirmationTokenInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid or expired confirmation token. Please request a new confirmation email.'**
+  String get confirmationTokenInvalid;
+
+  /// No description provided for @confirmationLinkExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This confirmation link has expired. Please request a new confirmation email.'**
+  String get confirmationLinkExpired;
+
+  /// No description provided for @mustBeLoggedInToSaveBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be logged in to save a build.'**
+  String get mustBeLoggedInToSaveBuild;
+
+  /// No description provided for @mustBeLoggedInToComment.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be logged in to post a comment'**
+  String get mustBeLoggedInToComment;
+
+  /// No description provided for @commentCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment text cannot be empty'**
+  String get commentCannotBeEmpty;
+
+  /// No description provided for @userNotLoggedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'User not logged in'**
+  String get userNotLoggedIn;
+
+  /// No description provided for @accountNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Account not verified'**
+  String get accountNotVerified;
+
+  /// No description provided for @accountBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Account banned.'**
+  String get accountBanned;
+
+  /// No description provided for @loginAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Login already in use'**
+  String get loginAlreadyInUse;
+
+  /// No description provided for @emailAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Email already in use'**
+  String get emailAlreadyInUse;
+
+  /// No description provided for @oldPasswordIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Old password incorrect!'**
+  String get oldPasswordIncorrect;
+
+  /// No description provided for @userRegisteredConfirmEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'User registered! Please confirm via email.'**
+  String get userRegisteredConfirmEmail;
+
+  /// No description provided for @passwordResetInstructionsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset instructions sent!'**
+  String get passwordResetInstructionsSent;
+
+  /// No description provided for @forumEntryPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'New Forum Entry Posted successfully!'**
+  String get forumEntryPosted;
+
+  /// No description provided for @forumPostUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Forum Post updated successfully!'**
+  String get forumPostUpdated;
+
+  /// No description provided for @commentPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment posted successfully!'**
+  String get commentPosted;
+
+  /// No description provided for @commentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment updated successfully!'**
+  String get commentUpdated;
+
+  /// No description provided for @imageLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Image allocation limit reached! You can only add up to 5 images.'**
+  String get imageLimitReached;
+
+  /// No description provided for @cores2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cores'**
+  String get cores2;
+
+  /// No description provided for @coresThreads.
+  ///
+  /// In en, this message translates to:
+  /// **'Cores/Threads'**
+  String get coresThreads;
+
+  /// No description provided for @baseBoost.
+  ///
+  /// In en, this message translates to:
+  /// **'Base/Boost'**
+  String get baseBoost;
+
+  /// No description provided for @microarch.
+  ///
+  /// In en, this message translates to:
+  /// **'MicroArch'**
+  String get microarch;
+
+  /// No description provided for @arch.
+  ///
+  /// In en, this message translates to:
+  /// **'Arch'**
+  String get arch;
+
+  /// No description provided for @graphics.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphics'**
+  String get graphics;
+
+  /// No description provided for @product.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get product;
+
+  /// No description provided for @maxGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'Max GPU'**
+  String get maxGpu;
+
+  /// No description provided for @maxCooler.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Cooler'**
+  String get maxCooler;
+
+  /// No description provided for @radiator.
+  ///
+  /// In en, this message translates to:
+  /// **'Radiator'**
+  String get radiator;
+
+  /// No description provided for @fanQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Fan Qty'**
+  String get fanQty;
+
+  /// No description provided for @airflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Airflow'**
+  String get airflow;
+
+  /// No description provided for @noise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise'**
+  String get noise;
+
+  /// No description provided for @led.
+  ///
+  /// In en, this message translates to:
+  /// **'LED'**
+  String get led;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel'**
+  String get panel;
+
+  /// No description provided for @sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get sync;
+
+  /// No description provided for @generalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'General Information'**
+  String get generalInformation;
+
+  /// No description provided for @performance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get performance;
+
+  /// No description provided for @connectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Connectivity'**
+  String get connectivity;
+
+  /// No description provided for @headersConnectors.
+  ///
+  /// In en, this message translates to:
+  /// **'Headers & Connectors'**
+  String get headersConnectors;
+
+  /// No description provided for @features.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get features;
+
+  /// No description provided for @dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimensions'**
+  String get dimensions;
+
+  /// No description provided for @display.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get display;
+
+  /// No description provided for @compatibilitySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility'**
+  String get compatibilitySection;
+
+  /// No description provided for @socketType.
+  ///
+  /// In en, this message translates to:
+  /// **'Socket Type'**
+  String get socketType;
+
+  /// No description provided for @performanceCores.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance Cores'**
+  String get performanceCores;
+
+  /// No description provided for @efficiencyCores.
+  ///
+  /// In en, this message translates to:
+  /// **'Efficiency Cores'**
+  String get efficiencyCores;
+
+  /// No description provided for @totalThreads.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Threads'**
+  String get totalThreads;
+
+  /// No description provided for @baseClockPCores.
+  ///
+  /// In en, this message translates to:
+  /// **'Base Clock (P-cores)'**
+  String get baseClockPCores;
+
+  /// No description provided for @boostClockPCores.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost Clock (P-cores)'**
+  String get boostClockPCores;
+
+  /// No description provided for @baseClockECores.
+  ///
+  /// In en, this message translates to:
+  /// **'Base Clock (E-cores)'**
+  String get baseClockECores;
+
+  /// No description provided for @boostClockECores.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost Clock (E-cores)'**
+  String get boostClockECores;
+
+  /// No description provided for @sata6GbSPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'SATA 6 Gb/s Ports'**
+  String get sata6GbSPorts;
+
+  /// No description provided for @sata3GbSPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'SATA 3 Gb/s Ports'**
+  String get sata3GbSPorts;
+
+  /// No description provided for @wirelessStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Wireless Standard'**
+  String get wirelessStandard;
+
+  /// No description provided for @mainPowerConnector.
+  ///
+  /// In en, this message translates to:
+  /// **'Main Power Connector'**
+  String get mainPowerConnector;
+
+  /// No description provided for @optionalCpuFanHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional CPU Fan Headers'**
+  String get optionalCpuFanHeaders;
+
+  /// No description provided for @temperatureSensorHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature Sensor Headers'**
+  String get temperatureSensorHeaders;
+
+  /// No description provided for @thunderboltHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'Thunderbolt Headers'**
+  String get thunderboltHeaders;
+
+  /// No description provided for @comPortHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'COM Port Headers'**
+  String get comPortHeaders;
+
+  /// No description provided for @powerButtonHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Power Button Header'**
+  String get powerButtonHeader;
+
+  /// No description provided for @resetButtonHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Button Header'**
+  String get resetButtonHeader;
+
+  /// No description provided for @powerLedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Power LED Header'**
+  String get powerLedHeader;
+
+  /// No description provided for @hddLedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'HDD LED Header'**
+  String get hddLedHeader;
+
+  /// No description provided for @totalCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Capacity'**
+  String get totalCapacity;
+
+  /// No description provided for @moduleQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Module Quantity'**
+  String get moduleQuantity;
+
+  /// No description provided for @registeredType.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered Type'**
+  String get registeredType;
+
+  /// No description provided for @powerOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Power Output'**
+  String get powerOutput;
+
+  /// No description provided for @efficiencyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Efficiency Rating'**
+  String get efficiencyRating;
+
+  /// No description provided for @fanlessMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Fanless Mode'**
+  String get fanlessMode;
+
+  /// No description provided for @rearConnectingMbSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Rear Connecting MB Support'**
+  String get rearConnectingMbSupport;
+
+  /// No description provided for @internal35Bays.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal 3.5\" Bays'**
+  String get internal35Bays;
+
+  /// No description provided for @internal25Bays.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal 2.5\" Bays'**
+  String get internal25Bays;
+
+  /// No description provided for @external35Bays.
+  ///
+  /// In en, this message translates to:
+  /// **'External 3.5\" Bays'**
+  String get external35Bays;
+
+  /// No description provided for @external525Bays.
+  ///
+  /// In en, this message translates to:
+  /// **'External 5.25\" Bays'**
+  String get external525Bays;
+
+  /// No description provided for @expansionSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Expansion Slots'**
+  String get expansionSlots;
+
+  /// No description provided for @width.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get width;
+
+  /// No description provided for @depth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth'**
+  String get depth;
+
+  /// No description provided for @volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get volume;
+
+  /// No description provided for @weight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weight;
+
+  /// No description provided for @maxCoolerHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Cooler Height'**
+  String get maxCoolerHeight;
+
+  /// No description provided for @connectorType.
+  ///
+  /// In en, this message translates to:
+  /// **'Connector Type'**
+  String get connectorType;
+
+  /// No description provided for @controllerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Controller Type'**
+  String get controllerType;
+
+  /// No description provided for @psuShrouded.
+  ///
+  /// In en, this message translates to:
+  /// **'PSU Shrouded'**
+  String get psuShrouded;
+
+  /// No description provided for @psuIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'PSU Included'**
+  String get psuIncluded;
+
+  /// No description provided for @driveType.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive Type'**
+  String get driveType;
+
+  /// No description provided for @horizontalResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal Resolution'**
+  String get horizontalResolution;
+
+  /// No description provided for @verticalResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical Resolution'**
+  String get verticalResolution;
+
+  /// No description provided for @waterCooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Cooling'**
+  String get waterCooling;
+
+  /// No description provided for @guideCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} guide} other{{count} guides}}'**
+  String guideCount(num count);
+
+  /// No description provided for @answerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} answer} other{{count} answers}}'**
+  String answerCount(num count);
+
+  /// No description provided for @slotCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} slots'**
+  String slotCount(Object count);
+
+  /// No description provided for @bitWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'{bits} bit'**
+  String bitWidth(Object bits);
+
+  /// No description provided for @nitsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} nits'**
+  String nitsValue(Object value);
+
+  /// No description provided for @unitInch.
+  ///
+  /// In en, this message translates to:
+  /// **'inch'**
+  String get unitInch;
+
+  /// No description provided for @unitYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get unitYear;
+
+  /// No description provided for @missingConfirmationToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid confirmation link. Token is missing. Please use the complete link from your email that includes the token.'**
+  String get missingConfirmationToken;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(Object count);
+
+  /// No description provided for @pageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageNotFound;
 }
 
 class _AppLocalizationsDelegate
@@ -2074,7 +8289,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'pl', 'tr'].contains(locale.languageCode);
+      <String>['en', 'pl'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2087,8 +8302,6 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'pl':
       return AppLocalizationsPl();
-    case 'tr':
-      return AppLocalizationsTr();
   }
 
   throw FlutterError(

@@ -20,6 +20,7 @@ import 'package:frontend/utils/user_image_utils.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/screens/profile/profile_page.dart' show userProfileProvider;
+import 'package:frontend/l10n/l10n.dart';
 
 /// A page where the authenticated user can manage their account settings.
 /// If userId is provided and current user is admin, allows editing that user's profile.
@@ -130,11 +131,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 children: [
                   const Icon(Icons.error_outline, size: 48, color: Colors.red),
                   const SizedBox(height: 16),
-                  Text('Error loading current user: $err'),
+                  Text(context.l10n.errorLoadingCurrentUser(getUserFriendlyError(err))),
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () => ref.invalidate(authProvider),
-                    child: const Text('Retry'),
+                    child: Text(context.l10n.retry),
                   ),
                 ],
               ),
@@ -142,15 +143,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           },
           data: (currentUser) {
             if (currentUser == null) {
-              return const Center(child: Text('Please log in first'));
+              return Center(child: Text(context.l10n.pleaseLogInFirst));
             }
             
             // Allow administrators and moderators to edit user profiles
             final isAdmin = currentUser.userRole.isAdministrator;
             final isModerator = currentUser.userRole.isModeratorOrHigher;
             if (!isAdmin && !isModerator) {
-              return const Center(
-                child: Text('You do not have permission to edit this user'),
+              return Center(
+                child: Text(context.l10n.youDoNotHavePermissionToEditThisUser),
               );
             }
             
@@ -171,7 +172,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     children: [
                       const Icon(Icons.error_outline, size: 48, color: Colors.red),
                       const SizedBox(height: 16),
-                      Text('Error loading user: $err', 
+                      Text(context.l10n.errorLoadingUser(getUserFriendlyError(err)), 
                         style: const TextStyle(color: Colors.red),
                         textAlign: TextAlign.center,
                       ),
@@ -180,7 +181,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         onPressed: () {
                           ref.invalidate(userProfileProvider(targetUserId));
                         },
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.retry),
                       ),
                     ],
                   ),
@@ -189,7 +190,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               data: (targetUser) {
                 if (targetUser == null) {
                   if (kDebugMode) debugPrint('SettingsPage: Target user is null');
-                  return const Center(child: Text('User not found'));
+                  return Center(child: Text(context.l10n.userNotFound2));
                 }
                 
                 if (kDebugMode) {
@@ -213,10 +214,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       backgroundColor: theme.colorScheme.surface,
       body: authState.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Error: $err')),
+        error: (err, stack) => Center(child: Text(context.l10n.error3(getUserFriendlyError(err)))),
         data: (user) {
           if (user == null) {
-            return const Center(child: Text('Please log in to access settings'));
+            return Center(child: Text(context.l10n.pleaseLogInToAccessSettings));
           }
           
           return _buildSettingsContent(context, theme, isDark, _scaffoldKey, user, user);
@@ -284,8 +285,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                 children: [
                                   Text(
                                     widget.userId != null && (currentUser.userRole.isAdministrator || currentUser.userRole.isModeratorOrHigher)
-                                        ? 'Edit User Profile'
-                                        : 'Account Settings',
+                                        ? context.l10n.editUserProfile
+                                        : context.l10n.accountSettings,
                                     style: theme.textTheme.headlineSmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: theme.colorScheme.onSurface,
@@ -294,7 +295,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                                   if (widget.userId != null && (currentUser.userRole.isAdministrator || currentUser.userRole.isModeratorOrHigher)) ...[
                                     const SizedBox(height: 4),
                                     Text(
-                                      'Editing: ${user.displayName} (@${user.username})',
+                                      context.l10n.editing(user.displayName, user.username),
                                       style: theme.textTheme.bodyMedium?.copyWith(
                                         color: theme.colorScheme.onSurfaceVariant,
                                       ),
@@ -530,12 +531,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Widget _buildRoleManagementSection(BuildContext context, ThemeData theme, bool isDark, AppUser user, AppUser currentUser) {
     return _SettingsSection(
       theme: theme,
-      title: 'Role Management',
+      title: context.l10n.roleManagement,
       icon: Icons.admin_panel_settings_rounded,
       children: [
         _SettingsItem(
           theme: theme,
-          label: 'User Role',
+          label: context.l10n.userRole,
           value: _getUserRoleDisplayName(user.userRole),
           icon: Icons.person_outline_rounded,
           onEdit: () => _showRoleAssignmentDialog(context, theme, user, currentUser),
@@ -547,23 +548,23 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   String _getUserRoleDisplayName(UserRole role) {
     switch (role) {
       case UserRole.banned:
-        return 'Banned';
+        return context.l10n.banned;
       case UserRole.guest:
-        return 'Guest';
+        return context.l10n.guest;
       case UserRole.unverified:
-        return 'Unverified';
+        return context.l10n.unverified;
       case UserRole.user:
-        return 'User';
+        return context.l10n.user;
       case UserRole.vip:
-        return 'VIP';
+        return context.l10n.vip;
       case UserRole.moderator:
-        return 'Moderator';
+        return context.l10n.moderator;
       case UserRole.administrator:
-        return 'Administrator';
+        return context.l10n.administrator;
       case UserRole.owner:
-        return 'Owner';
+        return context.l10n.owner;
       case UserRole.system:
-        return 'System';
+        return context.l10n.roleSystem;
     }
   }
 
@@ -589,7 +590,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             children: [
               Icon(Icons.admin_panel_settings_rounded, color: theme.colorScheme.primary),
               const SizedBox(width: 12),
-              const Text('Assign User Role'),
+              Text(context.l10n.assignUserRole),
             ],
           ),
           content: Form(
@@ -602,7 +603,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Assigning role to: ${user.displayName} (@${user.username})',
+                      context.l10n.assigningRoleTo(user.displayName, user.username),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -611,7 +612,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     DropdownButtonFormField<UserRole>(
                       value: selectedRole,
                       decoration: InputDecoration(
-                        labelText: 'User Role',
+                        labelText: context.l10n.userRole,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -648,7 +649,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     if (selectedRole == UserRole.banned) ...[
                       const SizedBox(height: 24),
                       Text(
-                        'Ban Expiration Date (Optional)',
+                        context.l10n.banExpirationDateOptional,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: theme.colorScheme.onSurface,
@@ -656,7 +657,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Leave empty for permanent ban',
+                        context.l10n.leaveEmptyForPermanentBan,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -726,7 +727,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                             children: [
                               Text(
                                 selectedBannedUntil == null
-                                    ? 'Select expiration date'
+                                    ? context.l10n.selectExpirationDate
                                     : '${selectedBannedUntil!.year}-${selectedBannedUntil!.month.toString().padLeft(2, '0')}-${selectedBannedUntil!.day.toString().padLeft(2, '0')} ${selectedBannedUntil!.hour.toString().padLeft(2, '0')}:${selectedBannedUntil!.minute.toString().padLeft(2, '0')}',
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: selectedBannedUntil == null
@@ -751,7 +752,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                             });
                           },
                           icon: const Icon(Icons.clear, size: 18),
-                          label: const Text('Clear expiration (permanent ban)'),
+                          label: Text(context.l10n.clearExpirationPermanentBan),
                           style: TextButton.styleFrom(
                             foregroundColor: theme.colorScheme.error,
                           ),
@@ -766,7 +767,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: () {
@@ -796,7 +797,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   _updateProfile(updateData);
                 }
               },
-              child: const Text('Save'),
+              child: Text(context.l10n.save),
             ),
           ],
         ),
@@ -889,7 +890,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       case ProfileAccessibility.private:
         return l10n.private;
       case ProfileAccessibility.follows:
-        return 'Followers Only'; // TODO: Add to localization
+        return context.l10n.followersOnly; // TODO: Add to localization
     }
   }
 
@@ -920,7 +921,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Who can view your profile?',
+                    context.l10n.whoCanViewYourProfile,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -928,7 +929,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const SizedBox(height: 16),
                   RadioListTile<ProfileAccessibility>(
                     title: Text(AppLocalizations.of(context)!.public),
-                    subtitle: const Text('Everyone can view your profile'),
+                    subtitle: Text(context.l10n.everyoneCanViewYourProfile),
                     value: ProfileAccessibility.public,
                     groupValue: selectedAccessibility,
                     onChanged: (value) {
@@ -939,7 +940,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ),
                   RadioListTile<ProfileAccessibility>(
                     title: Text(AppLocalizations.of(context)!.private),
-                    subtitle: const Text('Only staff can view your profile'),
+                    subtitle: Text(context.l10n.onlyStaffCanViewYourProfile),
                     value: ProfileAccessibility.private,
                     groupValue: selectedAccessibility,
                     onChanged: (value) {
@@ -949,8 +950,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     },
                   ),
                   RadioListTile<ProfileAccessibility>(
-                    title: const Text('Followers Only'),
-                    subtitle: const Text('Only users you follow can view your profile'),
+                    title: Text(context.l10n.followersOnly),
+                    subtitle: Text(context.l10n.onlyUsersYouFollowCanViewYourProfile),
                     value: ProfileAccessibility.follows,
                     groupValue: selectedAccessibility,
                     onChanged: (value) {
@@ -1040,7 +1041,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         ? AppLocalizations.of(context)!.enterBio
                         : title == AppLocalizations.of(context)!.phoneNumber
                             ? AppLocalizations.of(context)!.enterPhoneNumber
-                            : 'Enter $title',
+                            : context.l10n.enter2(title),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -1387,7 +1388,7 @@ class _SettingsItem extends StatelessWidget {
                 icon: Icon(Icons.edit_rounded, size: 20),
                 color: theme.colorScheme.primary,
                 onPressed: onEdit,
-                tooltip: 'Edit',
+                tooltip: context.l10n.edit,
               ),
           ],
         ),
@@ -1448,7 +1449,7 @@ class _ProfilePictureItemState extends ConsumerState<_ProfilePictureItem> {
               children: [
                 const Icon(Icons.error_outline, color: Colors.white),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Error picking image: ${e.toString()}')),
+                Expanded(child: Text(context.l10n.errorPickingImage(getUserFriendlyError(e)))),
               ],
             ),
             backgroundColor: widget.theme.colorScheme.error,
@@ -1734,7 +1735,7 @@ class _AddressItem extends StatelessWidget {
               icon: const Icon(Icons.edit_rounded, size: 20),
               color: theme.colorScheme.primary,
               onPressed: onEdit,
-              tooltip: 'Edit Address',
+              tooltip: context.l10n.editAddress,
             ),
           ],
         ),

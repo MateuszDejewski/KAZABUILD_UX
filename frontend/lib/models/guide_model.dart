@@ -1,4 +1,5 @@
 library;
+import 'package:frontend/l10n/l10n.dart';
 
 /// Represents a single guide or article stored on the backend.
 class Guide {
@@ -7,7 +8,6 @@ class Guide {
   final String author;
   final String category;
   final double timeToReadMinutes;
-  final String readTime;
   final DateTime publishedDate;
   final DateTime? databaseEntryAt;
   final DateTime? lastEditedAt;
@@ -22,7 +22,6 @@ class Guide {
     required this.author,
     required this.category,
     required this.timeToReadMinutes,
-    required this.readTime,
     required this.publishedDate,
     required this.text,
     required this.content,
@@ -52,7 +51,6 @@ class Guide {
       author: author ?? this.author,
       category: category ?? this.category,
       timeToReadMinutes: updatedTime,
-      readTime: _formatReadTime(updatedTime),
       publishedDate: publishedDate ?? this.publishedDate,
       text: text ?? this.text,
       content: content ?? this.content,
@@ -107,7 +105,6 @@ class Guide {
       author: author,
       category: category,
       timeToReadMinutes: timeToRead,
-      readTime: _formatReadTime(timeToRead),
       publishedDate: publishedDate,
       text: text,
       content: rawContent,
@@ -118,17 +115,19 @@ class Guide {
     );
   }
 
-  static String _formatReadTime(double minutes) {
-    if (minutes <= 0) return 'Quick read';
-    if (minutes < 1) return 'Under a minute';
-    return '${minutes.round()} min read';
+  /// Reading time in the currently selected language.
+  String get readTime {
+    final minutes = timeToReadMinutes;
+    if (minutes <= 0) return currentL10n.quickRead;
+    if (minutes < 1) return currentL10n.underAMinute;
+    return currentL10n.minRead(minutes.round());
   }
 
   static List<Map<String, String>> _parseContentBlocks(String rawText) {
     final trimmed = rawText.trim();
     if (trimmed.isEmpty) {
       return [
-        {'type': 'p', 'text': 'Content coming soon.'},
+        {'type': 'p', 'text': currentL10n.contentComingSoon},
       ];
     }
 

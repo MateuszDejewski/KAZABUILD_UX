@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/models/auth_provider.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Represents a single comment on a build
 class BuildComment {
@@ -70,7 +71,7 @@ class CommentsService {
           if (userId != null) {
             final userResponse = await _dio.get('$apiBaseUrl/Users/$userId');
             final userData = userResponse.data as Map<String, dynamic>? ?? {};
-            final authorName = userData['displayName'] ?? 'Unknown User';
+            final authorName = userData['displayName'] ?? currentL10n.unknownUser;
             
             comments.add(BuildComment.fromJson({
               ...commentData,
@@ -123,7 +124,7 @@ class CommentsService {
       try {
         final userResponse = await _dio.get('$apiBaseUrl/Users/$userId');
         final userData = userResponse.data as Map<String, dynamic>? ?? {};
-        final authorName = userData['displayName'] ?? 'Unknown User';
+        final authorName = userData['displayName'] ?? currentL10n.unknownUser;
         
         // Construct the comment with all required fields
         return BuildComment.fromJson({
@@ -149,7 +150,7 @@ class CommentsService {
       // Fallback to local comment if backend is not available
       return BuildComment(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
-        authorName: 'You',
+        authorName: currentL10n.you,
         text: text,
         createdAt: DateTime.now(),
       );

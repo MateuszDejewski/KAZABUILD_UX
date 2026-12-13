@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:dio/dio.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/utils/user_image_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A reusable widget for uploading images.
 /// 
@@ -108,8 +109,8 @@ class _ImageUploadWidgetState extends ConsumerState<ImageUploadWidget> {
           if (mounted) {
             widget.onImageUploaded?.call(imageUrl);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Image uploaded successfully!'),
+              SnackBar(
+                content: Text(context.l10n.imageUploadedSuccessfully),
                 backgroundColor: Colors.green,
               ),
             );
@@ -120,7 +121,7 @@ class _ImageUploadWidgetState extends ConsumerState<ImageUploadWidget> {
             widget.onUploadFailed?.call(errorMessage);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Upload failed: $errorMessage'),
+                content: Text(context.l10n.uploadFailed(errorMessage)),
                 backgroundColor: Colors.red,
               ),
             );
@@ -184,7 +185,7 @@ class _ImageUploadWidgetState extends ConsumerState<ImageUploadWidget> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.upload),
-            label: Text(_isUploading ? 'Uploading...' : 'Upload Image'),
+            label: Text(_isUploading ? context.l10n.uploading : context.l10n.uploadImage),
           ),
         ],
       ],

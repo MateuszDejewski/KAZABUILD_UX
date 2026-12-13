@@ -11,6 +11,7 @@ import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import '../../models/auth_provider.dart';
 import '../../utils/user_image_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminDashboard extends ConsumerStatefulWidget {
   const AdminDashboard({super.key});
@@ -57,21 +58,21 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     final isAdmin = user?.userRole.isAdministrator ?? false;
 
     final items = [
-      NavigationItem(icon: Icons.dashboard, label: 'Dashboard', route: '/admin'),
-      NavigationItem(icon: Icons.people, label: 'Users', route: '/admin/users'),
+      NavigationItem(icon: Icons.dashboard, label: currentL10n.dashboard, route: '/admin'),
+      NavigationItem(icon: Icons.people, label: currentL10n.users, route: '/admin/users'),
       NavigationItem(
         icon: Icons.computer,
-        label: 'Builds',
+        label: currentL10n.builds,
         route: '/admin/builds',
       ),
       NavigationItem(
         icon: Icons.star,
-        label: 'Featured Builds',
+        label: currentL10n.featuredBuilds,
         route: '/admin/featured-builds',
       ),
-      NavigationItem(icon: Icons.forum, label: 'Forums', route: '/admin/forums'),
-      NavigationItem(icon: Icons.book, label: 'Guides', route: '/admin/guides'),
-      NavigationItem(icon: Icons.quiz, label: 'Quiz', route: '/admin/quiz'),
+      NavigationItem(icon: Icons.forum, label: currentL10n.forums, route: '/admin/forums'),
+      NavigationItem(icon: Icons.book, label: currentL10n.guides, route: '/admin/guides'),
+      NavigationItem(icon: Icons.quiz, label: currentL10n.quiz, route: '/admin/quiz'),
     ];
 
     // Admin-only items
@@ -79,18 +80,18 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
       items.addAll([
         NavigationItem(
           icon: Icons.shopping_cart,
-          label: 'Parts',
+          label: currentL10n.parts,
           route: '/admin/parts',
         ),
-        NavigationItem(icon: Icons.label, label: 'Tags', route: '/admin/tags'),
+        NavigationItem(icon: Icons.label, label: currentL10n.tags2, route: '/admin/tags'),
         NavigationItem(
           icon: Icons.notifications,
-          label: 'Notifications',
+          label: currentL10n.notifications,
           route: '/admin/notifications',
         ),
         NavigationItem(
           icon: Icons.settings,
-          label: 'Settings',
+          label: currentL10n.settings,
           route: '/admin/settings',
         ),
       ]);
@@ -113,7 +114,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
       return Scaffold(
         key: _scaffoldKey,
         appBar: AppBar(
-          title: const Text('Admin Dashboard'),
+          title: Text(context.l10n.adminDashboard),
           backgroundColor: isDark
               ? AppColorsDark.backgroundSecondary
               : AppColorsLight.backgroundTertiary,
@@ -180,8 +181,8 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                'Admin',
+              Text(
+                context.l10n.admin,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ],
@@ -213,7 +214,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
               context.go('/home');
             },
             icon: const Icon(Icons.logout, size: 18),
-            label: const Text('Back to Site'),
+            label: Text(context.l10n.backToSite),
             style: ElevatedButton.styleFrom(
               backgroundColor: isDark
                   ? AppColorsDark.buttonBlue
@@ -314,9 +315,9 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                               ),
                             ),
                             const SizedBox(width: 12),
-                            const Flexible(
+                            Flexible(
                               child: Text(
-                                'Admin',
+                                context.l10n.admin,
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
@@ -367,7 +368,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                       context.go('/home');
                     },
                     icon: const Icon(Icons.logout),
-                    tooltip: 'Back to Site',
+                    tooltip: context.l10n.backToSite,
                   )
                 : SizedBox(
                     width: double.infinity,
@@ -376,7 +377,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                         context.go('/home');
                       },
                       icon: const Icon(Icons.logout, size: 18),
-                      label: const Text('Back to Site'),
+                      label: Text(context.l10n.backToSite),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: isDark
                             ? AppColorsDark.buttonBlue
@@ -513,7 +514,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'Dashboard Overview',
+            context.l10n.dashboardOverview,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -563,7 +564,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Error loading dashboard data',
+                context.l10n.errorLoadingDashboardData,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -574,7 +575,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Unable to load dashboard data. Please try again.',
+                context.l10n.unableToLoadDashboardDataPleaseTryAgain,
                 style: TextStyle(
                   fontSize: 14,
                   color: isDark
@@ -590,7 +591,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                   ref.invalidate(adminBuildsProvider(_buildsParams));
                   ref.invalidate(adminForumPostsProvider(_forumPostsParams));
                 },
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -647,7 +648,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Welcome to Admin Dashboard',
+                  context.l10n.welcomeToAdminDashboard,
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -658,7 +659,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Manage your platform, review content, and monitor activity from one central location.',
+                  context.l10n.manageYourPlatformReviewContentAndMonitorActivityFrom,
                   style: TextStyle(
                     fontSize: 14,
                     color: isDark
@@ -676,19 +677,19 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                     final chips = [
                       _buildInfoChip(
                         Icons.people,
-                        'Users',
+                        context.l10n.users,
                         '/admin/users',
                         isDark,
                       ),
                       _buildInfoChip(
                         Icons.computer,
-                        'Builds',
+                        context.l10n.builds,
                         '/admin/builds',
                         isDark,
                       ),
                       _buildInfoChip(
                         Icons.forum,
-                        'Forums',
+                        context.l10n.forums,
                         '/admin/forums',
                         isDark,
                       ),
@@ -699,7 +700,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                       chips.add(
                         _buildInfoChip(
                           Icons.shopping_cart,
-                          'Parts',
+                          context.l10n.parts,
                           '/admin/parts',
                           isDark,
                         ),
@@ -722,7 +723,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Welcome to Admin Dashboard',
+                        context.l10n.welcomeToAdminDashboard,
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -733,7 +734,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Manage your platform, review content, and monitor activity from one central location.',
+                        context.l10n.manageYourPlatformReviewContentAndMonitorActivityFrom,
                         style: TextStyle(
                           fontSize: 16,
                           color: isDark
@@ -751,19 +752,19 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                           final chips = [
                             _buildInfoChip(
                               Icons.people,
-                              'Users',
+                              context.l10n.users,
                               '/admin/users',
                               isDark,
                             ),
                             _buildInfoChip(
                               Icons.computer,
-                              'Builds',
+                              context.l10n.builds,
                               '/admin/builds',
                               isDark,
                             ),
                             _buildInfoChip(
                               Icons.forum,
-                              'Forums',
+                              context.l10n.forums,
                               '/admin/forums',
                               isDark,
                             ),
@@ -774,7 +775,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
                             chips.add(
                               _buildInfoChip(
                                 Icons.shopping_cart,
-                                'Parts',
+                                context.l10n.parts,
                                 '/admin/parts',
                                 isDark,
                               ),
@@ -888,7 +889,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     for (var user in recentUsers.take(3)) {
       if (user.registeredAt != null) {
         activities.add(ActivityItem(
-          title: 'New user registered: ${user.displayName ?? user.login}',
+          title: context.l10n.newUserRegistered(user.displayName ?? user.login),
           time: user.registeredAt!,
           icon: Icons.person_add,
         ));
@@ -904,7 +905,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     for (var build in recentBuilds.take(3)) {
       if (build.databaseEntryAt != null) {
         activities.add(ActivityItem(
-          title: 'Build created: ${build.name ?? "Untitled"}',
+          title: context.l10n.buildCreated(build.name ?? context.l10n.untitled),
           time: build.databaseEntryAt!,
           icon: Icons.computer,
         ));
@@ -920,7 +921,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     for (var post in recentPosts.take(3)) {
       if (post.postedAt != null) {
         activities.add(ActivityItem(
-          title: 'Forum post published: ${post.title ?? "Untitled"}',
+          title: context.l10n.forumPostPublished(post.title ?? context.l10n.untitled),
           time: post.postedAt!,
           icon: Icons.forum,
         ));
@@ -950,7 +951,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Recent Activity',
+            context.l10n.recentActivity,
             style: TextStyle(
               fontSize: isMobile ? 18 : 20,
               fontWeight: FontWeight.bold,
@@ -971,7 +972,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
             Padding(
               padding: const EdgeInsets.all(20.0),
               child: Text(
-                'No recent activity',
+                context.l10n.noRecentActivity,
                 style: TextStyle(
                   fontSize: 14,
                   color: isDark
@@ -999,13 +1000,13 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     final difference = now.difference(dateTime);
 
     if (difference.inDays > 0) {
-      return '${difference.inDays} day${difference.inDays > 1 ? 's' : ''} ago';
+      return context.l10n.daysAgo(difference.inDays);
     } else if (difference.inHours > 0) {
-      return '${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago';
+      return context.l10n.hoursAgo(difference.inHours);
     } else if (difference.inMinutes > 0) {
-      return '${difference.inMinutes} minute${difference.inMinutes > 1 ? 's' : ''} ago';
+      return context.l10n.minutesAgo(difference.inMinutes);
     } else {
-      return 'Just now';
+      return context.l10n.justNow;
     }
   }
 
@@ -1079,19 +1080,19 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
 
     final actions = [
       QuickAction(
-        title: 'Manage Users',
+        title: context.l10n.manageUsers,
         icon: Icons.people,
         color: AppColorsDark.buttonBlue,
         route: '/admin/users',
       ),
       QuickAction(
-        title: 'Review Builds',
+        title: context.l10n.reviewBuilds,
         icon: Icons.computer,
         color: AppColorsDark.buttonGreen,
         route: '/admin/builds',
       ),
       QuickAction(
-        title: 'Moderate Forums',
+        title: context.l10n.moderateForums,
         icon: Icons.forum,
         color: AppColorsDark.buttonPurple,
         route: '/admin/forums',
@@ -1102,7 +1103,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
     if (isAdmin) {
       actions.add(
         QuickAction(
-          title: 'Update Parts',
+          title: context.l10n.updateParts,
           icon: Icons.memory,
           color: AppColorsDark.warning,
           route: '/admin/parts',
@@ -1114,7 +1115,7 @@ class _AdminDashboardState extends ConsumerState<AdminDashboard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quick Actions',
+          context.l10n.quickActions,
           style: TextStyle(
             fontSize: isMobile ? 18 : 20,
             fontWeight: FontWeight.bold,

@@ -10,6 +10,7 @@ import '../../core/constants/app_color.dart';
 import '../../models/build_provider.dart';
 import '../../models/tag_model.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// Provider for total tags count (uses get-count endpoint)
 final adminTagsTotalCountProvider = FutureProvider.autoDispose.family<int, String?>((ref, query) async {
@@ -148,7 +149,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Tags Management',
+                      context.l10n.tagsManagement,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -165,7 +166,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                           _showAddTagDialog(context, isDark);
                         },
                         icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Add Tag'),
+                        label: Text(context.l10n.addTag),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isDark
                               ? AppColorsDark.buttonGreen
@@ -184,7 +185,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Tags Management',
+                      context.l10n.tagsManagement,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -198,7 +199,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                         _showAddTagDialog(context, isDark);
                       },
                       icon: const Icon(Icons.add),
-                      label: const Text('Add Tag'),
+                      label: Text(context.l10n.addTag),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: isDark
                             ? AppColorsDark.buttonGreen
@@ -217,8 +218,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: isMobile
-                  ? 'Search tags...'
-                  : 'Search tags by name or description...',
+                  ? context.l10n.searchTags
+                  : context.l10n.searchTagsByNameOrDescription,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
@@ -347,7 +348,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'No tags found',
+                                  context.l10n.noTagsFound,
                                   style: TextStyle(
                                     fontSize: 18,
                                     color: isDark
@@ -384,7 +385,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                               Icon(Icons.error_outline, size: 48, color: AppColorsDark.error),
                               const SizedBox(height: 16),
                               Text(
-                                'Unable to load tags. Please try again.',
+                                context.l10n.unableToLoadTagsPleaseTryAgain,
                                 style: TextStyle(
                                   color: isDark
                                       ? AppColorsDark.textWhite
@@ -400,7 +401,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                                   });
                                   ref.invalidate(adminTagsProvider(_buildQueryParams()));
                                 },
-                                child: const Text('Retry'),
+                                child: Text(context.l10n.retry),
                               ),
                             ],
                           ),
@@ -423,7 +424,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
     debugPrint('_buildStatsRow: totalTags = $totalTags, currentPageTags.length = ${currentPageTags.length}');
     
     final stats = [
-      {'label': 'Total Tags', 'value': totalTags.toString(), 'icon': Icons.label, 'color': AppColorsDark.buttonBlue},
+      {'label': context.l10n.totalTags, 'value': totalTags.toString(), 'icon': Icons.label, 'color': AppColorsDark.buttonBlue},
     ];
 
     if (isMobile) {
@@ -570,10 +571,10 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
       ),
       child: Row(
         children: [
-          Expanded(flex: 3, child: _buildHeaderCell('Tag Name', isDark)),
-          Expanded(flex: 4, child: _buildHeaderCell('Description', isDark)),
-          Expanded(flex: 2, child: _buildHeaderCell('Created', isDark)),
-          Expanded(flex: 1, child: _buildHeaderCell('Actions', isDark)),
+          Expanded(flex: 3, child: _buildHeaderCell(context.l10n.tagName, isDark)),
+          Expanded(flex: 4, child: _buildHeaderCell(context.l10n.description2, isDark)),
+          Expanded(flex: 2, child: _buildHeaderCell(context.l10n.created3, isDark)),
+          Expanded(flex: 1, child: _buildHeaderCell(context.l10n.actions, isDark)),
         ],
       ),
     );
@@ -657,7 +658,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Created: ${_formatDate(tag.databaseEntryAt!)}',
+                    context.l10n.created(_formatDate(tag.databaseEntryAt!)),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -677,14 +678,14 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   onPressed: () {
                     _showEditTagDialog(context, tag, isDark);
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, size: 20),
                   onPressed: () {
                     _showDeleteConfirmation(context, tag, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -766,7 +767,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
             child: Text(
               tag.databaseEntryAt != null
                   ? _formatDate(tag.databaseEntryAt!)
-                  : 'N/A',
+                  : context.l10n.nA,
               style: TextStyle(
                 color: isDark
                     ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -785,14 +786,14 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   onPressed: () {
                     _showEditTagDialog(context, tag, isDark);
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, size: 18),
                   onPressed: () {
                     _showDeleteConfirmation(context, tag, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -829,8 +830,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   children: [
                     Text(
                       tags.isNotEmpty
-                          ? 'Showing $start-$end tags (Page $_currentPage${hasMore ? '+' : ''})'
-                          : 'No tags',
+                          ? context.l10n.showingTagsPage(start, end, _currentPage, hasMore ? '+' : '')
+                          : context.l10n.noTags,
                       style: TextStyle(
                         fontSize: 12,
                         color: isDark
@@ -859,7 +860,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
-                            'Page $_currentPage',
+                            context.l10n.page2(_currentPage),
                             style: TextStyle(
                               fontSize: 14,
                               color: isDark
@@ -891,8 +892,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                     Flexible(
                       child: Text(
                         tags.isNotEmpty
-                            ? 'Showing $start-$end tags (Page $_currentPage${hasMore ? '+' : ''})'
-                            : 'No tags',
+                            ? context.l10n.showingTagsPage(start, end, _currentPage, hasMore ? '+' : '')
+                            : context.l10n.noTags,
                         style: TextStyle(
                           color: isDark
                               ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -918,7 +919,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                               : null,
                         ),
                         Text(
-                          'Page $_currentPage',
+                          context.l10n.page2(_currentPage),
                           style: TextStyle(
                             color: isDark
                                 ? AppColorsDark.textWhite
@@ -956,22 +957,22 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Add New Tag'),
+        title: Text(context.l10n.addNewTag),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'Tag Name',
+              decoration: InputDecoration(
+                labelText: context.l10n.tagName,
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: descriptionController,
-              decoration: const InputDecoration(
-                labelText: 'Description',
+              decoration: InputDecoration(
+                labelText: context.l10n.description2,
                 border: OutlineInputBorder(),
               ),
               maxLines: 3,
@@ -981,14 +982,14 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () async {
               if (nameController.text.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Tag name cannot be empty'),
+                  SnackBar(
+                    content: Text(context.l10n.tagNameCannotBeEmpty),
                     backgroundColor: AppColorsDark.error,
                   ),
                 );
@@ -1010,8 +1011,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   });
                   ref.invalidate(adminTagsProvider(_buildQueryParams()));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Tag added successfully'),
+                    SnackBar(
+                      content: Text(currentL10n.tagAddedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1027,7 +1028,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                 }
               }
             },
-            child: const Text('Add'),
+            child: Text(context.l10n.add),
           ),
         ],
       ),
@@ -1041,22 +1042,22 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Edit Tag'),
+        title: Text(context.l10n.editTag),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'Tag Name',
+              decoration: InputDecoration(
+                labelText: context.l10n.tagName,
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: descriptionController,
-              decoration: const InputDecoration(
-                labelText: 'Description',
+              decoration: InputDecoration(
+                labelText: context.l10n.description2,
                 border: OutlineInputBorder(),
               ),
               maxLines: 3,
@@ -1066,14 +1067,14 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () async {
               if (nameController.text.trim().isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Tag name cannot be empty'),
+                  SnackBar(
+                    content: Text(context.l10n.tagNameCannotBeEmpty),
                     backgroundColor: AppColorsDark.error,
                   ),
                 );
@@ -1098,8 +1099,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   });
                   ref.invalidate(adminTagsProvider(_buildQueryParams()));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Tag updated successfully'),
+                    SnackBar(
+                      content: Text(currentL10n.tagUpdatedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1115,7 +1116,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                 }
               }
             },
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
       ),
@@ -1126,12 +1127,12 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Tag'),
-        content: Text('Are you sure you want to delete "${tag.name}"? This action cannot be undone.'),
+        title: Text(context.l10n.deleteTag),
+        content: Text(context.l10n.areYouSureYouWantToDeleteThisAction(tag.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -1146,8 +1147,8 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
                   });
                   ref.invalidate(adminTagsProvider(_buildQueryParams()));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Tag deleted successfully'),
+                    SnackBar(
+                      content: Text(currentL10n.tagDeletedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1166,7 +1167,7 @@ class _AdminTagsPageState extends ConsumerState<AdminTagsPage> {
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),

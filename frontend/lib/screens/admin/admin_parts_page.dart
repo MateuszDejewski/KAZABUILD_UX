@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_color.dart';
 import '../../models/admin_provider.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminPartsPage extends ConsumerStatefulWidget {
   const AdminPartsPage({super.key});
@@ -85,7 +86,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Parts Management',
+                      context.l10n.partsManagement,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -100,7 +101,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       child: ElevatedButton.icon(
                         onPressed: () {},
                         icon: const Icon(Icons.add, size: 18),
-                        label: const Text('Add Part'),
+                        label: Text(context.l10n.addPart),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isDark
                               ? AppColorsDark.buttonGreen
@@ -119,7 +120,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Parts Management',
+                      context.l10n.partsManagement,
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
@@ -131,7 +132,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     ElevatedButton.icon(
                       onPressed: () {},
                       icon: const Icon(Icons.add),
-                      label: const Text('Add Part'),
+                      label: Text(context.l10n.addPart),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: isDark
                             ? AppColorsDark.buttonGreen
@@ -152,7 +153,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     TextField(
                       controller: _searchController,
                       decoration: InputDecoration(
-                        hintText: 'Search parts...',
+                        hintText: context.l10n.searchParts,
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: _searchController.text.isNotEmpty
                             ? IconButton(
@@ -200,7 +201,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                           items: _categories.map((category) {
                             return DropdownMenuItem(
                               value: category,
-                              child: Text(category),
+                              child: Text(context.l10n.label(category)),
                             );
                           }).toList(),
                           onChanged: (value) {
@@ -227,7 +228,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       child: TextField(
                         controller: _searchController,
                         decoration: InputDecoration(
-                          hintText: 'Search parts by name, brand, or model...',
+                          hintText: context.l10n.searchPartsByNameBrandOrModel,
                           prefixIcon: const Icon(Icons.search),
                           suffixIcon: _searchController.text.isNotEmpty
                               ? IconButton(
@@ -269,7 +270,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                         items: _categories.map((category) {
                           return DropdownMenuItem(
                             value: category,
-                            child: Text(category),
+                            child: Text(context.l10n.label(category)),
                           );
                         }).toList(),
                         onChanged: (value) {
@@ -448,7 +449,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  'No components found',
+                                  context.l10n.noComponentsFound,
                                   style: TextStyle(
                                     fontSize: 18,
                                     color: isDark
@@ -489,7 +490,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                             Icon(Icons.error_outline, size: 48, color: AppColorsDark.error),
                             const SizedBox(height: 16),
                             Text(
-                              'Unable to load components. Please try again.',
+                              context.l10n.unableToLoadComponentsPleaseTryAgain,
                               style: TextStyle(
                                 color: isDark
                                     ? AppColorsDark.textWhite
@@ -500,7 +501,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                             const SizedBox(height: 16),
                             ElevatedButton(
                               onPressed: () => ref.invalidate(adminComponentsProvider(queryParams)),
-                              child: const Text('Retry'),
+                              child: Text(context.l10n.retry),
                             ),
                           ],
                         ),
@@ -527,10 +528,10 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
     
     // Show total stats
     final stats = [
-      {'label': 'Total Components', 'value': totalComponents.toString(), 'icon': Icons.memory, 'color': AppColorsDark.buttonBlue},
-      {'label': 'Types', 'value': uniqueTypes.toString(), 'icon': Icons.category, 'color': AppColorsDark.buttonPurple},
-      {'label': 'With Release Date', 'value': withRelease.toString(), 'icon': Icons.calendar_today, 'color': AppColorsDark.buttonGreen},
-      {'label': 'Page $_currentPage / $totalPages', 'value': '', 'icon': Icons.pages, 'color': AppColorsDark.warning},
+      {'label': context.l10n.totalComponents, 'value': totalComponents.toString(), 'icon': Icons.memory, 'color': AppColorsDark.buttonBlue},
+      {'label': context.l10n.types, 'value': uniqueTypes.toString(), 'icon': Icons.category, 'color': AppColorsDark.buttonPurple},
+      {'label': context.l10n.withReleaseDate, 'value': withRelease.toString(), 'icon': Icons.calendar_today, 'color': AppColorsDark.buttonGreen},
+      {'label': context.l10n.page3(_currentPage, totalPages), 'value': '', 'icon': Icons.pages, 'color': AppColorsDark.warning},
     ];
 
     if (isMobile) {
@@ -694,27 +695,27 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
       ),
       child: Row(
         children: [
-          Expanded(flex: 3, child: _buildHeaderCell('Part Name', isDark)),
-          Expanded(flex: 2, child: _buildHeaderCell('Manufacturer', isDark)),
+          Expanded(flex: 3, child: _buildHeaderCell(context.l10n.partName, isDark)),
+          Expanded(flex: 2, child: _buildHeaderCell(context.l10n.manufacturer, isDark)),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Type', isDark),
+              child: _buildHeaderCell(context.l10n.type, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Release', isDark),
+              child: _buildHeaderCell(context.l10n.release, isDark),
             ),
           ),
           Expanded(
             flex: 1,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _buildHeaderCell('Actions', isDark),
+              child: _buildHeaderCell(context.l10n.actions, isDark),
             ),
           ),
         ],
@@ -735,23 +736,6 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
   }
 
   Widget _buildPartCard(AdminComponent component, bool isDark) {
-    // Map component type to display name
-    String getTypeDisplayName(String type) {
-      final typeMap = {
-        'CASE_FAN': 'Case Fan',
-        'GPU': 'GPU',
-        'CPU': 'CPU',
-        'MEMORY': 'Memory',
-        'MOTHERBOARD': 'Motherboard',
-        'STORAGE': 'Storage',
-        'MONITOR': 'Monitor',
-        'COOLER': 'Cooler',
-        'POWER_SUPPLY': 'PSU',
-        'CASE': 'Case',
-      };
-      return typeMap[type.toUpperCase()] ?? type;
-    }
-
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       color: isDark
@@ -779,7 +763,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        component.name ?? 'Unnamed Component',
+                        component.name ?? context.l10n.unnamedComponent,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -798,7 +782,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          getTypeDisplayName(component.componentType),
+                          context.l10n.label(component.componentType),
                           style: const TextStyle(
                             color: AppColorsDark.buttonBlue,
                             fontSize: 11,
@@ -824,7 +808,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Manufacturer: ${component.manufacturer ?? 'Unknown'}',
+                    context.l10n.manufacturer2(component.manufacturer ?? context.l10n.unknown),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -849,7 +833,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Release: ${_formatDate(component.release!)}',
+                    context.l10n.release2(_formatDate(component.release!)),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -873,7 +857,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Parts: ${component.numberOfParts}',
+                    context.l10n.parts2(component.numberOfParts ?? 0),
                     style: TextStyle(
                       color: isDark
                           ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -893,21 +877,21 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   onPressed: () {
                     // Navigate to component detail page if exists
                   },
-                  tooltip: 'View',
+                  tooltip: context.l10n.view,
                 ),
                 IconButton(
                   icon: const Icon(Icons.edit, size: 20),
                   onPressed: () {
                     // Navigate to component edit page if exists
                   },
-                  tooltip: 'Edit',
+                  tooltip: context.l10n.edit,
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, size: 20),
                   onPressed: () {
                     _showDeleteConfirmation(context, component, isDark);
                   },
-                  tooltip: 'Delete',
+                  tooltip: context.l10n.delete,
                   color: AppColorsDark.error,
                 ),
               ],
@@ -922,23 +906,6 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
     if (isMobile) {
       return _buildPartCard(component, isDark);
     }
-    // Map component type to display name
-    String getTypeDisplayName(String type) {
-      final typeMap = {
-        'CASE_FAN': 'Case Fan',
-        'GPU': 'GPU',
-        'CPU': 'CPU',
-        'MEMORY': 'Memory',
-        'MOTHERBOARD': 'Motherboard',
-        'STORAGE': 'Storage',
-        'MONITOR': 'Monitor',
-        'COOLER': 'Cooler',
-        'POWER_SUPPLY': 'PSU',
-        'CASE': 'Case',
-      };
-      return typeMap[type.toUpperCase()] ?? type;
-    }
-
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -971,7 +938,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        component.name ?? 'Unnamed Component',
+                        component.name ?? context.l10n.unnamedComponent,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: isDark
@@ -983,7 +950,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       ),
                       if (component.numberOfParts != null && component.numberOfParts! > 0)
                         Text(
-                          '${component.numberOfParts} parts',
+                          context.l10n.parts2(component.numberOfParts ?? 0),
                           style: TextStyle(
                             fontSize: 12,
                             color: isDark
@@ -1000,7 +967,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
           Expanded(
             flex: 2,
             child: Text(
-              component.manufacturer ?? 'Unknown',
+              component.manufacturer ?? context.l10n.unknown,
               style: TextStyle(
                 color: isDark
                     ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1024,7 +991,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   minWidth: 80,
                 ),
                 child: Text(
-                  getTypeDisplayName(component.componentType),
+                  context.l10n.label(component.componentType),
                   style: TextStyle(
                     color: AppColorsDark.buttonBlue,
                     fontSize: 11,
@@ -1042,7 +1009,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                component.release != null ? _formatDate(component.release!) : 'N/A',
+                component.release != null ? _formatDate(component.release!) : context.l10n.nA,
                 style: TextStyle(
                   color: isDark
                       ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1067,7 +1034,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       final componentType = component.componentType.toLowerCase();
                       context.go('/parts/$componentType?componentId=${component.id}');
                     },
-                    tooltip: 'View',
+                    tooltip: context.l10n.view,
                   ),
                   IconButton(
                     icon: const Icon(Icons.edit, size: 18),
@@ -1075,14 +1042,14 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       // Show edit dialog for component
                       _showEditComponentDialog(context, component, isDark);
                     },
-                    tooltip: 'Edit',
+                    tooltip: context.l10n.edit,
                   ),
                   IconButton(
                     icon: const Icon(Icons.delete, size: 18),
                     onPressed: () {
                       _showDeleteConfirmation(context, component, isDark);
                     },
-                    tooltip: 'Delete',
+                    tooltip: context.l10n.delete,
                     color: AppColorsDark.error,
                   ),
                 ],
@@ -1124,8 +1091,8 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   children: [
                     Text(
                       currentPageComponents > 0
-                          ? 'Showing $start-$end components (Page $_currentPage${hasMore ? '+' : ''})'
-                          : 'No components',
+                          ? context.l10n.showingComponentsPage(start, end, _currentPage, hasMore ? '+' : '')
+                          : context.l10n.noComponents,
                       style: TextStyle(
                         fontSize: 12,
                         color: isDark
@@ -1154,7 +1121,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
-                            'Page $_currentPage',
+                            context.l10n.page2(_currentPage),
                             style: TextStyle(
                               fontSize: 14,
                               color: isDark
@@ -1186,8 +1153,8 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     Flexible(
                       child: Text(
                         currentPageComponents > 0
-                            ? 'Showing $start-$end components (Page $_currentPage${hasMore ? '+' : ''})'
-                            : 'No components',
+                            ? context.l10n.showingComponentsPage(start, end, _currentPage, hasMore ? '+' : '')
+                            : context.l10n.noComponents,
                         style: TextStyle(
                           color: isDark
                               ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -1213,7 +1180,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                               : null,
                         ),
                         Text(
-                          'Page $_currentPage',
+                          context.l10n.page2(_currentPage),
                           style: TextStyle(
                             color: isDark
                                 ? AppColorsDark.textWhite
@@ -1248,12 +1215,12 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Component'),
-        content: Text('Are you sure you want to delete "${component.name ?? "Unnamed Component"}"? This action cannot be undone.'),
+        title: Text(context.l10n.deleteComponent),
+        content: Text(context.l10n.areYouSureYouWantToDeleteThisAction(component.name ?? context.l10n.unnamedComponent)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -1267,7 +1234,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                   ref.invalidate(adminComponentsProvider(_cachedQueryParams ?? {}));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Component deleted successfully'),
+                      content: Text(currentL10n.componentDeletedSuccessfully),
                       backgroundColor: AppColorsDark.buttonGreen,
                     ),
                   );
@@ -1286,7 +1253,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.error,
             ),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -1304,7 +1271,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           title: Text(
-            'Edit Component',
+            context.l10n.editComponent,
             style: TextStyle(
               color: isDark
                   ? AppColorsDark.textWhite
@@ -1317,7 +1284,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Component ID: ${component.id.substring(0, 8)}...',
+                  context.l10n.componentId3(component.id.substring(0, 8)),
                   style: TextStyle(
                     fontSize: 12,
                     color: isDark
@@ -1327,7 +1294,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Type: ${component.componentType}',
+                  context.l10n.type2(context.l10n.label(component.componentType)),
                   style: TextStyle(
                     fontSize: 12,
                     color: isDark
@@ -1339,7 +1306,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 TextField(
                   controller: _nameController,
                   decoration: InputDecoration(
-                    labelText: 'Name',
+                    labelText: context.l10n.name,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1358,7 +1325,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 TextField(
                   controller: _manufacturerController,
                   decoration: InputDecoration(
-                    labelText: 'Manufacturer',
+                    labelText: context.l10n.manufacturer,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1377,7 +1344,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 TextField(
                   controller: _noteController,
                   decoration: InputDecoration(
-                    labelText: 'Note (Optional)',
+                    labelText: context.l10n.noteOptional,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -1407,7 +1374,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                 _noteController.dispose();
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             FilledButton(
               onPressed: _isSaving ? null : () async {
@@ -1439,7 +1406,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                     Navigator.of(context).pop();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text('Component updated successfully'),
+                        content: Text(currentL10n.componentUpdatedSuccessfully),
                         backgroundColor: AppColorsDark.buttonGreen,
                       ),
                     );
@@ -1466,7 +1433,7 @@ class _AdminPartsPageState extends ConsumerState<AdminPartsPage> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Save'),
+                  : Text(context.l10n.save),
             ),
           ],
         ),

@@ -14,6 +14,7 @@ import 'package:universal_html/html.dart' as html;
 
 import 'dart:async';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A widget that allows a user to set a new password.
 ///
@@ -288,14 +289,14 @@ class _ConfirmResetPasswordPageState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'Set New Password',
+                    context.l10n.setNewPassword,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Please enter your new password below. Make sure it\'s secure.',
+                    context.l10n.pleaseEnterYourNewPasswordBelowMakeSureIts,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyMedium,
                   ),
@@ -312,21 +313,21 @@ class _ConfirmResetPasswordPageState
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Reset Information:',
+                            context.l10n.resetInformation,
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'User ID: $_savedUserId',
+                            context.l10n.userId2(_savedUserId ?? ''),
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontFamily: 'monospace',
                             ),
                           ),
                           if (_savedToken != null && _savedToken!.isNotEmpty)
                             Text(
-                              'Token: ${_savedToken!.substring(0, _savedToken!.length > 8 ? 8 : _savedToken!.length)}...',
+                              context.l10n.token(_savedToken!.substring(0, _savedToken!.length > 8 ? 8 : _savedToken!.length)),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 fontFamily: 'monospace',
                               ),
@@ -338,15 +339,15 @@ class _ConfirmResetPasswordPageState
                   const SizedBox(height: 32),
                   CustomTextField(
                     controller: _passwordController,
-                    label: 'New Password',
+                    label: context.l10n.newPassword,
                     icon: Icons.lock_outline,
                     isPassword: true,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a new password';
+                        return context.l10n.pleaseEnterANewPassword;
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return context.l10n.passwordMustBeAtLeast6Characters;
                       }
                       return null;
                     },
@@ -354,19 +355,19 @@ class _ConfirmResetPasswordPageState
                   const SizedBox(height: 16),
                   CustomTextField(
                     controller: _confirmPasswordController,
-                    label: 'Confirm New Password',
+                    label: context.l10n.confirmNewPassword,
                     icon: Icons.lock_person_outlined,
                     isPassword: true,
                     validator: (value) {
                       if (value != _passwordController.text) {
-                        return 'Passwords do not match';
+                        return context.l10n.passwordsDoNotMatch;
                       }
                       return null;
                     },
                   ),
                   const SizedBox(height: 24),
                   PrimaryButton(
-                    text: _isLoading ? 'Resetting...' : 'Reset Password',
+                    text: _isLoading ? context.l10n.resetting : context.l10n.resetPassword,
                     icon: null,
                     onPressed: _isLoading ? null : _resetPassword,
                   ),
@@ -428,9 +429,9 @@ class _ConfirmResetPasswordPageState
               children: [
                 const Icon(Icons.error_outline, color: Colors.white),
                 const SizedBox(width: 8),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Invalid or missing reset token. The reset link may have expired or is invalid. Please request a new password reset link.',
+                    context.l10n.invalidOrMissingResetTokenTheResetLinkMay,
                   ),
                 ),
               ],

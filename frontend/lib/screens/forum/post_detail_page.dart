@@ -19,6 +19,7 @@ import 'package:frontend/widgets/authenticated_image.dart';
 import 'package:intl/intl.dart';
 import 'package:frontend/utils/error_utils.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 // --- COLORS (Matching ForumsPage) ---
 class ForumThemeColors {
@@ -183,7 +184,7 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage>
     
     final postId = widget.postId ?? widget.post?.id;
     if (postId == null) {
-      return const Scaffold(body: Center(child: Text('Post ID is required')));
+      return Scaffold(body: Center(child: Text(context.l10n.postIdIsRequired)));
     }
     
     final postAsync = ref.watch(postDetailProvider(postId));
@@ -203,9 +204,9 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage>
         ),
         title: postAsync.when(
           loading: () => const SizedBox(),
-          error: (_, __) => const Text('Error'),
+          error: (_, __) => Text(context.l10n.error),
           data: (post) => Text(
-            'Discussion',
+            context.l10n.discussion,
             style: TextStyle(
               color: isDarkMode ? Colors.white : Colors.black,
               fontWeight: FontWeight.bold,
@@ -217,7 +218,7 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage>
       ),
       body: postAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Unable to load post. Please try again.')),
+        error: (err, stack) => Center(child: Text(context.l10n.unableToLoadPostPleaseTryAgain)),
         data: (post) => Column(
           children: [
             Expanded(
@@ -355,7 +356,7 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage>
                                           style: OutlinedButton.styleFrom(
                                             side: BorderSide(color: isDarkMode ? Colors.white24 : Colors.black12),
                                           ),
-                                          child: Text('Load More', style: TextStyle(color: isDarkMode ? Colors.white : Colors.black)),
+                                          child: Text(context.l10n.loadMore, style: TextStyle(color: isDarkMode ? Colors.white : Colors.black)),
                                         ),
                                 ),
                               );
@@ -484,7 +485,7 @@ Widget _buildCategoryBadge(String topic, bool isDarkMode) {
         color: borderColor.withValues(alpha: 0.05),
       ),
       child: Text(
-        topic,
+        currentL10n.label(topic),
         style: TextStyle(
           color: textColor,
           fontSize: 11,
@@ -746,7 +747,7 @@ class _LinkedBuildCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Linked Build',
+                      context.l10n.linkedBuild,
                       style: TextStyle(
                         color: accentColor,
                         fontSize: 12,
@@ -843,7 +844,7 @@ class _ReplyCard extends ConsumerWidget {
                       children: [
                         authorAsync.when(
                           data: (author) => Text(
-                            author?.displayName ?? author?.username ?? 'User',
+                            author?.displayName ?? author?.username ?? context.l10n.user,
                             style: TextStyle(
                               color: isDarkMode ? Colors.white : Colors.black87,
                               fontWeight: FontWeight.bold,
@@ -949,7 +950,7 @@ class _ReplyCard extends ConsumerWidget {
                       color: isDarkMode ? ForumThemeColors.textSecondary : Colors.grey,
                     ),
                     label: Text(
-                      replyingToCommentId == reply.id ? 'Cancel' : 'Reply',
+                      replyingToCommentId == reply.id ? context.l10n.cancel : context.l10n.reply,
                       style: TextStyle(
                         color: isDarkMode ? ForumThemeColors.textSecondary : Colors.grey,
                         fontSize: 12,
@@ -1062,7 +1063,7 @@ class _ReplyInputSectionState extends ConsumerState<_ReplyInputSection> {
     final currentUser = ref.read(authProvider).value;
     final authorId = currentUser?.uid;
     if (authorId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Login required')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.loginRequired)));
       return;
     }
 
@@ -1085,7 +1086,7 @@ class _ReplyInputSectionState extends ConsumerState<_ReplyInputSection> {
       FocusScope.of(context).unfocus();
       widget.onReplySubmitted(reply);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(currentL10n.error3(getUserFriendlyError(e)))));
     }
   }
 
@@ -1169,9 +1170,9 @@ class _ReplyInputSectionState extends ConsumerState<_ReplyInputSection> {
                     onSubmitted: currentUser.value != null ? (_) => _submitReply() : null,
                     style: TextStyle(color: widget.isDarkMode ? Colors.white : Colors.black),
                     decoration: InputDecoration(
-                      hintText: currentUser.value == null ? 'Log in to reply' : 'Write a reply...',
+                      hintText: currentUser.value == null ? context.l10n.logInToReply : context.l10n.writeAReply,
                       hintStyle: TextStyle(color: widget.isDarkMode ? Colors.white38 : Colors.black38),
-                      helperText: currentUser.value == null ? null : 'Share your thoughts or reply to other comments. You can attach images. Press Enter to submit.',
+                      helperText: currentUser.value == null ? null : context.l10n.shareYourThoughtsOrReplyToOtherCommentsYou,
                       helperStyle: TextStyle(color: widget.isDarkMode ? Colors.white60 : Colors.black54, fontSize: 12),
                       helperMaxLines: 2,
                       filled: true,

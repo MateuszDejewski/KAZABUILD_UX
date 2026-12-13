@@ -9,6 +9,7 @@ import '../../core/constants/app_color.dart';
 import '../../models/auth_provider.dart';
 import '../../widgets/theme_provider.dart';
 import '../../utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 class AdminSettingsPage extends ConsumerStatefulWidget {
   const AdminSettingsPage({super.key});
@@ -59,8 +60,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       // Show success message
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Settings saved successfully!'),
+          SnackBar(
+            content: Text(context.l10n.settingsSavedSuccessfully),
             backgroundColor: AppColorsDark.buttonGreen,
           ),
         );
@@ -69,7 +70,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to save settings: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToSaveSettings(getUserFriendlyError(e))),
             backgroundColor: AppColorsDark.error,
           ),
         );
@@ -119,8 +120,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
         // SYSTEM theme - backend doesn't support it, show message
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('System theme is handled by the application. Backend theme unchanged.'),
+            SnackBar(
+              content: Text(context.l10n.systemThemeIsHandledByTheApplicationBackendTheme),
               backgroundColor: AppColorsDark.warning,
             ),
           );
@@ -137,8 +138,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Theme updated successfully!'),
+          SnackBar(
+            content: Text(context.l10n.themeUpdatedSuccessfully),
             backgroundColor: AppColorsDark.buttonGreen,
           ),
         );
@@ -147,7 +148,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to update theme: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToUpdateTheme(getUserFriendlyError(e))),
             backgroundColor: AppColorsDark.error,
           ),
         );
@@ -163,8 +164,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Cache cleared successfully!'),
+          SnackBar(
+            content: Text(context.l10n.cacheClearedSuccessfully),
             backgroundColor: AppColorsDark.buttonGreen,
           ),
         );
@@ -173,7 +174,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to clear cache: ${getUserFriendlyError(e)}'),
+            content: Text(context.l10n.failedToClearCache(getUserFriendlyError(e))),
             backgroundColor: AppColorsDark.error,
           ),
         );
@@ -185,19 +186,19 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset Settings'),
-        content: const Text('Are you sure you want to reset all settings to default values?'),
+        title: Text(context.l10n.resetSettings),
+        content: Text(context.l10n.areYouSureYouWantToResetAllSettings),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: AppColorsDark.error,
             ),
-            child: const Text('Reset'),
+            child: Text(context.l10n.reset),
           ),
         ],
       ),
@@ -211,8 +212,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Settings reset to default values'),
+          SnackBar(
+            content: Text(context.l10n.settingsResetToDefaultValues),
             backgroundColor: AppColorsDark.warning,
           ),
         );
@@ -242,7 +243,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
               ),
               error: (error, stack) => Center(
                 child: Text(
-                  'Error loading settings: $error',
+                  context.l10n.errorLoadingSettings(getUserFriendlyError(error)),
                   style: TextStyle(
                     color: isDark
                         ? AppColorsDark.textWhite
@@ -276,7 +277,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'Admin Settings',
+            context.l10n.adminSettings,
             style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
@@ -294,7 +295,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.save),
-            label: Text(_isSaving ? 'Saving...' : 'Save Changes'),
+            label: Text(_isSaving ? context.l10n.saving : context.l10n.saveChanges),
             style: ElevatedButton.styleFrom(
               backgroundColor: isDark
                   ? AppColorsDark.buttonGreen
@@ -315,7 +316,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
     if (user == null) {
       return Center(
         child: Text(
-          'Please log in to access settings',
+          context.l10n.pleaseLogInToAccessSettings,
           style: TextStyle(
             color: isDark
                 ? AppColorsDark.textWhite
@@ -330,11 +331,11 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSection('General Settings', [
+          _buildSection(context.l10n.generalSettings, [
             _buildThemeSetting(isDark, user),
             _buildSettingTile(
-              'Notifications',
-              'Enable desktop notifications',
+              context.l10n.notifications,
+              context.l10n.enableDesktopNotifications,
               Icons.notifications,
               isDark,
               trailing: Switch(
@@ -347,8 +348,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
               ),
             ),
             _buildSettingTile(
-              'Email Alerts',
-              'Receive email notifications for important events',
+              context.l10n.emailAlerts,
+              context.l10n.receiveEmailNotificationsForImportantEvents,
               Icons.email,
               isDark,
               trailing: Switch(
@@ -362,17 +363,17 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
             ),
           ], isDark),
           const SizedBox(height: 24),
-          _buildSection('Account Information', [
-            _buildInfoTile('Username', user.username, Icons.person, isDark),
-            _buildInfoTile('Email', user.email, Icons.email, isDark),
-            _buildInfoTile('Role', user.userRole.toString(), Icons.admin_panel_settings, isDark),
-            _buildInfoTile('User ID', user.uid.substring(0, 8) + '...', Icons.fingerprint, isDark),
+          _buildSection(context.l10n.accountInformation, [
+            _buildInfoTile(context.l10n.username, user.username, Icons.person, isDark),
+            _buildInfoTile(context.l10n.email, user.email, Icons.email, isDark),
+            _buildInfoTile(context.l10n.role, user.userRole.toString(), Icons.admin_panel_settings, isDark),
+            _buildInfoTile(context.l10n.userId, user.uid.substring(0, 8) + '...', Icons.fingerprint, isDark),
           ], isDark),
           const SizedBox(height: 24),
-          _buildSection('System Settings', [
+          _buildSection(context.l10n.systemSettings, [
             _buildSettingTile(
-              'Clear Cache',
-              'Clear application cache and temporary files',
+              context.l10n.clearCache,
+              context.l10n.clearApplicationCacheAndTemporaryFiles,
               Icons.cleaning_services,
               isDark,
               trailing: ElevatedButton(
@@ -383,12 +384,12 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                       : AppColorsLight.buttonBlue,
                   foregroundColor: Colors.white,
                 ),
-                child: const Text('Clear'),
+                child: Text(context.l10n.clear),
               ),
             ),
             _buildSettingTile(
-              'System Information',
-              'View system information and version',
+              context.l10n.systemInformation,
+              context.l10n.viewSystemInformationAndVersion,
               Icons.info,
               isDark,
               trailing: IconButton(
@@ -400,10 +401,10 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
             ),
           ], isDark),
           const SizedBox(height: 24),
-          _buildSection('Danger Zone', [
+          _buildSection(context.l10n.dangerZone, [
             _buildSettingTile(
-              'Reset All Settings',
-              'Restore all settings to default values',
+              context.l10n.resetAllSettings,
+              context.l10n.restoreAllSettingsToDefaultValues,
               Icons.restore,
               isDark,
               trailing: OutlinedButton(
@@ -412,7 +413,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                   foregroundColor: AppColorsDark.warning,
                   side: BorderSide(color: AppColorsDark.warning),
                 ),
-                child: const Text('Reset'),
+                child: Text(context.l10n.reset),
               ),
             ),
           ], isDark),
@@ -425,8 +426,8 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
     final currentTheme = user.themePreference;
 
     return _buildSettingTile(
-      'Theme',
-      'Select application theme',
+      context.l10n.theme,
+      context.l10n.selectApplicationTheme,
       Icons.palette,
       isDark,
       child: Container(
@@ -447,7 +448,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                 children: [
                   const Icon(Icons.brightness_auto, size: 18),
                   const SizedBox(width: 8),
-                  const Text('System'),
+                  Text(context.l10n.system),
                 ],
               ),
             ),
@@ -457,7 +458,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                 children: [
                   const Icon(Icons.light_mode, size: 18),
                   const SizedBox(width: 8),
-                  const Text('Light'),
+                  Text(context.l10n.light),
                 ],
               ),
             ),
@@ -467,7 +468,7 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
                 children: [
                   const Icon(Icons.dark_mode, size: 18),
                   const SizedBox(width: 8),
-                  const Text('Dark'),
+                  Text(context.l10n.dark),
                 ],
               ),
             ),
@@ -653,21 +654,21 @@ class _AdminSettingsPageState extends ConsumerState<AdminSettingsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('System Information'),
+        title: Text(context.l10n.systemInformation),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildInfoRow('App Version', '1.0.0'),
-            _buildInfoRow('Flutter Version', '3.x'),
-            _buildInfoRow('Platform', 'Web'),
-            _buildInfoRow('Build Date', DateTime.now().toString().split(' ')[0]),
+            _buildInfoRow(context.l10n.appVersion, '1.0.0'),
+            _buildInfoRow(context.l10n.flutterVersion, '3.x'),
+            _buildInfoRow(context.l10n.platform, context.l10n.web),
+            _buildInfoRow(context.l10n.buildDate, DateTime.now().toString().split(' ')[0]),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: Text(context.l10n.close),
           ),
         ],
       ),

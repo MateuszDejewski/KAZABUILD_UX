@@ -13,6 +13,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/constants/app_color.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// A widget that displays the application's logo and name, used as a header
 /// on authentication screens.
@@ -36,7 +37,7 @@ class Header extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         // A subtitle or slogan for the application.
-        Text('PC Building Platform', style: theme.textTheme.bodyMedium),
+        Text(context.l10n.pcBuildingPlatform, style: theme.textTheme.bodyMedium),
       ],
     );
   }
@@ -136,9 +137,9 @@ class SocialButton extends StatelessWidget {
 /// Commonly used to separate email login from social login options.
 class OrDivider extends StatelessWidget {
   /// The text to display in the middle of the divider. Defaults to 'or continue with'.
-  final String text;
+  final String? text;
 
-  const OrDivider({super.key, this.text = 'or continue with'});
+  const OrDivider({super.key, this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +154,7 @@ class OrDivider extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Text(
-              text,
+              text ?? context.l10n.orContinueWith,
               style: TextStyle(
                 fontSize: 14,
                 color: isDark

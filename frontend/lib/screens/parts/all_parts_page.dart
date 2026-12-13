@@ -12,6 +12,7 @@ import 'package:frontend/screens/builder/build_now_page.dart';
 import 'package:frontend/widgets/navigation_bar.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/utils/error_utils.dart';
+import 'package:frontend/l10n/l10n.dart';
 
 /// The main page for viewing all PC parts grouped by type.
 class AllPartsPage extends ConsumerStatefulWidget {
@@ -619,7 +620,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
           SizedBox(
             width: 120,
             child: Text(
-              '$label:',
+              '${context.l10n.label(label)}:',
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.grey.shade400,
@@ -646,7 +647,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is CPUComponent) {
           return [
             Text(
-              'CPU Specifications',
+              context.l10n.cpuSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -679,9 +680,9 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Lithography', component.lithography),
             _buildInfoRow(context, theme, 'Memory Type', component.memoryType),
             _buildInfoRow(context, theme, 'Packaging', component.packagingType),
-            _buildInfoRow(context, theme, 'Includes Cooler', component.includesCooler ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'SMT Support', component.supportsSimultaneousMultithreading ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'ECC Support', component.supportsECC ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Includes Cooler', component.includesCooler ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'SMT Support', component.supportsSimultaneousMultithreading ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'ECC Support', component.supportsECC ? context.l10n.yes : context.l10n.no),
             if (component.graphics.isNotEmpty && component.graphics != 'N/A')
               _buildInfoRow(context, theme, 'Integrated Graphics', component.graphics),
           ];
@@ -691,7 +692,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is GPUComponent) {
           return [
             Text(
-              'GPU Specifications',
+              context.l10n.gpuSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -705,10 +706,10 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Boost Clock', '${component.coreBoostClockSpeed.toStringAsFixed(0)} MHz'),
             _buildInfoRow(context, theme, 'Core Count', '${component.coreCount}'),
             _buildInfoRow(context, theme, 'Memory Clock', '${component.effectiveMemoryClockSpeed.toStringAsFixed(0)} MHz'),
-            _buildInfoRow(context, theme, 'Memory Bus Width', '${component.memoryBusWidth} bit'),
+            _buildInfoRow(context, theme, 'Memory Bus Width', context.l10n.bitWidth(component.memoryBusWidth)),
             _buildInfoRow(context, theme, 'TDP', '${component.thermalDesignPower}W'),
             _buildInfoRow(context, theme, 'Length', '${component.length.toStringAsFixed(0)} mm'),
-            _buildInfoRow(context, theme, 'Slot Width', '${component.caseExpansionSlotWidth} slots'),
+            _buildInfoRow(context, theme, 'Slot Width', context.l10n.slotCount(component.caseExpansionSlotWidth)),
             _buildInfoRow(context, theme, 'Total Slots', '${component.totalSlotAmount}'),
             _buildInfoRow(context, theme, 'Cooling Type', component.coolingType),
             _buildInfoRow(context, theme, 'Frame Sync', component.frameSync),
@@ -719,7 +720,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is MotherboardComponent) {
           return [
             Text(
-              'Motherboard Specifications',
+              context.l10n.motherboardSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -748,10 +749,10 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
               _buildInfoRow(context, theme, 'RGB 12V Headers', '${component.rgb12vHeaderAmount}'),
             _buildInfoRow(context, theme, 'Audio Chipset', component.audioChipset),
             _buildInfoRow(context, theme, 'Max Audio Channels', '${component.maxAudioChannels}'),
-            _buildInfoRow(context, theme, 'ECC Support', component.hasECCSupport ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'RAID Support', component.hasRAIDSupport ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'BIOS Flashback', component.hasFlashback ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'Clear CMOS', component.hasCMOS ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'ECC Support', component.hasECCSupport ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'RAID Support', component.hasRAIDSupport ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'BIOS Flashback', component.hasFlashback ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'Clear CMOS', component.hasCMOS ? context.l10n.yes : context.l10n.no),
           ];
         }
         break;
@@ -759,7 +760,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is MemoryComponent) {
           return [
             Text(
-              'RAM Specifications',
+              context.l10n.ramSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -777,8 +778,8 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Module Capacity', '${component.moduleCapacity.toStringAsFixed(0)} GB'),
             _buildInfoRow(context, theme, 'ECC', component.ecc),
             _buildInfoRow(context, theme, 'Registered', component.registeredType),
-            _buildInfoRow(context, theme, 'Heat Spreader', component.haveHeatSpreader ? 'Yes' : 'No'),
-            _buildInfoRow(context, theme, 'RGB', component.haveRGB ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Heat Spreader', component.haveHeatSpreader ? context.l10n.yes : context.l10n.no),
+            _buildInfoRow(context, theme, 'RGB', component.haveRGB ? context.l10n.yes : context.l10n.no),
             _buildInfoRow(context, theme, 'Height', '${component.height.toStringAsFixed(0)} mm'),
             _buildInfoRow(context, theme, 'Voltage', '${component.voltage}V'),
           ];
@@ -788,7 +789,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is StorageComponent) {
           return [
             Text(
-              'Storage Specifications',
+              context.l10n.storageSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -800,7 +801,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Form Factor', component.formFactor),
             _buildInfoRow(context, theme, 'Capacity', '${component.capacity.toStringAsFixed(0)} GB'),
             _buildInfoRow(context, theme, 'Interface', component.interface),
-            _buildInfoRow(context, theme, 'NVMe', component.hasNVMe ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'NVMe', component.hasNVMe ? context.l10n.yes : context.l10n.no),
           ];
         }
         break;
@@ -808,7 +809,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is PowerSupplyComponent) {
           return [
             Text(
-              'Power Supply Specifications',
+              context.l10n.powerSupplySpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -821,7 +822,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
               _buildInfoRow(context, theme, 'Efficiency', component.efficiencyRating!),
             _buildInfoRow(context, theme, 'Modularity', component.modularityType),
             _buildInfoRow(context, theme, 'Length', '${component.length.toStringAsFixed(0)} mm'),
-            _buildInfoRow(context, theme, 'Fanless', component.isFanless ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Fanless', component.isFanless ? context.l10n.yes : context.l10n.no),
           ];
         }
         break;
@@ -829,14 +830,14 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is CoolerComponent) {
           return [
             Text(
-              'Cooler Specifications',
+              context.l10n.coolerSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
               ),
             ),
             const SizedBox(height: 12),
-            _buildInfoRow(context, theme, 'Type', component.isWaterCooled ? 'Water Cooled' : 'Air Cooled'),
+            _buildInfoRow(context, theme, 'Type', component.isWaterCooled ? context.l10n.waterCooled : context.l10n.airCooled),
             _buildInfoRow(context, theme, 'Height', '${component.height.toStringAsFixed(0)} mm'),
             if (component.radiatorSize != null)
               _buildInfoRow(context, theme, 'Radiator Size', '${component.radiatorSize!.toStringAsFixed(0)} mm'),
@@ -851,7 +852,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
               _buildInfoRow(context, theme, 'Min Noise', '${component.minNoiseLevel!.toStringAsFixed(1)} dBA'),
             if (component.maxNoiseLevel != null)
               _buildInfoRow(context, theme, 'Max Noise', '${component.maxNoiseLevel!.toStringAsFixed(1)} dBA'),
-            _buildInfoRow(context, theme, 'Fanless Operation', component.canOperateFanless ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Fanless Operation', component.canOperateFanless ? context.l10n.yes : context.l10n.no),
           ];
         }
         break;
@@ -859,7 +860,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is CaseFanComponent) {
           return [
             Text(
-              'Case Fan Specifications',
+              context.l10n.caseFanSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -874,7 +875,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Min Noise', '${component.minNoiseLevel.toStringAsFixed(1)} dBA'),
             if (component.maxNoiseLevel != null)
               _buildInfoRow(context, theme, 'Max Noise', '${component.maxNoiseLevel!.toStringAsFixed(1)} dBA'),
-            _buildInfoRow(context, theme, 'PWM', component.pulseWidthModulation ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'PWM', component.pulseWidthModulation ? context.l10n.yes : context.l10n.no),
             if (component.ledType != null)
               _buildInfoRow(context, theme, 'LED Type', component.ledType!),
             if (component.connectorType != null)
@@ -889,7 +890,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is CaseComponent) {
           return [
             Text(
-              'Case Specifications',
+              context.l10n.caseSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -899,10 +900,10 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Form Factor', component.formFactor),
             _buildInfoRow(context, theme, 'Max GPU Length', '${component.maxVideoCardLength.toStringAsFixed(0)} mm'),
             _buildInfoRow(context, theme, 'Max Cooler Height', '${component.maxCPUCoolerHeight} mm'),
-            _buildInfoRow(context, theme, 'PSU Shrouded', component.powerSupplyShrouded ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'PSU Shrouded', component.powerSupplyShrouded ? context.l10n.yes : context.l10n.no),
             if (component.powerSupplyAmount != null)
               _buildInfoRow(context, theme, 'PSU Included', '${component.powerSupplyAmount!.toStringAsFixed(0)}W'),
-            _buildInfoRow(context, theme, 'Transparent Side Panel', component.hasTransparentSidePanel ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Transparent Side Panel', component.hasTransparentSidePanel ? context.l10n.yes : context.l10n.no),
             if (component.sidePanelType != null)
               _buildInfoRow(context, theme, 'Side Panel Type', component.sidePanelType!),
             _buildInfoRow(context, theme, '3.5" Internal Bays', '${component.internal35BayAmount}'),
@@ -915,7 +916,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Depth', '${component.depth.toStringAsFixed(0)} mm'),
             _buildInfoRow(context, theme, 'Volume', '${component.volume.toStringAsFixed(1)} L'),
             _buildInfoRow(context, theme, 'Weight', '${component.weight.toStringAsFixed(1)} kg'),
-            _buildInfoRow(context, theme, 'Rear Connector Support', component.supportsRearConnectingMotherboard ? 'Yes' : 'No'),
+            _buildInfoRow(context, theme, 'Rear Connector Support', component.supportsRearConnectingMotherboard ? context.l10n.yes : context.l10n.no),
           ];
         }
         break;
@@ -923,7 +924,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
         if (component is MonitorComponent) {
           return [
             Text(
-              'Monitor Specifications',
+              context.l10n.monitorSpecifications,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.primary,
@@ -938,7 +939,7 @@ class _ComponentCardState extends ConsumerState<_ComponentCard> {
             _buildInfoRow(context, theme, 'Viewing Angle', component.viewingAngle),
             _buildInfoRow(context, theme, 'Aspect Ratio', component.aspectRatio),
             if (component.maxBrightness != null)
-              _buildInfoRow(context, theme, 'Max Brightness', '${component.maxBrightness!.toStringAsFixed(0)} nits'),
+              _buildInfoRow(context, theme, 'Max Brightness', context.l10n.nitsValue(component.maxBrightness!.toStringAsFixed(0))),
             if (component.highDynamicRangeType != null)
               _buildInfoRow(context, theme, 'HDR', component.highDynamicRangeType!),
             _buildInfoRow(context, theme, 'Adaptive Sync', component.adaptiveSyncType),

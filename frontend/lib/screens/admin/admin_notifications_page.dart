@@ -12,6 +12,8 @@ import '../../models/user_role.dart';
 import '../../models/notification_model.dart';
 import '../../models/notification_provider.dart';
 import '../../models/admin_provider.dart';
+import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/error_utils.dart';
 
 class AdminNotificationsPage extends ConsumerStatefulWidget {
   const AdminNotificationsPage({super.key});
@@ -79,7 +81,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Send Notification',
+              context.l10n.sendNotification,
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -90,7 +92,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
             ),
             const SizedBox(height: 8),
             Text(
-              'Create and schedule notifications for users',
+              context.l10n.createAndScheduleNotificationsForUsers,
               style: TextStyle(
                 fontSize: 14,
                 color: isDark
@@ -114,34 +116,34 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Notification Type
-        _buildSectionTitle('Notification Type', isDark),
+        _buildSectionTitle(context.l10n.notificationType, isDark),
         const SizedBox(height: 12),
         _buildNotificationTypeSelector(isDark),
         const SizedBox(height: 24),
 
         // Title
-        _buildSectionTitle('Title', isDark),
+        _buildSectionTitle(context.l10n.title, isDark),
         const SizedBox(height: 12),
         _buildTitleField(isDark),
         const SizedBox(height: 24),
 
         // Body
-        _buildSectionTitle('Body', isDark),
+        _buildSectionTitle(context.l10n.body, isDark),
         const SizedBox(height: 12),
         _buildBodyField(isDark),
         const SizedBox(height: 24),
 
         // Link URL (Optional)
-        _buildSectionTitle('Link URL (Optional)', isDark),
+        _buildSectionTitle(context.l10n.linkUrlOptional, isDark),
         const SizedBox(height: 12),
         _buildLinkUrlField(isDark),
         const SizedBox(height: 24),
 
         // User Roles Selection
-        _buildSectionTitle('Target Users', isDark),
+        _buildSectionTitle(context.l10n.targetUsers, isDark),
         const SizedBox(height: 8),
         Text(
-          'Select which user roles will receive this notification',
+          context.l10n.selectWhichUserRolesWillReceiveThisNotification,
           style: TextStyle(
             fontSize: 12,
             color: isDark
@@ -154,7 +156,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
         const SizedBox(height: 24),
 
         // Scheduling
-        _buildSectionTitle('Scheduling', isDark),
+        _buildSectionTitle(context.l10n.scheduling, isDark),
         const SizedBox(height: 12),
         _buildSchedulingSection(isDark),
       ],
@@ -192,7 +194,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           border: InputBorder.none,
-          hintText: 'Select notification type',
+          hintText: context.l10n.selectNotificationType,
           hintStyle: TextStyle(
             color: isDark
                 ? AppColorsDark.textWhite.withValues(alpha: 0.5)
@@ -231,13 +233,13 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
   String _getNotificationTypeLabel(NotificationType type) {
     switch (type) {
       case NotificationType.reminder:
-        return 'Reminder';
+        return context.l10n.reminder;
       case NotificationType.offer:
-        return 'Offer / Promotional';
+        return context.l10n.offerPromotional;
       case NotificationType.admin:
-        return 'Admin Notification';
+        return context.l10n.adminNotification;
       case NotificationType.none:
-        return 'None';
+        return context.l10n.none;
     }
   }
 
@@ -246,8 +248,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       controller: _titleController,
       maxLength: 50,
       decoration: InputDecoration(
-        labelText: 'Notification Title',
-        hintText: 'Enter notification title',
+        labelText: context.l10n.notificationTitle,
+        hintText: context.l10n.enterNotificationTitle,
         counterText: '${_titleController.text.length}/50',
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -269,10 +271,10 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       ),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return 'Title is required';
+          return context.l10n.titleIsRequired;
         }
         if (value.length > 50) {
-          return 'Title cannot exceed 50 characters';
+          return context.l10n.titleCannotExceed50Characters;
         }
         return null;
       },
@@ -286,8 +288,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       maxLength: 1000,
       maxLines: 6,
       decoration: InputDecoration(
-        labelText: 'Notification Body',
-        hintText: 'Enter notification message (HTML supported)',
+        labelText: context.l10n.notificationBody,
+        hintText: context.l10n.enterNotificationMessageHtmlSupported,
         counterText: '${_bodyController.text.length}/1000',
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -309,10 +311,10 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       ),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return 'Body is required';
+          return context.l10n.bodyIsRequired;
         }
         if (value.length > 1000) {
-          return 'Body cannot exceed 1000 characters';
+          return context.l10n.bodyCannotExceed1000Characters;
         }
         return null;
       },
@@ -324,7 +326,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
     return TextFormField(
       controller: _linkUrlController,
       decoration: InputDecoration(
-        labelText: 'Link URL (Optional)',
+        labelText: context.l10n.linkUrlOptional,
         hintText: 'https://example.com',
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -349,7 +351,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
         if (value != null && value.trim().isNotEmpty) {
           final uri = Uri.tryParse(value);
           if (uri == null || !uri.hasScheme) {
-            return 'Please enter a valid URL';
+            return context.l10n.pleaseEnterAValidUrl;
           }
         }
         return null;
@@ -419,23 +421,23 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
   String _getUserRoleLabel(UserRole role) {
     switch (role) {
       case UserRole.guest:
-        return 'Guests';
+        return context.l10n.guests;
       case UserRole.unverified:
-        return 'Unverified';
+        return context.l10n.unverified;
       case UserRole.user:
-        return 'Users';
+        return context.l10n.users;
       case UserRole.vip:
-        return 'VIP';
+        return context.l10n.vip;
       case UserRole.moderator:
-        return 'Moderators';
+        return context.l10n.moderators;
       case UserRole.administrator:
-        return 'Administrators';
+        return context.l10n.administrators;
       case UserRole.owner:
-        return 'Owners';
+        return context.l10n.owners;
       case UserRole.banned:
-        return 'Banned';
+        return context.l10n.banned;
       case UserRole.system:
-        return 'System';
+        return context.l10n.roleSystem;
     }
   }
 
@@ -471,7 +473,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
                 },
               ),
               Text(
-                'Schedule for future',
+                context.l10n.scheduleForFuture,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
@@ -516,7 +518,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Scheduled for: ${_formatScheduledDateTime()}',
+                      context.l10n.scheduledFor(_formatScheduledDateTime()),
                       style: TextStyle(
                         fontSize: 14,
                         color: isDark
@@ -532,7 +534,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           ] else ...[
             const SizedBox(height: 8),
             Text(
-              'Notification will be sent immediately',
+              context.l10n.notificationWillBeSentImmediately,
               style: TextStyle(
                 fontSize: 14,
                 color: isDark
@@ -609,7 +611,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           children: [
             Text(
               _selectedSendDate == null
-                  ? 'Select Date'
+                  ? context.l10n.selectDate
                   : DateFormat('yyyy-MM-dd').format(_selectedSendDate!),
               style: TextStyle(
                 color: _selectedSendDate == null
@@ -697,7 +699,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           children: [
             Text(
               _selectedSendTime == null
-                  ? 'Select Time'
+                  ? context.l10n.selectTime
                   : DateFormat('HH:mm').format(_selectedSendTime!),
               style: TextStyle(
                 color: _selectedSendTime == null
@@ -733,7 +735,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       );
       return DateFormat('yyyy-MM-dd HH:mm').format(scheduled);
     }
-    return 'Not set';
+    return context.l10n.notSet;
   }
 
   Widget _buildActionButtons(bool isDark) {
@@ -743,7 +745,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
         TextButton(
           onPressed: _isSubmitting ? null : _resetForm,
           child: Text(
-            'Reset',
+            context.l10n.reset,
             style: TextStyle(
               color: isDark
                   ? AppColorsDark.textWhite.withValues(alpha: 0.7)
@@ -764,7 +766,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
                   ),
                 )
               : const Icon(Icons.send),
-          label: Text(_isScheduled ? 'Schedule Notification' : 'Send Notification'),
+          label: Text(_isScheduled ? context.l10n.scheduleNotification : context.l10n.sendNotification),
           style: ElevatedButton.styleFrom(
             backgroundColor: isDark
                 ? AppColorsDark.buttonBlue
@@ -800,8 +802,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
 
     if (_selectedUserRoles.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please select at least one user role'),
+        SnackBar(
+          content: Text(context.l10n.pleaseSelectAtLeastOneUserRole),
           backgroundColor: Colors.red,
         ),
       );
@@ -812,8 +814,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
     if (_isScheduled) {
       if (_selectedSendDate == null || _selectedSendTime == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Please select both date and time for scheduled notification'),
+          SnackBar(
+            content: Text(context.l10n.pleaseSelectBothDateAndTimeForScheduledNotification),
             backgroundColor: Colors.red,
           ),
         );
@@ -830,8 +832,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
 
       if (sendDateTime.isBefore(DateTime.now())) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Scheduled date and time must be in the future'),
+          SnackBar(
+            content: Text(context.l10n.scheduledDateAndTimeMustBeInTheFuture),
             backgroundColor: Colors.red,
           ),
         );
@@ -870,8 +872,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
       if (usersData.isEmpty) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('No users found with the selected roles'),
+            SnackBar(
+              content: Text(context.l10n.noUsersFoundWithTheSelectedRoles),
               backgroundColor: Colors.orange,
             ),
           );
@@ -919,7 +921,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
               successCount++;
             } catch (e) {
               failureCount++;
-              errors.add('User ${userData['id']}: ${e.toString()}');
+              errors.add(currentL10n.user3(userData['id'], getUserFriendlyError(e)));
             }
           }),
         );
@@ -944,8 +946,8 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
             SnackBar(
               content: Text(
                 _isScheduled
-                    ? 'Notification scheduled successfully for $successCount user(s)!'
-                    : 'Notification sent successfully to $successCount user(s)!',
+                    ? context.l10n.notificationScheduledSuccessfullyForUserS(successCount)
+                    : context.l10n.notificationSentSuccessfullyToUserS(successCount),
               ),
               backgroundColor: Colors.green,
               duration: const Duration(seconds: 4),
@@ -956,7 +958,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Notification sent to $successCount user(s), but failed for $failureCount user(s)',
+                context.l10n.notificationSentToUserSButFailedForUser(successCount, failureCount),
               ),
               backgroundColor: Colors.orange,
               duration: const Duration(seconds: 5),
@@ -966,7 +968,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Failed to send notifications. Errors: ${errors.take(3).join('; ')}',
+                context.l10n.failedToSendNotificationsErrors(errors.take(3).join('; ')),
               ),
               backgroundColor: Colors.red,
               duration: const Duration(seconds: 5),
@@ -982,7 +984,7 @@ class _AdminNotificationsPageState extends ConsumerState<AdminNotificationsPage>
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error sending notifications: ${e.toString()}'),
+            content: Text(context.l10n.errorSendingNotifications(getUserFriendlyError(e))),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 5),
           ),
