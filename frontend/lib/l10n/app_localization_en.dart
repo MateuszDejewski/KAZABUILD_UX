@@ -1042,4 +1042,473 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSelection => 'Clear Selection';
+
+  @override
+  String get homeQuizCardTitle => 'Find My PC Build';
+
+  @override
+  String get homeQuizCardBadge => 'Recommended for Beginners';
+
+  @override
+  String get homeQuizCardDescription =>
+      'Answer 4 simple questions to get 3 ready-to-use PC builds tailored to your needs and budget.';
+
+  @override
+  String get homeQuizCardAction => 'Start Guided Quiz';
+
+  @override
+  String get homeBuilderCardTitle => 'Build From Scratch';
+
+  @override
+  String get homeBuilderCardBadge => 'Full Manual Control';
+
+  @override
+  String get homeBuilderCardDescription =>
+      'Pick every component manually with automatic compatibility checks and live price estimates.';
+
+  @override
+  String get homeBuilderCardAction => 'Open PC Builder';
+
+  @override
+  String get quizIntroTitle => 'Let\'s Find the Right PC for You!';
+
+  @override
+  String get quizIntroSubtitle =>
+      'Answer 4 quick questions in about 1 minute to receive 3 customized PC builds!';
+
+  @override
+  String get quizIntroStep1Title => '1. Tell us how the PC will be used';
+
+  @override
+  String get quizIntroStep1Desc =>
+      'Choose everyday tasks, gaming, creative work, or specialized apps.';
+
+  @override
+  String get quizIntroStep2Title => '2. Set priorities and budget';
+
+  @override
+  String get quizIntroStep2Desc =>
+      'Pick what matters most and choose a budget range in PLN.';
+
+  @override
+  String get quizIntroStep3Title => '3. Compare 3 tailored builds';
+
+  @override
+  String get quizIntroStep3Desc =>
+      'Review specially prepared explanations for each tier to see which one fits your needs.';
+
+  @override
+  String get quizIntroForSomeoneElseTitle => 'Building a PC for someone else?';
+
+  @override
+  String get quizIntroForSomeoneElseDesc =>
+      'Simply answer the questions as if you were the person who will use the computer!';
+
+  @override
+  String get quizIntroSignInTitle => 'Sign in required to generate builds';
+
+  @override
+  String get quizIntroSignInDesc =>
+      'Please sign in first so we can save your answers and generate 3 personalized PC builds.';
+
+  @override
+  String get quizIntroStartButton => 'Start Questionnaire';
+
+  @override
+  String get quizNoQuestions => 'No questions available';
+
+  @override
+  String get quizErrorLoading => 'Error loading questions';
+
+  @override
+  String quizStepOf(Object current, Object total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get quizSelectOneHint => 'Choose one option';
+
+  @override
+  String get quizSelectMultipleHint => 'You can choose one or more options';
+
+  @override
+  String get quizOptionalHint =>
+      'Optional — choose any that matter, or skip to continue';
+
+  @override
+  String get quizBack => 'Back';
+
+  @override
+  String get quizSkip => 'Skip';
+
+  @override
+  String get quizGenerateBuilds => 'Generate Builds';
+
+  @override
+  String get quizSelectionRequiredTitle => 'Selection required';
+
+  @override
+  String get quizSelectionRequiredMessage =>
+      'Please choose at least one answer to continue.';
+
+  @override
+  String get quizOk => 'OK';
+
+  @override
+  String get quizGeneratingTitle => 'Generating your 3 recommended builds...';
+
+  @override
+  String get quizGeneratingSubtitle =>
+      'We are matching compatible components in PLN based on your answers.';
+
+  @override
+  String get quizNoMatchingComponents =>
+      'We could not find components that match your answers. Please retake the quiz and adjust your choices.';
+
+  @override
+  String get quizGenerationFailed =>
+      'Failed to generate builds. Please try again.';
+
+  @override
+  String get quizTryAgain => 'Try Again';
+
+  @override
+  String get quizRetake => 'Retake Quiz';
+
+  @override
+  String get quizQ01Usage => 'What will you mainly use this PC for?';
+
+  @override
+  String get quizAUsageEverydayTitle => 'Everyday Use & Study';
+
+  @override
+  String get quizAUsageEverydayDesc =>
+      'Web browsing, movies, Office apps, and online classes.';
+
+  @override
+  String get quizAUsageGamingTitle => 'Gaming';
+
+  @override
+  String get quizAUsageGamingDesc =>
+      'Playing modern 3D games smoothly with good visuals.';
+
+  @override
+  String get quizAUsageCreativeTitle => 'Photo & Video Editing';
+
+  @override
+  String get quizAUsageCreativeDesc =>
+      'Editing videos, graphic design, drawing, and content creation.';
+
+  @override
+  String get quizAUsage3dTitle => '3D Design & Engineering';
+
+  @override
+  String get quizAUsage3dDesc =>
+      '3D modeling, CAD software, architecture, and rendering.';
+
+  @override
+  String get quizAUsageCodingAiTitle => 'Programming, Data & AI';
+
+  @override
+  String get quizAUsageCodingAiDesc =>
+      'Software development, data analysis, and AI workloads.';
+
+  @override
+  String get quizAUsageStreamingTitle => 'Streaming & Music';
+
+  @override
+  String get quizAUsageStreamingDesc =>
+      'Live broadcasting, video recording, and music production.';
+
+  @override
+  String get quizQ02Workload => 'How demanding are your daily tasks?';
+
+  @override
+  String get quizAWorkloadLightTitle => 'Light & Casual';
+
+  @override
+  String get quizAWorkloadLightDesc =>
+      'Basic apps, a few browser tabs, or occasional light gaming.';
+
+  @override
+  String get quizAWorkloadModerateTitle => 'Regular Multitasking';
+
+  @override
+  String get quizAWorkloadModerateDesc =>
+      'Many open programs, regular gaming, or hobby projects.';
+
+  @override
+  String get quizAWorkloadHeavyTitle => 'Heavy Daily Use';
+
+  @override
+  String get quizAWorkloadHeavyDesc =>
+      'Long gaming sessions, large files, or demanding software.';
+
+  @override
+  String get quizAWorkloadProTitle => 'Professional Workstation';
+
+  @override
+  String get quizAWorkloadProDesc =>
+      'Full-time rendering, AI training, or heavy production work.';
+
+  @override
+  String get quizQ03Priority => 'What matters most to you in your PC?';
+
+  @override
+  String get quizAPriorityGraphicsTitle => 'Strong Graphics';
+
+  @override
+  String get quizAPriorityGraphicsDesc =>
+      'Higher visual detail and sharper screen resolution.';
+
+  @override
+  String get quizAPriorityMultitaskingTitle => 'Fast Multitasking';
+
+  @override
+  String get quizAPriorityMultitaskingDesc =>
+      'Extra processor cores for running many apps at once.';
+
+  @override
+  String get quizAPriorityQuietTitle => 'Quiet Operation';
+
+  @override
+  String get quizAPriorityQuietDesc =>
+      'Low fan noise for focus, recording, or shared rooms.';
+
+  @override
+  String get quizAPriorityReliabilityTitle => 'Fast & Reliable Storage';
+
+  @override
+  String get quizAPriorityReliabilityDesc =>
+      'Solid-state storage (SSD) for quick startup and loading.';
+
+  @override
+  String get quizAPriorityLooksTitle => 'Modern Look & Lighting';
+
+  @override
+  String get quizAPriorityLooksDesc =>
+      'Stylish case and customizable RGB lighting.';
+
+  @override
+  String get quizQ04Budget => 'What is your budget?';
+
+  @override
+  String get quizABudgetEntryTitle => '2 000 – 3 200 zł';
+
+  @override
+  String get quizABudgetEntryDesc =>
+      'Entry level for everyday use and light tasks.';
+
+  @override
+  String get quizABudgetBalancedTitle => '3 200 – 4 800 zł';
+
+  @override
+  String get quizABudgetBalancedDesc =>
+      'Balanced price and performance for most users.';
+
+  @override
+  String get quizABudgetMidHighTitle => '4 800 – 7 000 zł';
+
+  @override
+  String get quizABudgetMidHighDesc =>
+      'Upper mid-range for smooth gaming and creative work.';
+
+  @override
+  String get quizABudgetPerformanceTitle => '7 000 – 10 500 zł';
+
+  @override
+  String get quizABudgetPerformanceDesc =>
+      'High performance for demanding games and heavy apps.';
+
+  @override
+  String get quizABudgetEnthusiastTitle => '10 500 – 15 000 zł';
+
+  @override
+  String get quizABudgetEnthusiastDesc =>
+      'Top-tier hardware for maximum power and longevity.';
+
+  @override
+  String get quizResultsSignInPrompt =>
+      'Sign in to view your personalized recommendations.';
+
+  @override
+  String get quizResultsTitle => 'Your Recommended Builds';
+
+  @override
+  String get quizResultsSubtitle =>
+      'Based on your answers, we prepared 3 compatible builds across different price tiers.';
+
+  @override
+  String get quizResultsEmptyTitle =>
+      'No builds were generated for your answers.';
+
+  @override
+  String get quizResultsEmptySubtitle =>
+      'Try adjusting your preferences and run the quiz again.';
+
+  @override
+  String get quizResultsLoadError => 'Unable to load your builds.';
+
+  @override
+  String get quizResultsBuildOwnButton => 'Build Your Own PC';
+
+  @override
+  String get quizResultsEstimatedPrice => 'Estimated price';
+
+  @override
+  String get quizResultsPriceDisclaimer =>
+      'Estimated total in PLN. Verify final prices with individual vendors.';
+
+  @override
+  String get quizResultsWhyFitsTitle => 'Why this build fits you';
+
+  @override
+  String quizResultsBestForLabel(Object usages) {
+    return 'Tailored for: $usages';
+  }
+
+  @override
+  String quizResultsShowAllComponents(Object count) {
+    return 'Show all components ($count)';
+  }
+
+  @override
+  String get quizResultsLoadingComponents => 'Loading components...';
+
+  @override
+  String get quizResultsComponentsUnavailable => 'Components unavailable';
+
+  @override
+  String get quizResultsCustomizeButton => 'Customize in Builder';
+
+  @override
+  String get quizResultsDefaultSummary =>
+      'A balanced build tailored to your preferences.';
+
+  @override
+  String get quizTierBudgetBadge => 'Budget-Friendly';
+
+  @override
+  String get quizTierBudgetTitle => 'Value Starter Build';
+
+  @override
+  String get quizTierBudgetSummary =>
+      'Covers your core needs while keeping the total cost at the lower end of your budget.';
+
+  @override
+  String get quizTierBalancedBadge => 'Balanced Choice';
+
+  @override
+  String get quizTierBalancedTitle => 'Recommended All-Rounder';
+
+  @override
+  String get quizTierBalancedSummary =>
+      'Hits the best balance between everyday speed, graphics capability, and price.';
+
+  @override
+  String get quizTierPerformanceBadge => 'Max Performance';
+
+  @override
+  String get quizTierPerformanceTitle => 'High-Power Build';
+
+  @override
+  String get quizTierPerformanceSummary =>
+      'Uses the top of your budget for stronger hardware and longer future usability.';
+
+  @override
+  String get quizHighlightHighVramGpu =>
+      'High-memory graphics card for demanding 3D games, rendering, and heavy visuals.';
+
+  @override
+  String get quizHighlightCapableGpu =>
+      'Dedicated graphics card well suited for smooth modern gaming and creative apps.';
+
+  @override
+  String get quizHighlightMultiCoreCpu =>
+      'Multi-core processor built to handle heavy multitasking smoothly.';
+
+  @override
+  String get quizHighlightLargeRam =>
+      'High memory capacity for large projects, editing, and many open programs.';
+
+  @override
+  String get quizHighlightSolidRam =>
+      'Solid memory capacity for comfortable everyday multitasking and gaming.';
+
+  @override
+  String get quizHighlightFastSsd =>
+      'Fast SSD storage for quick system startup and short loading times.';
+
+  @override
+  String get quizHighlightQuietCooling =>
+      'Low-noise cooling selected for quieter day-to-day operation.';
+
+  @override
+  String get quizHighlightHighResMonitor =>
+      'High-resolution monitor included for sharp text, detail, and extra workspace.';
+
+  @override
+  String get quizHighlightHighRefreshMonitor =>
+      'High-refresh-rate monitor included for smooth motion and responsive gameplay.';
+
+  @override
+  String get quizHighlightRgbAesthetics =>
+      'Lighting-ready components selected for a modern, customizable look.';
+
+  @override
+  String get adminQuizKeyNotice =>
+      'Note: Core quiz questions and answers use fixed database keys linked to build generation logic and app translations. Avoid renaming core keys unless backend and localization files are updated together.';
+
+  @override
+  String adminQuizKeyLabel(Object key) {
+    return 'Key: $key';
+  }
+
+  @override
+  String get quizHighlightLowestCostOption =>
+      'Most affordable choice in your budget, leaving extra money for accessories or savings.';
+
+  @override
+  String get quizHighlightStrongestGraphics =>
+      'Features the strongest graphics card among your 3 options for higher visual quality.';
+
+  @override
+  String get quizHighlightStrongestProcessor =>
+      'Features the strongest processor among your 3 options for demanding tasks.';
+
+  @override
+  String get quizHighlightBestDisplayOption =>
+      'Includes the sharpest or smoothest monitor out of the 3 suggested builds.';
+
+  @override
+  String get quizHighlightNvmeStorage =>
+      'Ultra-fast NVMe storage for near-instant system startup and file loading.';
+
+  @override
+  String get quizHighlightLargeStorage =>
+      'Generous storage space (2 TB+) for large games, videos, and project files.';
+
+  @override
+  String get quizHighlightDdr5Platform =>
+      'Modern DDR5 platform built for faster memory speeds and easier future upgrades.';
+
+  @override
+  String get quizHighlightWifiReady =>
+      'Motherboard includes built-in Wi-Fi so you can connect wirelessly right away.';
+
+  @override
+  String get quizHighlightUpgradeHeadroom =>
+      'Extra memory slots and power headroom make future upgrades simple.';
+
+  @override
+  String get quizHighlightLiquidCooling =>
+      'Liquid CPU cooler included to keep temperatures steady during long, heavy sessions.';
+
+  @override
+  String get quizHighlightHighEfficiencyPsu =>
+      'High-efficiency power supply selected for lower heat and electricity waste.';
+
+  @override
+  String get quizHighlightWideIpsOledDisplay =>
+      'Large 27\"+ IPS or OLED monitor for accurate colors and comfortable viewing.';
 }

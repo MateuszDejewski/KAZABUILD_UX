@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/api_constants.dart';
 import 'package:frontend/models/auth_provider.dart';
 import 'package:frontend/models/explore_build_model.dart' as build_model;
+import 'package:frontend/utils/quiz_localization_helper.dart';
 
 @immutable
 class QuizAnswerOption {
@@ -124,6 +125,21 @@ class QuizNotifier extends StateNotifier<QuizAnswers> {
     state = state.copyWith(selections: updated);
   }
 
+  /// Replaces all selections belonging to [questionPrefix] with [selection].
+  /// Used for single-select questions such as workload and budget.
+  void replaceQuestionSelection(
+    String questionPrefix,
+    QuizAnswerSelection selection,
+  ) {
+    final updated = Map<String, QuizAnswerSelection>.from(state.selections)
+      ..removeWhere(
+        (key, _) =>
+            key == questionPrefix || key.startsWith('${questionPrefix}_'),
+      );
+    updated[selection.questionId] = selection;
+    state = state.copyWith(selections: updated);
+  }
+
   void setSelections(Iterable<QuizAnswerSelection> selections) {
     final mapped = {
       for (final selection in selections) selection.questionId: selection,
@@ -221,7 +237,20 @@ class QuizService {
                     option.copyWith(followUpQuestionId: followUpMap[option.id]),
               )
               .toList()
-            ..sort((a, b) => a.text.compareTo(b.text));
+            ..sort((a, b) {
+              final indexCompare =
+                  QuizLocalizationHelper.answerSortIndex(
+                    question.text,
+                    a.text,
+                  ).compareTo(
+                    QuizLocalizationHelper.answerSortIndex(
+                      question.text,
+                      b.text,
+                    ),
+                  );
+              if (indexCompare != 0) return indexCompare;
+              return a.text.compareTo(b.text);
+            });
       output.add(question.copyWith(options: options));
     }
 
@@ -230,6 +259,11 @@ class QuizService {
       final bHasParent = b.parentAnswerId != null;
       if (aHasParent && !bHasParent) return 1;
       if (!aHasParent && bHasParent) return -1;
+
+      final indexCompare = QuizLocalizationHelper.questionSortIndex(
+        a.text,
+      ).compareTo(QuizLocalizationHelper.questionSortIndex(b.text));
+      if (indexCompare != 0) return indexCompare;
       return a.text.compareTo(b.text);
     });
 
@@ -374,10 +408,13 @@ class QuizService {
 
     if (builds.isEmpty) return builds;
 
+    // Only keep the latest batch of 3 generated builds
+    final latestBuilds = builds.take(3).toList();
+
     final imageResponse = await _dio.post(
       '$apiBaseUrl/Images/get',
       data: {
-        'BuildId': builds.map((b) => b.id).toList(),
+        'BuildId': latestBuilds.map((b) => b.id).toList(),
         'LocationType': ['BUILD'],
         'Paging': false,
       },
@@ -393,7 +430,7 @@ class QuizService {
       imageByBuildId[targetId] = '$apiBaseUrl/Images/download/$imageId';
     }
 
-    return builds
+    final mappedBuilds = latestBuilds
         .map(
           (build) => build_model.Build(
             id: build.id,
@@ -413,6 +450,22 @@ class QuizService {
           ),
         )
         .toList();
+
+    // Sort left-to-right: Budget -> Balanced -> Performance
+    mappedBuilds.sort((a, b) {
+      final summaryA = GeneratedBuildSummary.tryParse(a.description);
+      final summaryB = GeneratedBuildSummary.tryParse(b.description);
+      final tierCompare = QuizLocalizationHelper.tierSortIndex(
+        summaryA?.tier,
+      ).compareTo(QuizLocalizationHelper.tierSortIndex(summaryB?.tier));
+      if (tierCompare != 0) return tierCompare;
+
+      final timeA = a.databaseEntryAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+      final timeB = b.databaseEntryAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+      return timeA.compareTo(timeB);
+    });
+
+    return mappedBuilds;
   }
 
   static String? _asString(dynamic value) {

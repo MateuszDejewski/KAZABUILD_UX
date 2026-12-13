@@ -53,6 +53,7 @@ services:
       - MSSQL_MEMORY_LIMIT_MB=2048
     volumes:
       - railway_mssql_data:/var/opt/mssql
+      - C:/kazabuild_import:/import:ro
     networks:
       - backend_network
 

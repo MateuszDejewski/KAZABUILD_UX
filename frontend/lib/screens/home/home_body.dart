@@ -62,8 +62,6 @@ class _HomeBodyState extends State<HomeBody> {
               builder: (context, constraints) {
                 final isWide = constraints.maxWidth > 1080;
                 final heroText = _HeroTextBlock(
-                  quizLabel: AppLocalizations.of(context)!.takeQuiz,
-                  buildLabel: AppLocalizations.of(context)!.startBuild,
                   onQuizTap: () => context.go('/quiz'),
                   onBuildTap: () => context.go('/build-now'),
                 );
@@ -101,88 +99,208 @@ class _HomeBodyState extends State<HomeBody> {
   }
 }
 
-/// A private, reusable button widget styled specifically for the homepage's
-/// main call-to-action buttons.
-class _CustomStartButton extends StatelessWidget {
-  /// The text to display on the button.
-  final String label;
-  final VoidCallback onPressed;
-  final Gradient? gradient;
-  final Color? backgroundColor;
-  final Color? borderColor;
-  const _CustomStartButton({
-    required this.label,
-    required this.onPressed,
-    this.gradient,
-    this.backgroundColor,
-    this.borderColor,
+/// A private, reusable action card widget for the homepage's primary entry
+/// points (the guided PC build quiz and the manual PC builder).
+class _HeroActionCard extends StatefulWidget {
+  final IconData icon;
+  final String badge;
+  final String title;
+  final String description;
+  final String actionLabel;
+  final VoidCallback onTap;
+  final bool isPrimary;
+
+  const _HeroActionCard({
+    required this.icon,
+    required this.badge,
+    required this.title,
+    required this.description,
+    required this.actionLabel,
+    required this.onTap,
+    this.isPrimary = false,
   });
 
   @override
+  State<_HeroActionCard> createState() => _HeroActionCardState();
+}
+
+class _HeroActionCardState extends State<_HeroActionCard> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    final hasGradient = gradient != null;
-    final borderRadius = BorderRadius.circular(999);
+    final borderRadius = BorderRadius.circular(18);
+    final accentColor = widget.isPrimary
+        ? const Color(0xFF885CFF)
+        : const Color(0xFF70FFBF);
 
-    Widget button = ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: hasGradient
-            ? Colors.transparent
-            : (backgroundColor ?? Colors.grey.shade800),
-        foregroundColor: Colors.white,
-        shadowColor: hasGradient
-            ? Colors.transparent
-            : Colors.black.withValues(alpha: 0.35),
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-          fontFamily: 'Quantico',
-        ),
-        shape: RoundedRectangleBorder(borderRadius: borderRadius),
-      ),
-      child: Text(label),
-    );
+    final borderColor = widget.isPrimary
+        ? (_isHovered
+              ? const Color(0xFFA98AFF)
+              : const Color(0xFF885CFF).withValues(alpha: 0.75))
+        : (_isHovered
+              ? Colors.white.withValues(alpha: 0.35)
+              : Colors.white.withValues(alpha: 0.14));
 
-    if (hasGradient || borderColor != null) {
-      button = DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: gradient,
-          color: hasGradient ? null : backgroundColor,
-          borderRadius: borderRadius,
-          border: borderColor != null
-              ? Border.all(color: borderColor!, width: 1.2)
-              : null,
-          boxShadow: hasGradient
-              ? [
-                  BoxShadow(
-                    color: const Color(0xFF7F4CFF).withValues(alpha: 0.45),
-                    blurRadius: 25,
-                    offset: const Offset(0, 18),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            gradient: widget.isPrimary
+                ? LinearGradient(
+                    colors: [
+                      const Color(
+                        0xFF712BFF,
+                      ).withValues(alpha: _isHovered ? 0.34 : 0.24),
+                      const Color(
+                        0xFF4A7DFF,
+                      ).withValues(alpha: _isHovered ? 0.24 : 0.14),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  )
+                : null,
+            color: widget.isPrimary
+                ? null
+                : (_isHovered
+                      ? const Color(0xFF211A33)
+                      : const Color(0xFF191326)),
+            borderRadius: borderRadius,
+            border: Border.all(
+              color: borderColor,
+              width: widget.isPrimary ? 1.6 : 1.2,
+            ),
+            boxShadow: widget.isPrimary
+                ? [
+                    BoxShadow(
+                      color: const Color(
+                        0xFF7F4CFF,
+                      ).withValues(alpha: _isHovered ? 0.35 : 0.2),
+                      blurRadius: _isHovered ? 28 : 20,
+                      offset: const Offset(0, 12),
+                    ),
+                  ]
+                : [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.25),
+                      blurRadius: 16,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: accentColor.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(widget.icon, color: accentColor, size: 22),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accentColor.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: accentColor.withValues(alpha: 0.35),
+                            ),
+                          ),
+                          child: Text(
+                            widget.badge,
+                            style: TextStyle(
+                              color: accentColor,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              fontFamily: 'Quantico',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ]
-              : null,
+                  const SizedBox(height: 16),
+                  Text(
+                    widget.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Quantico',
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.description,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.78),
+                      fontSize: 14,
+                      height: 1.45,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.actionLabel,
+                    style: TextStyle(
+                      color: widget.isPrimary
+                          ? Colors.white
+                          : const Color(0xFF70FFBF),
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Quantico',
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 18,
+                    color: widget.isPrimary
+                        ? Colors.white
+                        : const Color(0xFF70FFBF),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-        child: ClipRRect(borderRadius: borderRadius, child: button),
-      );
-    }
-
-    return button;
+      ),
+    );
   }
 }
 
 class _HeroTextBlock extends StatelessWidget {
-  final String quizLabel;
-  final String buildLabel;
   final VoidCallback onQuizTap;
   final VoidCallback onBuildTap;
 
-  const _HeroTextBlock({
-    required this.quizLabel,
-    required this.buildLabel,
-    required this.onQuizTap,
-    required this.onBuildTap,
-  });
+  const _HeroTextBlock({required this.onQuizTap, required this.onBuildTap});
 
   Widget _buildFeatureDescription(
     BuildContext context,
@@ -277,30 +395,45 @@ class _HeroTextBlock extends StatelessWidget {
         const SizedBox(height: 24),
         _buildFeatureDescription(context, l10n, bodyStyle),
         const SizedBox(height: 32),
-        Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            _CustomStartButton(
-              label: quizLabel,
-              onPressed: onQuizTap,
-              gradient: const LinearGradient(
-                colors: [
-                  Color(0xFF712BFF),
-                  Color(0xFF885CFF),
-                  Color(0xFF4A7DFF),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            _CustomStartButton(
-              label: buildLabel,
-              onPressed: onBuildTap,
-              backgroundColor: const Color(0xFF191326),
-              borderColor: Colors.white10,
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final quizCard = _HeroActionCard(
+              icon: Icons.auto_awesome_outlined,
+              badge: l10n.homeQuizCardBadge,
+              title: l10n.homeQuizCardTitle,
+              description: l10n.homeQuizCardDescription,
+              actionLabel: l10n.homeQuizCardAction,
+              onTap: onQuizTap,
+              isPrimary: true,
+            );
+            final builderCard = _HeroActionCard(
+              icon: Icons.build_outlined,
+              badge: l10n.homeBuilderCardBadge,
+              title: l10n.homeBuilderCardTitle,
+              description: l10n.homeBuilderCardDescription,
+              actionLabel: l10n.homeBuilderCardAction,
+              onTap: onBuildTap,
+              isPrimary: false,
+            );
+
+            if (constraints.maxWidth >= 560) {
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: quizCard),
+                    const SizedBox(width: 16),
+                    Expanded(child: builderCard),
+                  ],
+                ),
+              );
+            }
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [quizCard, const SizedBox(height: 16), builderCard],
+            );
+          },
         ),
       ],
     );
@@ -412,8 +545,9 @@ class _SeamlessAnimatedGradientTextState
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width =
-            constraints.maxWidth > 2000 ? 2000.0 : constraints.maxWidth;
+        final width = constraints.maxWidth > 2000
+            ? 2000.0
+            : constraints.maxWidth;
         final rect = Rect.fromLTWH(0, 0, width, 100);
 
         return RepaintBoundary(
