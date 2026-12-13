@@ -1854,11 +1854,11 @@ namespace KAZABUILD.API.Controllers.Components
             }
             if (dto.PriceStart != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price >= dto.PriceStart);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) >= dto.PriceStart);
             }
             if (dto.PriceEnd != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price <= dto.PriceEnd);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) <= dto.PriceEnd);
             }
             if (dto.BuildId != null)
             {
@@ -2938,11 +2938,11 @@ namespace KAZABUILD.API.Controllers.Components
             }
             if (dto.PriceStart != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price >= dto.PriceStart);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) >= dto.PriceStart);
             }
             if (dto.PriceEnd != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price <= dto.PriceEnd);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) <= dto.PriceEnd);
             }
             if (dto.BuildId != null)
             {
@@ -3475,11 +3475,11 @@ namespace KAZABUILD.API.Controllers.Components
             }
             if (dto.PriceStart != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price >= dto.PriceStart);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) >= dto.PriceStart);
             }
             if (dto.PriceEnd != null)
             {
-                query = query.Where(c => c.Prices.Any() && c.Prices.OrderBy(p => p.FetchedAt).First().Price <= dto.PriceEnd);
+                query = query.Where(c => c.Prices.Any() && c.Prices.Min(p => p.Price) <= dto.PriceEnd);
             }
             if (dto.BuildId != null)
             {

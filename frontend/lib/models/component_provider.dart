@@ -842,9 +842,13 @@ class ComponentPagingNotifier extends StateNotifier<ComponentPagingState> {
   final int pageLength;
   bool _isDisposed = false;
 
+  /// Incremented for every reset load so a newer request (e.g. after a filter
+  /// change) supersedes an older one still in flight instead of being dropped.
+  int _requestId = 0;
+
   Future<void> ensurePage(int page, {Map<String, dynamic>? filters}) {
     final safePage = page < 1 ? 1 : page;
-    if (state.isLoading && state.currentPage == safePage) {
+    if (state.isLoading && state.currentPage == safePage && filters == null) {
       return Future.value();
     }
     if (state.hasLoadedAtLeastOnce &&
@@ -875,8 +879,11 @@ class ComponentPagingNotifier extends StateNotifier<ComponentPagingState> {
 
   Future<void> _loadPage({required bool reset, int? targetPage, Map<String, dynamic>? filters}) async {
     if (_isDisposed) return;
-    if (state.isLoading) return;
+    // Only "load more" is ignored while loading; a reset (new page / new
+    // filters) always runs and invalidates any request still in flight.
+    if (state.isLoading && !reset) return;
     if (!reset && !state.hasMore) return;
+    final requestId = reset ? ++_requestId : _requestId;
 
     final nextPage = (targetPage ?? (reset ? 1 : state.currentPage + 1)).clamp(
       1,
@@ -914,6 +921,9 @@ class ComponentPagingNotifier extends StateNotifier<ComponentPagingState> {
         filters: filters,
       );
 
+      // A newer request has been started meanwhile - discard this result.
+      if (_isDisposed || requestId != _requestId) return;
+
       final updatedItems = reset
           ? pageResult.items
           : [...previousItems, ...pageResult.items];
@@ -930,6 +940,7 @@ class ComponentPagingNotifier extends StateNotifier<ComponentPagingState> {
         totalCount: newTotalCount ?? state.totalCount,
       );
     } catch (e) {
+      if (_isDisposed || requestId != _requestId) return;
       final message = e is DioException
           ? (e.message ?? 'Failed to load components')
           : e.toString();
