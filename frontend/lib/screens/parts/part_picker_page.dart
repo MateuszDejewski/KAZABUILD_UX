@@ -17,6 +17,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/models/compatibility_map.dart';
 import 'package:go_router/go_router.dart';
@@ -92,6 +93,11 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
   // Unused fields removed to clean up warnings
   // The state is now fully managed by the activeFiltersProvider and DynamicFilterPanel
   bool _enableCompatibilityFilter = false;
+
+  /// Width of the resizable filter panel (desktop); the user can drag its right edge.
+  static const double _minPanelWidth = 260;
+  double _panelWidth = 280;
+  bool _resizingPanel = false;
 
   // Track if we've shown the component details dialog for the current componentId
   String? _shownComponentId;
@@ -565,7 +571,10 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
       componentPagingProvider(widget.componentType).notifier,
     );
 
-    final isLargeScreen = MediaQuery.of(context).size.width >= 1300;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isLargeScreen = screenWidth >= 1300;
+    // The filter panel may take at most 1/3 of the screen.
+    final maxPanelWidth = screenWidth / 3;
 
     return Scaffold(
       key: _scaffoldKey,
@@ -614,7 +623,7 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                 children: [
                   if (isLargeScreen)
                     SizedBox(
-                      width: 280,
+                      width: _panelWidth.clamp(_minPanelWidth, maxPanelWidth).toDouble(),
                       child: Builder(
                         builder: (context) {
                           final products = pagingState.items;
@@ -691,7 +700,39 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                         },
                       ),
                     ),
-                  if (isLargeScreen) const SizedBox(width: 32),
+                  if (isLargeScreen)
+                    MouseRegion(
+                      cursor: SystemMouseCursors.resizeColumn,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onHorizontalDragStart: (_) =>
+                            setState(() => _resizingPanel = true),
+                        onHorizontalDragUpdate: (details) {
+                          setState(() {
+                            _panelWidth = (_panelWidth + details.delta.dx)
+                                .clamp(_minPanelWidth, maxPanelWidth)
+                                .toDouble();
+                          });
+                        },
+                        onHorizontalDragEnd: (_) =>
+                            setState(() => _resizingPanel = false),
+                        child: SizedBox(
+                          width: 32,
+                          child: Center(
+                            child: Container(
+                              width: 4,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: _resizingPanel
+                                    ? const Color(0xFF00E5FF)
+                                    : Colors.white24,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   Expanded(
                     child: Builder(
                       builder: (context) {
@@ -1567,13 +1608,19 @@ class _ProductListHeader extends StatelessWidget {
         // Generate the header cells from the lists defined above.
         children: [
           ...List.generate(headers.length, (index) {
-            return Expanded(
-              flex: flexValues[index],
-              child: Text(
-                headers[index],
-                style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
-              ),
+            final header = Text(
+              headers[index],
+              style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
+              textAlign:
+                  headers[index] == 'Price' ? TextAlign.end : TextAlign.start,
             );
+            if (headers[index] == 'Price') {
+              return SizedBox(width: _priceColumnWidth, child: header);
+            }
+            if (headers[index] == 'Rating') {
+              return SizedBox(width: _ratingColumnWidth, child: header);
+            }
+            return Expanded(flex: flexValues[index], child: header);
           }),
           // Reserve space for the Add/Compare buttons at the end of each row.
           const SizedBox(
@@ -1585,6 +1632,9 @@ class _ProductListHeader extends StatelessWidget {
   }
 }
 
+/// Fixed widths so rating (stars) and price are always fully readable.
+const double _ratingColumnWidth = 110;
+const double _priceColumnWidth = 110;
 const double _actionAddWidth = 96;
 const double _actionCompareWidth = 128;
 const double _actionGap = 8;
@@ -1846,8 +1896,8 @@ abstract class _ProductRow extends ConsumerWidget {
     final priceText = displayPrice != null
         ? 'zł${displayPrice.toStringAsFixed(2)}'
         : 'N/A -';
-    return Expanded(
-      flex: flex,
+    return SizedBox(
+      width: _priceColumnWidth,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
@@ -1897,7 +1947,10 @@ class _CpuProductRow extends _ProductRow {
       buildTextCell(p.microarchitecture, flex: 2),
       buildTextCell('${p.thermalDesignPower.toInt()}W', flex: 1),
       buildTextCell(p.graphics, flex: 2),
-      Expanded(flex: 2, child: _RatingStars(rating: p.averageRating ?? 0)),
+      SizedBox(
+        width: _ratingColumnWidth,
+        child: _RatingStars(rating: p.averageRating ?? 0),
+      ),
       buildPriceCell(context, ref, flex: 2, priceOverride: priceOverride),
     ];
   }
