@@ -30,6 +30,32 @@ class _GuidesPageState extends ConsumerState<GuidesPage> {
   /// A key to manage the Scaffold, particularly for opening the drawer on mobile.
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   String? _selectedCategory;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  /// Returns true when every word of the query appears in the guide's title,
+  /// author, category, summary text or any of its content sections.
+  bool _matchesSearch(Guide guide) {
+    final words = _searchQuery
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty);
+    if (words.isEmpty) return true;
+    final haystack = [
+      guide.title,
+      guide.author,
+      guide.category,
+      guide.text,
+      ...guide.content.expand((section) => section.values),
+    ].join(' ').toLowerCase();
+    return words.every(haystack.contains);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,9 +89,10 @@ class _GuidesPageState extends ConsumerState<GuidesPage> {
   ) {
     final allText = AppLocalizations.of(context)!.all;
     final selectedCat = _selectedCategory ?? allText;
-    final guides = selectedCat == allText
-        ? allGuides
-        : allGuides.where((g) => g.category == selectedCat).toList();
+    final guides = allGuides
+        .where((g) => selectedCat == allText || g.category == selectedCat)
+        .where(_matchesSearch)
+        .toList();
     final categorySet =
         allGuides
             .map((g) => g.category)
@@ -225,6 +252,33 @@ class _GuidesPageState extends ConsumerState<GuidesPage> {
                 ],
               ),
               const SizedBox(height: 32),
+              // Search field
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: (value) => setState(() => _searchQuery = value),
+                  decoration: InputDecoration(
+                    hintText: 'Search guides...',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _searchQuery.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _searchQuery = '');
+                            },
+                          ),
+                    filled: true,
+                    fillColor: theme.colorScheme.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
               // Category filter chips
               Builder(
                 builder: (context) {
