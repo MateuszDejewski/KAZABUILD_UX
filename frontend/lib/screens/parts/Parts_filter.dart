@@ -85,6 +85,7 @@ class _DynamicTextFilter extends StatelessWidget {
   final ValueChanged<String?> onChanged;
 
   const _DynamicTextFilter({
+    super.key,
     required this.filter,
     required this.value,
     required this.onChanged,
@@ -101,7 +102,8 @@ class _DynamicTextFilter extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 8),
-        TextField(
+        TextFormField(
+          initialValue: value,
           decoration: InputDecoration(
             hintText: 'Enter ${filter.label}...',
             hintStyle: TextStyle(color: Colors.grey.shade600),
@@ -118,7 +120,6 @@ class _DynamicTextFilter extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           ),
-          controller: TextEditingController(text: value),
           onChanged: (val) => onChanged(val.isEmpty ? null : val),
         ),
       ],
@@ -132,6 +133,7 @@ class _DynamicSelectFilter extends StatefulWidget {
   final ValueChanged<dynamic> onChanged;
 
   const _DynamicSelectFilter({
+    super.key,
     required this.filter,
     required this.value,
     required this.onChanged,
@@ -280,6 +282,7 @@ class _DynamicRangeFilter extends StatefulWidget {
   final ValueChanged<RangeValues?> onChanged;
 
   const _DynamicRangeFilter({
+    super.key,
     required this.filter,
     required this.value,
     required this.onChanged,
@@ -467,6 +470,7 @@ class _DynamicBooleanFilter extends StatelessWidget {
   final BuildContext context;
 
   const _DynamicBooleanFilter({
+    super.key,
     required this.filter,
     required this.value,
     required this.onChanged,
@@ -528,6 +532,287 @@ class _BooleanChip extends StatelessWidget {
       selected: isSelected,
       onSelected: (_) => onSelected(),
       // Style customization to match app theme if needed
+    );
+  }
+}
+
+
+/// Number of active (user-set) filters, ignoring internal marker keys.
+int countActiveFilters(Map<String, dynamic> filters) =>
+    filters.keys.where((k) => k != 'Compatibility').length;
+
+/// A store-style "Filters" popup: all filters in one place, edited as a draft
+/// and applied together with "Show results".
+class FiltersDialog extends ConsumerStatefulWidget {
+  final ComponentType componentType;
+  final bool compatibilityEnabled;
+
+  const FiltersDialog({
+    super.key,
+    required this.componentType,
+    required this.compatibilityEnabled,
+  });
+
+  @override
+  ConsumerState<FiltersDialog> createState() => _FiltersDialogState();
+}
+
+/// What the dialog returns when the user applies the filters.
+class FiltersDialogResult {
+  final Map<String, dynamic> filters;
+  final bool compatibility;
+  const FiltersDialogResult(this.filters, this.compatibility);
+}
+
+class _FiltersDialogState extends ConsumerState<FiltersDialog> {
+  late Map<String, dynamic> _draft;
+  late bool _compatibility;
+  int _resetGeneration = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _draft = Map<String, dynamic>.from(
+      ref.read(activeFiltersProvider(widget.componentType)),
+    )..remove('Compatibility');
+    _compatibility = widget.compatibilityEnabled;
+  }
+
+  void _setValue(String key, dynamic value) {
+    setState(() {
+      if (value == null ||
+          (value is String && value.isEmpty) ||
+          (value is List && value.isEmpty)) {
+        _draft.remove(key);
+      } else {
+        _draft[key] = value;
+      }
+    });
+  }
+
+  void _clearAll() {
+    setState(() {
+      _draft.clear();
+      _compatibility = false;
+      _resetGeneration++; // rebuild inputs so typed text is reset too
+    });
+  }
+
+  Widget _buildInput(FilterDefinition filter) {
+    final key = ValueKey('${filter.key}-$_resetGeneration');
+    final value = _draft[filter.key];
+    void onChanged(dynamic v) => _setValue(filter.key, v);
+    switch (filter.type) {
+      case FilterInputType.text:
+        return _DynamicTextFilter(
+          key: key,
+          filter: filter,
+          value: value as String?,
+          onChanged: onChanged,
+        );
+      case FilterInputType.select:
+        return _DynamicSelectFilter(
+          key: key,
+          filter: filter,
+          value: value,
+          onChanged: onChanged,
+        );
+      case FilterInputType.range:
+        return _DynamicRangeFilter(
+          key: key,
+          filter: filter,
+          value: value as RangeValues?,
+          onChanged: onChanged,
+        );
+      case FilterInputType.boolean:
+        return _DynamicBooleanFilter(
+          key: key,
+          filter: filter,
+          value: value as bool?,
+          onChanged: onChanged,
+          context: context,
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final filtersAsync =
+        ref.watch(availableFiltersProvider(widget.componentType));
+    final theme = Theme.of(context);
+    final activeCount = _draft.length + (_compatibility ? 1 : 0);
+    final size = MediaQuery.of(context).size;
+    final twoColumns = size.width >= 760;
+
+    return Dialog(
+      backgroundColor: const Color(0xFF13131F),
+      insetPadding: const EdgeInsets.all(16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Colors.white.withOpacity(0.08)),
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 920,
+          maxHeight: size.height * 0.88,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Header
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 12, 16),
+              child: Row(
+                children: [
+                  const Icon(Icons.tune, size: 22),
+                  const SizedBox(width: 12),
+                  Text(
+                    AppLocalizations.of(context)!.filters,
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  if (activeCount > 0) ...[
+                    const SizedBox(width: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        '$activeCount active',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+
+            // Body
+            Flexible(
+              child: filtersAsync.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(48),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (e, s) => Padding(
+                  padding: const EdgeInsets.all(48),
+                  child: Center(
+                    child: Text(
+                      'Error loading filters',
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                  ),
+                ),
+                data: (filters) {
+                  final cardWidth = twoColumns
+                      ? (math.min(size.width - 32, 920) - 48 - 16) / 2
+                      : double.infinity;
+                  Widget card(Widget child) => Container(
+                        width: cardWidth,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.03),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                              color: Colors.white.withOpacity(0.06)),
+                        ),
+                        child: child,
+                      );
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      children: [
+                        card(
+                          CheckboxListTile(
+                            value: _compatibility,
+                            onChanged: (v) =>
+                                setState(() => _compatibility = v ?? false),
+                            title: Text(
+                              AppLocalizations.of(context)!
+                                  .compatibilityFilter,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: const Text(
+                              'Only parts compatible with your current build',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                            contentPadding: EdgeInsets.zero,
+                            controlAffinity: ListTileControlAffinity.leading,
+                            activeColor: AppColorsDark.textPurple,
+                          ),
+                        ),
+                        ...filters.map((f) => card(_buildInput(f))),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            // Footer
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  TextButton.icon(
+                    onPressed: activeCount == 0 ? null : _clearAll,
+                    icon: const Icon(Icons.filter_alt_off, size: 18),
+                    label: const Text('Clear all'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: theme.colorScheme.error,
+                    ),
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('Cancel'),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).pop(
+                      FiltersDialogResult(
+                        Map<String, dynamic>.from(_draft),
+                        _compatibility,
+                      ),
+                    ),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF00E676),
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text(
+                      'Show results',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

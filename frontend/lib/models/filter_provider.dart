@@ -45,6 +45,16 @@ class ActiveFiltersNotifier extends StateNotifier<Map<String, dynamic>> {
     }
   }
 
+  /// Replaces all filters at once (single state change = single reload).
+  void replaceAll(Map<String, dynamic> filters) {
+    final cleaned = Map<String, dynamic>.from(filters)
+      ..removeWhere((_, v) =>
+          v == null ||
+          (v is String && v.isEmpty) ||
+          (v is List && v.isEmpty));
+    state = cleaned;
+  }
+
   void clearAll() {
     state = {};
   }

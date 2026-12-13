@@ -15,6 +15,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -94,10 +95,6 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
   // The state is now fully managed by the activeFiltersProvider and DynamicFilterPanel
   bool _enableCompatibilityFilter = false;
 
-  /// Width of the resizable filter panel (desktop); the user can drag its right edge.
-  static const double _minPanelWidth = 260;
-  double _panelWidth = 280;
-  bool _resizingPanel = false;
 
   // Track if we've shown the component details dialog for the current componentId
   String? _shownComponentId;
@@ -542,6 +539,37 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
     GoRouter.of(context).go(location);
   }
 
+  /// Opens the store-style filters popup and applies the result at once.
+  Future<void> _openFiltersDialog() async {
+    final result = await showDialog<FiltersDialogResult>(
+      context: context,
+      builder: (_) => FiltersDialog(
+        componentType: widget.componentType,
+        compatibilityEnabled: _enableCompatibilityFilter,
+      ),
+    );
+    if (result == null || !mounted) return;
+    final compatChanged = result.compatibility != _enableCompatibilityFilter;
+    if (compatChanged) {
+      setState(() {
+        _enableCompatibilityFilter = result.compatibility;
+        _currentPage = 1;
+      });
+    }
+    // Filter changes trigger a reload through the provider listener.
+    final notifier =
+        ref.read(activeFiltersProvider(widget.componentType).notifier);
+    final before = ref.read(activeFiltersProvider(widget.componentType));
+    notifier.replaceAll(result.filters);
+    final filtersChanged =
+        ref.read(activeFiltersProvider(widget.componentType)).toString() !=
+            before.toString();
+    if (compatChanged && !filtersChanged) {
+      _loadCurrentPage(force: true, targetPage: 1);
+      _updateUrl(1);
+    }
+  }
+
   /// Shows a dialog with all specifications for the component
   void _showSpecsDialog(BuildContext context, BaseComponent component) {
     showDialog(
@@ -551,6 +579,57 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
   }
 
   /// Fetches compatible component IDs for given component IDs
+  /// Opens the details dialog for the component referenced by `componentId`
+  /// in the URL, once the list has loaded.
+  void _maybeShowComponentFromUrl(ComponentPagingState pagingState) {
+    if (widget.componentId != null &&
+        widget.componentId != _shownComponentId &&
+        !pagingState.isInitialLoading &&
+        !pagingState.isLoading) {
+      final componentIdToShow = widget.componentId!;
+      _shownComponentId = componentIdToShow;
+
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) async {
+        if (!mounted ||
+            componentIdToShow != widget.componentId) {
+          return;
+        }
+
+        BaseComponent? componentToShow;
+        try {
+          componentToShow = pagingState.items.firstWhere(
+            (p) => p.id == componentIdToShow,
+          );
+        } catch (e) {
+          try {
+            final componentService =
+                ref.read(componentServiceProvider);
+            componentToShow =
+                await componentService.getComponentById(
+              componentIdToShow,
+            );
+          } catch (fetchError) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Component not found'),
+                  backgroundColor: Colors.red,
+                ),
+              );
+            }
+            _shownComponentId = null;
+            return;
+          }
+        }
+
+        if (mounted) {
+          _showSpecsDialog(context, componentToShow);
+        }
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // Listen to filter changes and reload the page
@@ -571,43 +650,15 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
       componentPagingProvider(widget.componentType).notifier,
     );
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isLargeScreen = screenWidth >= 1300;
-    // The filter panel may take at most 1/3 of the screen.
-    final maxPanelWidth = screenWidth / 3;
+    final isLargeScreen = MediaQuery.of(context).size.width >= 1300;
+    _maybeShowComponentFromUrl(pagingState);
+    final activeFilterCount =
+        countActiveFilters(ref.watch(activeFiltersProvider(widget.componentType))) +
+            (_enableCompatibilityFilter ? 1 : 0);
 
     return Scaffold(
       key: _scaffoldKey,
       drawer: CustomDrawer(showProfileArea: true),
-      endDrawer: !isLargeScreen
-          ? Drawer(
-              width: 300,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              child: SafeArea(
-                child: Builder(
-                  builder: (context) {
-                    final products = pagingState.items;
-                    final List<PcComponent> currentBuild =
-                        widget.currentBuild ?? ref.watch(buildProvider);
-                    return _LeftPanel(
-                      enableCompatibilityFilter: _enableCompatibilityFilter,
-                      onCompatibilityFilterChanged: (val) {
-                        setState(() {
-                          _enableCompatibilityFilter = val;
-                          _currentPage = 1;
-                        });
-                        _loadCurrentPage(force: true, targetPage: 1);
-                        _updateUrl(1);
-                      },
-                      currentBuild: currentBuild,
-                      allProducts: products,
-                      componentType: widget.componentType,
-                    );
-                  },
-                ),
-              ),
-            )
-          : null,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
@@ -621,118 +672,6 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (isLargeScreen)
-                    SizedBox(
-                      width: _panelWidth.clamp(_minPanelWidth, maxPanelWidth).toDouble(),
-                      child: Builder(
-                        builder: (context) {
-                          final products = pagingState.items;
-                          if (pagingState.errorMessage != null &&
-                              products.isEmpty) {
-                            return const SizedBox.shrink();
-                          }
-
-                          if (widget.componentId != null &&
-                              widget.componentId != _shownComponentId &&
-                              !pagingState.isInitialLoading &&
-                              !pagingState.isLoading) {
-                            final componentIdToShow = widget.componentId!;
-                            _shownComponentId = componentIdToShow;
-
-                            WidgetsBinding.instance
-                                .addPostFrameCallback((_) async {
-                              if (!mounted ||
-                                  componentIdToShow != widget.componentId) {
-                                return;
-                              }
-
-                              BaseComponent? componentToShow;
-                              try {
-                                componentToShow = products.firstWhere(
-                                  (p) => p.id == componentIdToShow,
-                                );
-                              } catch (e) {
-                                try {
-                                  final componentService =
-                                      ref.read(componentServiceProvider);
-                                  componentToShow =
-                                      await componentService.getComponentById(
-                                    componentIdToShow,
-                                  );
-                                } catch (fetchError) {
-                                  if (mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text('Component not found'),
-                                        backgroundColor: Colors.red,
-                                      ),
-                                    );
-                                  }
-                                  _shownComponentId = null;
-                                  return;
-                                }
-                              }
-
-                              if (mounted) {
-                                _showSpecsDialog(context, componentToShow);
-                              }
-                            });
-                          }
-
-                          final List<PcComponent> currentBuild =
-                              widget.currentBuild ?? ref.watch(buildProvider);
-
-                          return _LeftPanel(
-                            enableCompatibilityFilter:
-                                _enableCompatibilityFilter,
-                            onCompatibilityFilterChanged: (val) {
-                              setState(() {
-                                _enableCompatibilityFilter = val;
-                                _currentPage = 1;
-                              });
-                              _loadCurrentPage(force: true, targetPage: 1);
-                              _updateUrl(1);
-                            },
-                            currentBuild: currentBuild,
-                            allProducts: products,
-                            componentType: widget.componentType,
-                          );
-                        },
-                      ),
-                    ),
-                  if (isLargeScreen)
-                    MouseRegion(
-                      cursor: SystemMouseCursors.resizeColumn,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onHorizontalDragStart: (_) =>
-                            setState(() => _resizingPanel = true),
-                        onHorizontalDragUpdate: (details) {
-                          setState(() {
-                            _panelWidth = (_panelWidth + details.delta.dx)
-                                .clamp(_minPanelWidth, maxPanelWidth)
-                                .toDouble();
-                          });
-                        },
-                        onHorizontalDragEnd: (_) =>
-                            setState(() => _resizingPanel = false),
-                        child: SizedBox(
-                          width: 32,
-                          child: Center(
-                            child: Container(
-                              width: 4,
-                              height: 56,
-                              decoration: BoxDecoration(
-                                color: _resizingPanel
-                                    ? const Color(0xFF00E5FF)
-                                    : Colors.white24,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
                   Expanded(
                     child: Builder(
                       builder: (context) {
@@ -795,11 +734,8 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
                             scrollController: _scrollController,
                             showCompare: isLargeScreen,
                             priceMap: priceMap,
-                            onOpenFilters: !isLargeScreen
-                                ? () {
-                                    _scaffoldKey.currentState?.openEndDrawer();
-                                  }
-                                : null,
+                            onOpenFilters: _openFiltersDialog,
+                            activeFilterCount: activeFilterCount,
                           );
                         }
 
@@ -813,159 +749,6 @@ class _PartPickerPageState extends ConsumerState<PartPickerPage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// The left-side panel of the Part Picker page, containing the build summary and all filters.
-class _LeftPanel extends ConsumerWidget {
-  // --- Properties for passing data and callbacks ---
-  final List<PcComponent> currentBuild;
-  final List<BaseComponent> allProducts;
-  final ComponentType componentType;
-
-  // Compatibility filter
-  final bool enableCompatibilityFilter;
-  final Function(bool) onCompatibilityFilterChanged;
-
-  const _LeftPanel({
-    required this.enableCompatibilityFilter,
-    required this.onCompatibilityFilterChanged,
-    required this.currentBuild,
-    required this.allProducts,
-    required this.componentType,
-  });
-
-  /// A computed property that calculates the number of parts currently selected in the build.
-  int get _selectedPartCount =>
-      currentBuild.where((c) => c.selectedProduct != null).length;
-
-  /// A computed property that calculates the total price of the current build.
-  double get _totalPrice => currentBuild.fold(
-        0.0,
-        (sum, item) => sum + (item.selectedProduct?.lowestPrice ?? 0.0),
-      );
-
-  /// A computed property that calculates the estimated wattage of the current build based on CPU and GPU TDP.
-  // TODO: Make this calculation more comprehensive by including other components.
-  int get _estimatedWattage => currentBuild.fold(0, (sum, item) {
-        final p = item.selectedProduct;
-        if (p is CPUComponent) return sum + p.thermalDesignPower.toInt();
-        if (p is GPUComponent) return sum + p.thermalDesignPower.toInt();
-        return sum;
-      });
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        /// A checkbox to toggle the compatibility filter.
-        CheckboxListTile(
-          title: Text(
-            AppLocalizations.of(context)!.compatibilityFilter,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          value: enableCompatibilityFilter,
-          onChanged: (val) {
-            onCompatibilityFilterChanged(val ?? false);
-          },
-          controlAffinity: ListTileControlAffinity.leading,
-          contentPadding: EdgeInsets.zero,
-          activeColor: AppColorsDark.textPurple,
-        ),
-        const SizedBox(height: 16),
-
-        /// Displays a summary of the user's current build.
-        _BuildSummary(
-          partCount: _selectedPartCount,
-          totalPrice: _totalPrice,
-          estimatedWattage: _estimatedWattage,
-        ),
-        const SizedBox(height: 24),
-
-        /// The main filter panel, which is scrollable and contains all filter widgets.
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: const Color(0xFF13131F),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
-            ),
-            child: DynamicFilterPanel(componentType: componentType),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-
-/// A widget that displays a summary of the current build (part count, price, wattage).
-class _BuildSummary extends StatelessWidget {
-  final int partCount;
-  final double totalPrice;
-  final int estimatedWattage;
-  const _BuildSummary({
-    required this.partCount,
-    required this.totalPrice,
-    required this.estimatedWattage,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    // A styled container for the summary information.
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF13131F),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
-      ),
-      child: Column(
-        // Each piece of information is displayed in a `_SummaryRow`.
-        children: [
-          _SummaryRow(label: 'Parts:', value: '$partCount/12'),
-          const SizedBox(height: 8),
-          _SummaryRow(
-            label: 'Total Price:',
-            value: 'zł${totalPrice.toStringAsFixed(2)}',
-            valueColor: const Color(0xFF00E5FF),
-          ),
-          const SizedBox(height: 8),
-          _SummaryRow(label: 'Est. Wattage:', value: '${estimatedWattage}W'),
-        ],
-      ),
-    );
-  }
-}
-
-/// A helper widget to display a single row in the build summary.
-class _SummaryRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color? valueColor;
-  const _SummaryRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: TextStyle(color: Colors.grey.shade400)),
-        Text(
-          value,
-          style: TextStyle(
-            color: valueColor ?? Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ],
     );
   }
 }
@@ -991,7 +774,8 @@ class _ProductList extends ConsumerWidget {
   final VoidCallback onClearComparison;
   final ScrollController scrollController;
   final bool showCompare;
-  final VoidCallback? onOpenFilters;
+  final VoidCallback onOpenFilters;
+  final int activeFilterCount;
   final Map<String, double>? priceMap;
 
   const _ProductList({
@@ -1013,7 +797,8 @@ class _ProductList extends ConsumerWidget {
     required this.scrollController,
     this.onComponentSelected,
     this.showCompare = true,
-    this.onOpenFilters,
+    required this.onOpenFilters,
+    required this.activeFilterCount,
     this.priceMap,
   });
 
@@ -1031,11 +816,9 @@ class _ProductList extends ConsumerWidget {
           maxComparisonItems: maxComparisonItems,
           onCompare: onCompare,
           onClearComparison: onClearComparison,
-          onClearFilters: () {
-            ref.read(activeFiltersProvider(componentType).notifier).clearAll();
-          },
           showCompare: showCompare,
           onOpenFilters: onOpenFilters,
+          activeFilterCount: activeFilterCount,
         ),
         _DataSourceWatermark(isMobile: !showCompare),
         const SizedBox(height: 24),
@@ -1363,9 +1146,9 @@ class _TopBar extends StatelessWidget {
   final int maxComparisonItems;
   final VoidCallback onCompare;
   final VoidCallback onClearComparison;
-  final VoidCallback onClearFilters;
   final bool showCompare;
-  final VoidCallback? onOpenFilters;
+  final VoidCallback onOpenFilters;
+  final int activeFilterCount;
   final ComponentType componentType;
 
   const _TopBar({
@@ -1377,10 +1160,49 @@ class _TopBar extends StatelessWidget {
     required this.maxComparisonItems,
     required this.onCompare,
     required this.onClearComparison,
-    required this.onClearFilters,
+    required this.onOpenFilters,
+    required this.activeFilterCount,
     this.showCompare = true,
-    this.onOpenFilters,
   });
+
+  Widget _filtersButton(BuildContext context) {
+    final active = activeFilterCount > 0;
+    const accent = Color(0xFF00E5FF);
+    return OutlinedButton.icon(
+      onPressed: onOpenFilters,
+      icon: const Icon(Icons.tune, size: 20),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(AppLocalizations.of(context)!.filters),
+          if (active) ...[
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '$activeFilterCount',
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: active ? accent : Colors.white,
+        side: BorderSide(color: active ? accent : Colors.white24),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1396,20 +1218,7 @@ class _TopBar extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              FilledButton.icon(
-                onPressed: onOpenFilters,
-                icon: const Icon(Icons.filter_list),
-                label: Text(AppLocalizations.of(context)!.filters),
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF2A2A35),
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-              ),
+              _filtersButton(context),
             ],
           ),
           const SizedBox(height: 16),
@@ -1488,19 +1297,7 @@ class _TopBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 16),
-        ElevatedButton.icon(
-          onPressed: onClearFilters,
-          icon: const Icon(Icons.filter_alt_off, size: 20),
-          label: Text(AppLocalizations.of(context)!.clearFilters),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).colorScheme.error,
-            foregroundColor: Theme.of(context).colorScheme.onError,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
-        ),
+        _filtersButton(context),
       ],
     );
   }
