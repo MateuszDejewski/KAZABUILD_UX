@@ -5144,4 +5144,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get quizHighlightWideIpsOledDisplay =>
       'Duży monitor 27\"+ z matrycą IPS lub OLED zapewniający świetne kolory i wygodę pracy.';
+
+  @override
+  String get help => 'Pomoc';
+
+  @override
+  String get userManual => 'Instrukcja';
 }

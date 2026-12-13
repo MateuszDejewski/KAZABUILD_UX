@@ -1964,5 +1964,9 @@
   "@quizHighlightHighEfficiencyPsu": {},
   "quizHighlightHighEfficiencyPsu": "Zasilacz o wysokiej sprawności ogranicza straty energii i nagrzewanie się sprzętu.",
   "@quizHighlightWideIpsOledDisplay": {},
-  "quizHighlightWideIpsOledDisplay": "Duży monitor 27\"+ z matrycą IPS lub OLED zapewniający świetne kolory i wygodę pracy."
+  "quizHighlightWideIpsOledDisplay": "Duży monitor 27\"+ z matrycą IPS lub OLED zapewniający świetne kolory i wygodę pracy.",
+  "@help": {},
+  "help": "Pomoc",
+  "@userManual": {},
+  "userManual": "Instrukcja"
 }

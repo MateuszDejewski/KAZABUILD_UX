@@ -953,5 +953,9 @@
   "@quizHighlightHighEfficiencyPsu": {},
   "quizHighlightHighEfficiencyPsu": "Daha az ısı ve daha düşük enerji kaybı için yüksek verimli güç kaynağı.",
   "@quizHighlightWideIpsOledDisplay": {},
-  "quizHighlightWideIpsOledDisplay": "Doğru renkler ve rahat izleme deneyimi için geniş 27\"+ IPS veya OLED monitör."
+  "quizHighlightWideIpsOledDisplay": "Doğru renkler ve rahat izleme deneyimi için geniş 27\"+ IPS veya OLED monitör.",
+  "@help": {},
+  "help": "Yardım",
+  "@userManual": {},
+  "userManual": "Kullanım kılavuzu"
 }

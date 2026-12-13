@@ -17,6 +17,7 @@ import 'package:frontend/widgets/authenticated_image.dart';
 import 'package:frontend/l10n/app_localization.dart';
 import 'package:frontend/models/notification_provider.dart';
 import 'package:frontend/l10n/l10n.dart';
+import 'package:frontend/utils/user_manual.dart';
 
 /// A simple data class to represent a PC part in the dropdown menu.
 class PcPart {
@@ -108,6 +109,8 @@ class CustomNavigationBar extends ConsumerWidget {
           /// The right-hand side of the bar with user profile and other actions.
           Row(
             children: [
+              const _UserManualButton(),
+              const SizedBox(width: 8),
               // Notification button (only for logged-in users)
               Consumer(
                 builder: (context, ref, child) {
@@ -544,6 +547,19 @@ class CustomDrawer extends ConsumerWidget {
             onTap: () {
               Navigator.pop(context);
               context.go('/forums');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outlined),
+            title: Text(context.l10n.userManual),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 8,
+            ),
+            minVerticalPadding: 12,
+            onTap: () {
+              openUserManual(context);
+              Navigator.pop(context);
             },
           ),
           Consumer(
@@ -1269,6 +1285,33 @@ class _MessagesButton extends ConsumerWidget {
         ),
       ),
       error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+}
+
+/// An "i in a circle" button that opens the PDF user manual.
+class _UserManualButton extends StatelessWidget {
+  const _UserManualButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: context.l10n.userManual,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => openUserManual(context),
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Icon(
+              Icons.info_outlined,
+              size: 24,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

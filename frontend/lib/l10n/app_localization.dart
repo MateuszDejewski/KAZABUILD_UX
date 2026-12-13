@@ -8950,6 +8950,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Large 27\"+ IPS or OLED monitor for accurate colors and comfortable viewing.'**
   String get quizHighlightWideIpsOledDisplay;
+
+  /// No description provided for @help.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get help;
+
+  /// No description provided for @userManual.
+  ///
+  /// In en, this message translates to:
+  /// **'User manual'**
+  String get userManual;
 }
 
 class _AppLocalizationsDelegate

@@ -5097,4 +5097,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get quizHighlightWideIpsOledDisplay =>
       'Doğru renkler ve rahat izleme deneyimi için geniş 27\"+ IPS veya OLED monitör.';
+
+  @override
+  String get help => 'Yardım';
+
+  @override
+  String get userManual => 'Kullanım kılavuzu';
 }

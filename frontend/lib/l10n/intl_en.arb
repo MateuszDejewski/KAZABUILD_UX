@@ -1964,5 +1964,9 @@
   "@quizHighlightHighEfficiencyPsu": {},
   "quizHighlightHighEfficiencyPsu": "High-efficiency power supply selected for lower heat and electricity waste.",
   "@quizHighlightWideIpsOledDisplay": {},
-  "quizHighlightWideIpsOledDisplay": "Large 27\"+ IPS or OLED monitor for accurate colors and comfortable viewing."
+  "quizHighlightWideIpsOledDisplay": "Large 27\"+ IPS or OLED monitor for accurate colors and comfortable viewing.",
+  "@help": {},
+  "help": "Help",
+  "@userManual": {},
+  "userManual": "User manual"
 }

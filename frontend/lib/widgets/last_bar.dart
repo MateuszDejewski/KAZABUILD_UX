@@ -6,6 +6,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:frontend/l10n/app_localization.dart';
+import 'package:frontend/utils/user_manual.dart';
 import 'package:go_router/go_router.dart';
 
 /// The main footer widget for the application.
@@ -51,6 +52,16 @@ class LastBar extends StatelessWidget {
                             _FooterItem(text: l10n.contactFeedback, route: '/feedback'),
                           ],
                         ),
+                        const SizedBox(height: 40),
+                        _FooterColumn(
+                          title: l10n.help,
+                          items: [
+                            _FooterItem(
+                              text: l10n.userManual,
+                              onTap: openUserManual,
+                            ),
+                          ],
+                        ),
                       ],
                     )
                   : Row(
@@ -74,6 +85,16 @@ class LastBar extends StatelessWidget {
                             _FooterItem(text: l10n.contactFeedback, route: '/feedback'),
                           ],
                         ),
+                        const SizedBox(width: 80),
+                        _FooterColumn(
+                          title: l10n.help,
+                          items: [
+                            _FooterItem(
+                              text: l10n.userManual,
+                              onTap: openUserManual,
+                            ),
+                          ],
+                        ),
                       ],
                     );
             },
@@ -94,9 +115,15 @@ class LastBar extends StatelessWidget {
 /// A data class to hold footer item information
 class _FooterItem {
   final String text;
-  final String route;
-  
-  const _FooterItem({required this.text, required this.route});
+
+  /// The in-app route to open. Ignored when [onTap] is given.
+  final String? route;
+
+  /// A custom action, for items that do not lead to an app page.
+  final void Function(BuildContext context)? onTap;
+
+  const _FooterItem({required this.text, this.route, this.onTap})
+    : assert(route != null || onTap != null);
 }
 
 /// A helper widget that displays a single column of links in the footer.
@@ -131,8 +158,12 @@ class _FooterColumn extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8.0),
             child: InkWell(
               onTap: () {
-                /// Navigate to the correct page using GoRouter
-                context.go(item.route);
+                if (item.onTap != null) {
+                  item.onTap!(context);
+                } else {
+                  /// Navigate to the correct page using GoRouter
+                  context.go(item.route!);
+                }
               },
               child: Text(item.text, style: const TextStyle(color: Colors.white70)),
             ),
