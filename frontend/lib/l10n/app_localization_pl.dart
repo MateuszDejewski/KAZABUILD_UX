@@ -5150,4 +5150,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get userManual => 'Instrukcja';
+
+  @override
+  String get learnMore => 'Dowiedz się Więcej';
 }

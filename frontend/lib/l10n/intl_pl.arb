@@ -1968,5 +1968,7 @@
   "@help": {},
   "help": "Pomoc",
   "@userManual": {},
-  "userManual": "Instrukcja"
+  "userManual": "Instrukcja",
+  "@learnMore": {},
+  "learnMore": "Dowiedz się Więcej"
 }

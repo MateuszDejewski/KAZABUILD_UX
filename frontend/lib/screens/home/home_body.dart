@@ -3,7 +3,8 @@
 /// It serves as the primary landing view, featuring a prominent interactive 3D model
 /// of a PC to engage users. Below the model, it provides clear call-to-action
 /// buttons that guide users to the main features of the app: taking the quiz
-/// to get recommendations or starting a new PC build from scratch.
+/// to get recommendations, starting a new PC build from scratch or opening the
+/// user manual.
 library;
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localization.dart';
+import '../../utils/user_manual.dart';
 
 /// The main content widget for the homepage.
 class HomeBody extends StatefulWidget {
@@ -64,6 +66,7 @@ class _HomeBodyState extends State<HomeBody> {
                 final heroText = _HeroTextBlock(
                   onQuizTap: () => context.go('/quiz'),
                   onBuildTap: () => context.go('/build-now'),
+                  onLearnMoreTap: () => openUserManual(context),
                 );
                 final heroVisual = _HeroVisual(
                   controller: _controller,
@@ -235,7 +238,7 @@ class _HeroActionCardState extends State<_HeroActionCard> {
                               fontWeight: FontWeight.w700,
                               fontFamily: 'Quantico',
                             ),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -267,15 +270,17 @@ class _HeroActionCardState extends State<_HeroActionCard> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    widget.actionLabel,
-                    style: TextStyle(
-                      color: widget.isPrimary
-                          ? Colors.white
-                          : const Color(0xFF70FFBF),
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                      fontFamily: 'Quantico',
+                  Flexible(
+                    child: Text(
+                      widget.actionLabel,
+                      style: TextStyle(
+                        color: widget.isPrimary
+                            ? Colors.white
+                            : const Color(0xFF70FFBF),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                        fontFamily: 'Quantico',
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -296,11 +301,63 @@ class _HeroActionCardState extends State<_HeroActionCard> {
   }
 }
 
+/// Opens the user manual. Shown as a full-width button below the action cards.
+class _LearnMoreButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _LearnMoreButton({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFF191326),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+        side: BorderSide(
+          color: Colors.white.withValues(alpha: 0.14),
+          width: 1.2,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.menu_book_outlined,
+            size: 22,
+            color: Color(0xFF7CC9FF),
+          ),
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Quantico',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _HeroTextBlock extends StatelessWidget {
   final VoidCallback onQuizTap;
   final VoidCallback onBuildTap;
+  final VoidCallback onLearnMoreTap;
 
-  const _HeroTextBlock({required this.onQuizTap, required this.onBuildTap});
+  const _HeroTextBlock({
+    required this.onQuizTap,
+    required this.onBuildTap,
+    required this.onLearnMoreTap,
+  });
 
   Widget _buildFeatureDescription(
     BuildContext context,
@@ -416,22 +473,40 @@ class _HeroTextBlock extends StatelessWidget {
               isPrimary: false,
             );
 
+            final learnMoreButton = _LearnMoreButton(
+              label: l10n.learnMore,
+              onTap: onLearnMoreTap,
+            );
+
             if (constraints.maxWidth >= 560) {
-              return IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: quizCard),
-                    const SizedBox(width: 16),
-                    Expanded(child: builderCard),
-                  ],
-                ),
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: quizCard),
+                        const SizedBox(width: 16),
+                        Expanded(child: builderCard),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  learnMoreButton,
+                ],
               );
             }
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [quizCard, const SizedBox(height: 16), builderCard],
+              children: [
+                quizCard,
+                const SizedBox(height: 16),
+                builderCard,
+                const SizedBox(height: 16),
+                learnMoreButton,
+              ],
             );
           },
         ),
