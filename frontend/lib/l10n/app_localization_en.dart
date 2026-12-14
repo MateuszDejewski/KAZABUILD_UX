@@ -5093,4 +5093,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userManual => 'User manual';
+
+  @override
+  String get learnMore => 'Learn More';
 }

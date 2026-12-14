@@ -8962,6 +8962,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User manual'**
   String get userManual;
+
+  /// No description provided for @learnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn More'**
+  String get learnMore;
 }
 
 class _AppLocalizationsDelegate

@@ -5103,4 +5103,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get userManual => 'Kullanım kılavuzu';
+
+  @override
+  String get learnMore => 'Daha Fazla Bilgi';
 }

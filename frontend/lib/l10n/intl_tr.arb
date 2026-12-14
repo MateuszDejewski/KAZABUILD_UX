@@ -957,5 +957,7 @@
   "@help": {},
   "help": "Yardım",
   "@userManual": {},
-  "userManual": "Kullanım kılavuzu"
+  "userManual": "Kullanım kılavuzu",
+  "@learnMore": {},
+  "learnMore": "Daha Fazla Bilgi"
 }
